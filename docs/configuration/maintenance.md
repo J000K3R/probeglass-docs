@@ -30,7 +30,7 @@ on all four — a box that answers is up, and a window does not change that — 
 second pill is the one that says the difference:
 
 <img
-  src="/img/maintenance-cards.png"
+  src={require('@site/static/img/maintenance-cards.png').default}
   alt="Four sensor cards in a row. Two of them carry a violet Maintenance badge beside the green Up pill and a violet ring around the card; the other two carry neither."
   width="1600"
 />
@@ -76,7 +76,7 @@ other outage. The new incident is dated from after the window, not from before i
 out, so an "up" would be a message about a problem you were never told about.
 
 <img
-  src="/img/maintenance-panel.png"
+  src={require('@site/static/img/maintenance-panel.png').default}
   alt="The Maintenance windows panel: a heading, a sentence of explanation, an empty list and a New window button."
   width="1600"
 />

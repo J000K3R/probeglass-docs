@@ -1,12 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ProbeGlass documentation">
-  <rect width="1200" height="630" fill="#0b1220"/>
-  <g transform="translate(96 150) scale(3.4)">
-    <circle cx="16" cy="16" r="14" fill="none" stroke="#7ba3f4" stroke-width="2.5"/>
-    <path d="M16 5.5a10.5 10.5 0 0 1 0 21z" fill="#7ba3f4" opacity=".18"/>
-    <path d="M16 18.5 22.5 10" stroke="#7ba3f4" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="16" cy="18.5" r="2.2" fill="#7ba3f4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <radialGradient id="g1" cx="12%" cy="0%" r="70%"><stop offset="0" stop-color="#3ddc97" stop-opacity=".22"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="88%" cy="8%" r="60%"><stop offset="0" stop-color="#8fb4ff" stop-opacity=".22"/><stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#0d1220"/>
+  <rect width="1280" height="640" fill="url(#g1)"/>
+  <rect width="1280" height="640" fill="url(#g2)"/>
+  <!-- The mark, large -->
+  <g transform="translate(90 120) scale(3.2)" fill="none" stroke-width="3.6" stroke-linecap="round">
+    <path d="M6.3 22.5A11.5 11.5 0 0 1 7.6 8.6" stroke="#8fb4ff" opacity=".35"/>
+    <path d="M11.3 5.6A11.5 11.5 0 0 1 20.7 5.6" stroke="#8fb4ff" opacity=".65"/>
+    <path d="M24.4 8.6A11.5 11.5 0 0 1 25.7 22.5" stroke="#8fb4ff"/>
+    <path d="M16 19.5 21.2 12.4" stroke="#eaf0f8" stroke-width="3"/>
+    <circle cx="16" cy="19.5" r="3.1" fill="#3ddc97" stroke="none"/>
   </g>
-  <text x="96" y="330" fill="#e8eefc" font-family="Helvetica, Arial, sans-serif" font-size="82" font-weight="700">ProbeGlass</text>
-  <text x="96" y="400" fill="#7ba3f4" font-family="Helvetica, Arial, sans-serif" font-size="36">Documentation</text>
-  <text x="96" y="470" fill="#93a4c4" font-family="Helvetica, Arial, sans-serif" font-size="28">A small, self-hosted watchdog for your homelab.</text>
+  <text x="90" y="330" font-family="'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="92" font-weight="750" fill="#eaf0f8" letter-spacing="-2">ProbeGlass</text>
+  <text x="92" y="396" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" fill="#9eabc0">Know when something in your homelab breaks.</text>
+  <!-- A rack of lamps, the dashboard's signature -->
+  <g transform="translate(92 470)">
+    <rect width="22" height="40" rx="6" fill="#3ddc97"/><rect x="32" width="22" height="40" rx="6" fill="#3ddc97"/>
+    <rect x="64" width="22" height="40" rx="6" fill="#3ddc97"/><rect x="96" width="22" height="40" rx="6" fill="#ffb547"/>
+    <rect x="128" width="22" height="40" rx="6" fill="#3ddc97"/><rect x="160" width="22" height="40" rx="6" fill="#b79cff"/>
+    <rect x="192" width="22" height="40" rx="6" fill="#3ddc97"/><rect x="224" width="22" height="40" rx="6" fill="#3ddc97"/>
+    <rect x="256" width="22" height="40" rx="6" fill="#ff5c6c"/><rect x="288" width="22" height="40" rx="6" fill="#3ddc97"/>
+  </g>
+  <text x="430" y="500" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" fill="#6d7a90">Self-hosted, one container, open source</text>
 </svg>

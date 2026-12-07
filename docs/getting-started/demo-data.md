@@ -184,7 +184,7 @@ places the demo knows. Both are marked as **sample data**, so a single button un
 **Settings → Monitoring → Example data** removes the whole lot, places included:
 
 <img
-  src="/img/example-data.png"
+  src={require('@site/static/img/example-data.png').default}
   alt="The Example data panel: a sentence saying the sensors the dashboard started with are examples, a row of counts for example sensors, stored probes, incidents and places, and a red Remove all example data button."
   width="1492"
 />

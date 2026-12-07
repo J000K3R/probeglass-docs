@@ -56,7 +56,7 @@ and the log level. That panel answers "what is this, and is it running the file 
 it is running?" in one look.
 
 <img
-  src="/img/settings-about.png"
+  src={require('@site/static/img/settings-about.png').default}
   alt="The About panel: a Channel row reading local with the sentence Built from a working tree, not published anywhere, then Version, Built, Base URL, Data directory, Configuration file and Log level."
   width="1600"
 />

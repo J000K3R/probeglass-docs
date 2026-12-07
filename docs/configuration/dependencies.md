@@ -89,7 +89,7 @@ because it really is not answering — what the badge beside it says is that thi
 consequence rather than a fault of its own.
 
 <img
-  src="/img/dependencies-cards.png"
+  src={require('@site/static/img/dependencies-cards.png').default}
   alt="The Rented server group on the dashboard: a paused ping, an SSH check that is down and holds the one ongoing incident, and a web check behind it that is down with a blue Dependent badge and a blue ring around its card."
   width="1600"
 />

@@ -12,17 +12,18 @@ sign in from — which is what you want on a wall display and on a laptop at the
 same time.
 
 <img
-  src="/img/settings-look.png"
-  alt="The Settings screen: a tab strip of six named categories across the top with Look selected, and below it the appearance controls for interface mode, theme, accent, density, layout and language."
+  src={require('@site/static/img/settings-look.png').default}
+  alt="The Look category of Settings: the category sidebar on the left, and on the right the appearance panel with a small picture of the dashboard for each of the eight themes, then accent, density, typeface, layout and language."
   width="1600"
 />
 
 | Setting | Values | Default |
 |---|---|---|
 | `ui.mode` | `simple`, `advanced` | chosen during setup |
-| `ui.theme` | `auto`, `dark`, `light` | `auto` |
+| `ui.theme` | `auto`, `light`, `mist`, `dark`, `black`, `graphite`, `forest`, `plum` | `auto` |
 | `ui.accent` | `azure`, `violet`, `emerald`, `amber`, `rose`, `slate` | `azure` |
 | `ui.density` | `compact`, `comfortable` | `comfortable` |
+| `ui.font` | `instrument`, `geist`, `onest`, `plex`, `atkinson`, `system` | `instrument` |
 | `ui.layout` | `grid`, `list`, `tree`, `wall`, `map` | `grid` |
 | `ui.language` | `en`, `de` | `en` |
 | `ui.live` | `on`, `off` | `on` |
@@ -30,13 +31,31 @@ same time.
 
 - **Interface mode** — the one setting that is about the interface rather than
   its looks. See below.
-- **Theme** — `auto` follows the operating system's preference and switches live
-  when it changes.
+- **Theme** — eight of them, each shown in Settings as a small picture of the
+  dashboard rather than a name in a list:
+
+  | Value | Shown as | What it is |
+  |---|---|---|
+  | `auto` | Auto | Light by day and Midnight by night, following the operating system's preference and switching live when it changes |
+  | `light` | Light | Bright and crisp |
+  | `mist` | Mist | A softer, neutral light grey |
+  | `dark` | Midnight | Deep night blue, the dark theme of earlier releases |
+  | `black` | Black | True black, for OLED screens and dark rooms |
+  | `graphite` | Graphite | Neutral greys without a tint |
+  | `forest` | Forest | Deep green |
+  | `plum` | Plum | Dark violet |
+
+  The stored value of Midnight is still `dark`, so a preference saved before
+  0.4.0 keeps meaning what it meant.
 - **Accent** — the colour of buttons, links, and the active tab. Charts are drawn
   for the theme and accent in use and are redrawn when either changes, so nothing
   ends up illegible against a background it was not designed for.
 - **Density** — `compact` tightens padding and type size. On a dashboard with
   forty sensors, it roughly doubles how many fit on a screen.
+- **Typeface** — Instrument Sans by default, or Geist, Onest, IBM Plex Sans,
+  Atkinson Hyperlegible (drawn for readers with low vision), or the operating
+  system's own. They ship inside the binary, so nothing is fetched from a font
+  service. Headings are always set in Bricolage Grotesque.
 - **Layout** — which of the five views the dashboard is drawn in. See
   [Views](#views).
 - **Language** — every word the dashboard draws comes out of a message catalogue,
@@ -58,7 +77,7 @@ another page. Everything in it is the same setting as in the table above; the me
 is a short way to the two or three you change often, not a second set.
 
 <img
-  src="/img/user-menu.png"
+  src={require('@site/static/img/user-menu.png').default}
   alt="The account menu open in the top right corner: the name jane with the role Administrator, dropdowns for theme and density, then Settings and Sign out."
   width="1600"
 />
@@ -85,7 +104,7 @@ take equal shares of what is left over. What the field does is
 [its own section](#search).
 
 <img
-  src="/img/dashboard.png"
+  src={require('@site/static/img/dashboard.png').default}
   alt="The top bar of the dashboard: the ProbeGlass mark and the four tabs, each with an icon and a word, on the left; the search field centred; and on the right the layout switcher, the Customise button, New sensor, the Live indicator and the account chip."
   width="1600"
 />
@@ -210,16 +229,29 @@ accessible than one that does not.
 
 ## 🗂️ How the settings page is laid out {#arrangement}
 
-The settings used to be ten identical blocks in a column, and finding **Backup**
-meant scrolling past **Accent**. They are now six named categories with a **tab**
-each, and **only the chosen category is on screen** — the others are not further
-down the page, they are not on it at all.
+Settings opens on an **overview**: one tile per category, each with its symbol
+and a line on what it holds, plus shortcuts to the things people come for most
+often. Choosing a tile opens that category; the **sidebar** on the left lists all
+six, and under the category you are in, a link to each of its sections, so a long
+category is one click from any part of it. **Only the chosen category is on
+screen** — the others are not further down the page, they are not on it at all.
+
+<img
+  src={require('@site/static/img/settings-overview.png').default}
+  alt="The settings overview: six tiles for Look, Widgets, Monitoring, Access, Backup and Help, each with a symbol and a short line on what it holds."
+  width="1600"
+/>
+
+Choices that are easier seen than read are shown as pictures: the themes as small
+dashboards, the layouts as their outline, the accent colours as swatches. The
+longer explanations are folded behind a small **?** next to the heading they
+belong to, so a panel reads as its controls first.
 
 | Category | Holds |
 |---|---|
 | ◐ **Look** | Appearance, Map |
 | ▦ **Widgets** | Header widgets, and how the clock is written |
-| ◉ **Monitoring** | Dashboard defaults, Sites, Groups, Tags, Maintenance windows, Example data |
+| ◉ **Monitoring** | Dashboard defaults, Sites, Groups, Tags, Metrics, Public status page, Maintenance windows, Example data |
 | ⚿ **Access** | Access, Users |
 | ⛃ **Backup** | Backup and restore |
 | ⓘ **Help and maintenance** | Getting started, Diagnostics, About |
@@ -234,8 +266,8 @@ declared in `probeglass.yaml` are refused, because only the file may remove thos
 
 
 <img
-  src="/img/settings-monitor.png"
-  alt="The settings page on the Monitoring tab: six tabs along the top with Monitoring chosen, and below them the Dashboard defaults panel with the counts, the retention figures and the dates — and nothing from the other five categories."
+  src={require('@site/static/img/settings-monitor.png').default}
+  alt="The settings page on the Monitoring category: the sidebar with Monitoring chosen and its sections listed beneath it, and on the right the Dashboard defaults panel — and nothing from the other five categories."
   width="1600"
 />
 
@@ -245,9 +277,9 @@ Three things follow from the grouping, and all three are deliberate:
   same setting, with the same name and the same effect.
 - **The simple/advanced fold still applies inside the categories.** See
   [Simple and advanced](#simple-and-advanced) — a category in which everything is
-  folded away is folded away with it, so the tabs never offer a way to nothing.
-  The **Backup** tab is the clearest case: a signed-in account that is not an
-  administrator has no backup panel, so the tab is not there.
+  folded away is folded away with it, so the sidebar never offers a way to
+  nothing. **Backup** is the clearest case: a signed-in account that is not an
+  administrator has no backup panel, so the category is not there.
 - **Which category you are on is not saved on the server.** It is where you are
   looking, not a setting, so it lives in the page and survives a reload rather
   than following you to another browser. Coming back to the dashboard and
@@ -265,7 +297,7 @@ figures beside it — is a **strip of widgets**. Which ones are on it, and in wh
 order, is yours to decide, and the answer is stored on your account.
 
 <img
-  src="/img/widgets.png"
+  src={require('@site/static/img/widgets.png').default}
   alt="The dashboard header as a fresh account has it: the status ring, then a tile each for uptime, latency and probes — the first with an hourly band under its figure, the second with a curve — and a tile for the date monitoring began."
   width="1600"
 />
@@ -305,7 +337,7 @@ In editing every tile carries a bar with its name and three buttons:
   to confirm.
 
 <img
-  src="/img/widgets-edit.png"
+  src={require('@site/static/img/widgets-edit.png').default}
   alt="The dashboard header while it is being arranged: every tile carries a bar with a grip, its name, a left arrow, a right arrow and a cross, and the top bar shows a plus and a tick where the layout switcher was."
   width="1600"
 />
@@ -314,7 +346,7 @@ In editing every tile carries a bar with its name and three buttons:
 not on the header yet, each with its icon and its name:
 
 <img
-  src="/img/widgets-picker.png"
+  src={require('@site/static/img/widgets-picker.png').default}
   alt="The widget picker open over the dashboard: a narrow window headed “Add a widget”, listing the widgets that are not on the header, each with an icon and a name."
   width="1600"
 />
@@ -381,7 +413,7 @@ each, which is what you want when there are forty of them and you are scanning f
 the red one.
 
 <img
-  src="/img/dashboard.png"
+  src={require('@site/static/img/dashboard.png').default}
   alt="The dashboard on the demo data set: thirteen invented sensors in four groups, one of them down and five paused, each with a badge saying Example, a sparkline and 24-hour, 7-day and 30-day figures."
   width="1600"
 />
@@ -393,7 +425,7 @@ anything inside it is unhappy. Under the heading the sensors keep their group,
 their sparkline, their 24-hour uptime and their buttons.
 
 <img
-  src="/img/dashboard-tree.png"
+  src={require('@site/static/img/dashboard-tree.png').default}
   alt="The tree view: three places, Homelab marked local with its four paused sensors, Rented server marked external with one of its two down, and Frankfurt marked external with its seven, each folded open into its groups and sensors."
   width="1600"
 />
@@ -405,7 +437,7 @@ did not. That row is the point of the view — it is the shape of the last hour 
 glance, where a card's sparkline is the shape of the latency.
 
 <img
-  src="/img/dashboard-wall.png"
+  src={require('@site/static/img/dashboard-wall.png').default}
   alt="The wall view: tiles for each sensor arranged under their place, each with a status pill, a row of green and red heartbeat rectangles, the current latency and the 24-hour uptime."
   width="1600"
 />
@@ -426,7 +458,7 @@ too many. Everything else is ordinary map behaviour: drag to pan, scroll to zoom
 the point under the pointer, and buttons for the ones who prefer them.
 
 <img
-  src="/img/dashboard-map.png"
+  src={require('@site/static/img/dashboard-map.png').default}
   alt="The map view: the world's coastlines and borders drawn by ProbeGlass itself — Europe, Greenland and the coast of North America — with the countries named (Norway, the United Kingdom, Germany, Poland, Spain and others), three markers in the three pin colours, Homelab in the north-east, Frankfurt in the middle of Germany and Rented server in the south-west, and a legend in the bottom left corner."
   width="1600"
 />
@@ -437,7 +469,7 @@ province-sized name cannot reach — the map
 below is the same dashboard with the wheel turned on Berlin, where the homelab sits:
 
 <img
-  src="/img/dashboard-map-provinces.png"
+  src={require('@site/static/img/dashboard-map-provinces.png').default}
   alt="The same map zoomed in on Germany: the borders of the Bundesländer as thin lines, the names Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt, Thüringen, Hessen and Brandenburg, the city names Hamburg, Bremen, Hannover, Braunschweig, Leipzig, Erfurt, Magdeburg, Schwerin and Chemnitz, the neighbouring countries named Germany, Belgium, Luxembourg, the Netherlands and Czechia, and the Homelab marker standing on Berlin — Berlin's own name is the one the marker's label covers."
   width="1600"
 />
@@ -456,7 +488,7 @@ hoster. It is what the tree folds by and what the map draws, and it is a small l
 of its own under **Settings → Monitoring → Sites**.
 
 <img
-  src="/img/settings-sites.png"
+  src={require('@site/static/img/settings-sites.png').default}
   alt="The Sites panel in Settings: three rows, Homelab marked local with coordinates, and Rented server and Frankfurt marked external, each with its sensor count, plus the button that adds another."
   width="1600"
 />
@@ -815,7 +847,7 @@ is. The picture below is of the demo set rather than of a fresh installation, so
 is the fuller of the two: thirteen sensors at three places.
 
 <img
-  src="/img/dashboard.png"
+  src={require('@site/static/img/dashboard.png').default}
   alt="The dashboard on the demo data set: thirteen invented sensors in four groups, one of them down and five paused, each with a badge saying Example, a sparkline and 24-hour, 7-day and 30-day figures."
   width="1600"
 />
@@ -826,7 +858,7 @@ ever mistaken for a sensor you set up. That holds on a wall display and in a
 screenshot as much as it does at your desk.
 
 <img
-  src="/img/example-data.png"
+  src={require('@site/static/img/example-data.png').default}
   alt="The sample-data panel in Settings: how many example sensors, results, incidents and places there are, and the button that removes them."
   width="1600"
 />
@@ -863,7 +895,7 @@ JSON file and reads one back in. It is the portable half of
 it; what belongs here is how it behaves.
 
 <img
-  src="/img/backup-panel.png"
+  src={require('@site/static/img/backup-panel.png').default}
   alt="The Backup and restore panel: a menu labelled What to include, set to With history; a second labelled History of the last, set to 30 days; a Download backup button and a Restore from a file button; and below them a plain warning that the file holds password hashes, two-factor secrets and alert-channel credentials in plain text."
   width="1600"
 />
@@ -906,7 +938,7 @@ role, whether a second factor is enrolled, when it was last used and how many
 recovery codes are left.
 
 <img
-  src="/img/users.png"
+  src={require('@site/static/img/users.png').default}
   alt="The user list: one row each for jane, anna and ben, with their roles, whether a second factor is set, their last sign-in and the actions available."
   width="1600"
 />
@@ -941,7 +973,7 @@ the literal text the command line prints. It also gives you the one-line
 `docker exec` command to run it yourself.
 
 <img
-  src="/img/settings-doctor.png"
+  src={require('@site/static/img/settings-doctor.png').default}
   alt="The diagnostics panel after a run: a summary of ten ok, zero warn and zero fail, then one row per check — build, config, data dir, database, integrity, schema, users, contents, daemon and icmp — each with its own verdict and detail."
   width="1600"
 />

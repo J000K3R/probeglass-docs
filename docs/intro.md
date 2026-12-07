@@ -3,10 +3,48 @@ slug: /
 title: ProbeGlass
 sidebar_label: Introduction
 sidebar_position: 1
+hide_title: true
 description: A small, self-hosted watchdog for your homelab — one binary, one SQLite file, a few megabytes of RAM.
 ---
 
-# ProbeGlass
+import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
+
+<Hero
+  release="0.4.0: The big redesign, from the dashboard to these pages"
+  releaseTo="/development/roadmap"
+  title="Know when something in your homelab breaks."
+  lede="A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
+  <Button to="/getting-started/install" primary>Install it</Button>
+  <Button to="https://j000k3r.github.io/probeglass-website/demo/">Try the demo</Button>
+  <Button to="https://mos-official.net/de/apps.html?search=probeglass">Find it in the MOS Hub</Button>
+</Hero>
+
+<Tiles>
+  <Tile to="/getting-started/install" icon="start" hue="blue" title="Getting started" chips={['Install', 'First sensor', 'Demo data']}>
+    From one container to the first red lamp in a few minutes.
+  </Tile>
+  <Tile to="/concepts/sensors" icon="concepts" hue="green" title="Concepts" chips={['Sensors', 'History', 'Incidents']}>
+    What a sensor is, what is kept, and when an outage opens.
+  </Tile>
+  <Tile to="/concepts/alerts" icon="alerts" hue="amber" title="Alerts" chips={['7 channels', 'Escalation']}>
+    Where ProbeGlass tells you when something breaks.
+  </Tile>
+  <Tile to="/configuration/dashboard" icon="look" hue="violet" title="Dashboard and settings" chips={['8 themes', 'Views', 'Widgets']}>
+    The look, the five views, and every setting on your account.
+  </Tile>
+  <Tile to="/configuration" icon="config" hue="teal" title="Configuration" chips={['YAML', 'Environment']}>
+    Declare sensors, sites and channels in a file.
+  </Tile>
+  <Tile to="/operations/status-page" icon="status" hue="teal" title="Status page" chips={['Public link']}>
+    A read-only page for the people who use the homelab.
+  </Tile>
+  <Tile to="/operations/backup" icon="ops" hue="rose" title="Operations" chips={['Backup', 'Upgrading', 'Metrics']}>
+    Keep it running, keep it safe, keep it current.
+  </Tile>
+  <Tile to="/reference/api" icon="reference" hue="slate" title="Reference" chips={['HTTP API', 'CLI', 'FAQ']}>
+    Every route, command and question that comes up.
+  </Tile>
+</Tiles>
 
 **ProbeGlass** is a single-container monitoring daemon: it probes your
 services on a schedule, keeps their history, draws the graphs, and tells you
@@ -16,13 +54,26 @@ actually ask during an outage: *what is down, since when, and how often has it
 happened?*
 
 <img
-  src="/img/dashboard.png"
-  alt="The ProbeGlass dashboard: a summary strip with a status donut and uptime, latency and probe counts, then sensor cards grouped by category, each with a status dot, the last result, and a response-time sparkline."
+  src={require('@site/static/img/dashboard.png').default}
+  alt="The ProbeGlass dashboard: a sentence at the top saying two sensors are down, the uptime, latency and probe figures beside it, every sensor as a lamp in a rack by site, and the sensor cards in groups below."
   width="1600"
 />
 
-*The dashboard after a week of data. Every card is one sensor; a failing sensor
-sorts to the top of its group.*
+*The dashboard after a week of data. The sentence at the top says what is wrong;
+every lamp in the rack is one sensor, and a failing sensor sorts to the top of its
+group.*
+
+### Eight themes {#themes}
+
+<Themes items={[
+  {name: 'Light', src: require('@site/static/img/theme-light.png').default},
+  {name: 'Midnight', src: require('@site/static/img/theme-dark.png').default},
+  {name: 'Black', src: require('@site/static/img/theme-black.png').default},
+  {name: 'Forest', src: require('@site/static/img/theme-forest.png').default},
+]} />
+
+Mist, Graphite and Plum complete the set, or Auto follows your system. See
+[Dashboard settings](/configuration/dashboard).
 
 ```bash
 docker run -d --name probeglass --restart unless-stopped \
@@ -39,7 +90,7 @@ you through them. They stand at two example places, a homelab and a server somew
 else, so the map has something to draw on the first day too.
 
 <img
-  src="/img/tour.png"
+  src={require('@site/static/img/tour.png').default}
   alt="The guided tour on the dashboard: a card reading 4 / 18, Status and name, explaining that the coloured dot is the state from the last probe, with a highlight ring around one sensor card's name."
   width="1600"
 />

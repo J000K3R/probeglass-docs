@@ -35,7 +35,7 @@ Whichever one you take, the file is the installation. Guard it as such — see
 menus and two buttons:
 
 <img
-  src="/img/backup-panel.png"
+  src={require('@site/static/img/backup-panel.png').default}
   alt="The Backup and restore panel: a menu labelled What to include, set to With history; a second labelled History of the last, set to 30 days; a Download backup button and a Restore from a file button; below them a Configuration file section with a Download probeglass.yaml button; and a plain warning that the file holds password hashes, two-factor secrets and alert-channel credentials in plain text."
   width="1600"
 />

@@ -14,6 +14,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Getting started',
+      className: 'pg-cat pg-cat-start',
       collapsed: false,
       items: [
         'getting-started/install',
@@ -24,6 +25,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Concepts',
+      className: 'pg-cat pg-cat-concepts',
       collapsed: false,
       items: [
         'concepts/sensors',
@@ -36,6 +38,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Configuration',
+      className: 'pg-cat pg-cat-config',
       collapsed: false,
       items: [
         'configuration/index',
@@ -50,6 +53,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Operations',
+      className: 'pg-cat pg-cat-ops',
       collapsed: false,
       items: [
         'operations/backup',
@@ -65,11 +69,13 @@ const sidebars = {
     {
       type: 'category',
       label: 'Reference',
+      className: 'pg-cat pg-cat-reference',
       items: ['reference/api', 'reference/cli', 'reference/faq'],
     },
     {
       type: 'category',
       label: 'Development',
+      className: 'pg-cat pg-cat-dev',
       items: [
         'development/architecture',
         'development/contributing',

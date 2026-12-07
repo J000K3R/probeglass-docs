@@ -18,7 +18,7 @@ more people, their roles, their second factor — is managed under
 **Settings → Access → Users**.
 
 <img
-  src="/img/login.png"
+  src={require('@site/static/img/login.png').default}
   alt="The sign-in screen: the ProbeGlass mark, a username field, a password field and a Sign in button."
   width="1600"
 />
@@ -68,7 +68,7 @@ are the ordinary ones — HMAC-SHA1, six digits, a thirty-second step, ±1 step 
 drift — so every authenticator app works.
 
 ```
-<img src="/img/two-factor.png" alt="Enrolling a second factor: the QR code, the secret in text and the confirmation field." width="900">
+<img src={require('@site/static/img/two-factor.png').default} alt="Enrolling a second factor: the QR code, the secret in text and the confirmation field." width="900">
 ```
 
 A code that has been used is not accepted a second time. Without that rule a code
@@ -78,7 +78,7 @@ rest of its thirty seconds.
 **Recovery codes.** Enrolling hands you eight one-time codes, shown exactly once:
 
 ```
-<img src="/img/recovery-codes.png" alt="Eight one-time recovery codes with a button to copy all of them." width="900">
+<img src={require('@site/static/img/recovery-codes.png').default} alt="Eight one-time recovery codes with a button to copy all of them." width="900">
 ```
 
 Write them down or put them somewhere safe before closing the dialog — these are

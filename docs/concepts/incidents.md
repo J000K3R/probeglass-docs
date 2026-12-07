@@ -15,7 +15,7 @@ answer "is this happening more often than it used to?" — which is usually the
 question that matters a week later.
 
 <img
-  src="/img/incidents.png"
+  src={require('@site/static/img/incidents.png').default}
   alt="The Incidents tab: a filter line with an All / Open / Resolved control, a sensor dropdown, period chips and a text field, and below it one row per outage with its start time, duration, the sensor's name and the message the probe returned."
   width="1600"
 />

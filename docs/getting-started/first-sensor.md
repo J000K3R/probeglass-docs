@@ -15,7 +15,7 @@ one in the web UI or declare it in YAML.
 Click **New sensor** in the top bar and fill in four fields:
 
 <img
-  src="/img/sensor-form.png"
+  src={require('@site/static/img/sensor-form.png').default}
   alt="The sensor form: name, a Type button showing HTTP(S), URL, interval, timeout and retries, a group picker, a tag picker, a place picker, a Depends on picker, then a fold-out section of type options shown as clickable chips rather than dropdowns. A small question mark sits beside every label, and the one beside Expected status is open, showing a sentence about which status codes count as healthy and the example 200-299."
   width="1600"
 />
@@ -29,7 +29,7 @@ thirteen checks, and the options under the form are chips, so a boolean or a
 method is one click and visible rather than a folded list of words.
 
 <img
-  src="/img/sensor-type-picker.png"
+  src={require('@site/static/img/sensor-type-picker.png').default}
   alt="The sensor type chooser open under the Type field: a search box and four groups — Web, Network, Services and Infrastructure — each holding tiles with a symbol, a name and the shape of its target, such as HTTP(S) with URL or SSH banner with Host or host:port."
   width="1600"
 />
@@ -45,7 +45,7 @@ goes one step further and shows the other sensors with the state each one is in
 right now:
 
 <img
-  src="/img/sensor-parent-picker.png"
+  src={require('@site/static/img/sensor-parent-picker.png').default}
   alt="The Depends on chooser open: a search box, a Nothing entry, and the other sensors as rows with their symbol, name, group and a status pill — Down, Flaky, Up or Pending — sorted so the sensors that are not up come first."
   width="1600"
 />
@@ -123,7 +123,7 @@ table of the last 40 individual probe results with their messages. If an
 incident is open, a red banner at the top says since when and for how long.
 
 <img
-  src="/img/detail.png"
+  src={require('@site/static/img/detail.png').default}
   alt="One sensor's detail view: a range selector on 24 hours, uptime 99.3% and average 163 ms, a response-time chart with a shaded band, a thirty-day uptime strip with one red segment, and a table of recent probes."
   width="1600"
 />

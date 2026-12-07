@@ -11,7 +11,7 @@ or more channels, and ProbeGlass speaks to them in parallel: one unreachable
 channel never delays the others, and never suppresses them.
 
 <img
-  src="/img/alerts.png"
+  src={require('@site/static/img/alerts.png').default}
   alt="The Alerts tab: one card per channel, each with the channel type, the sensors attached to it and the buttons to test, edit or delete it."
   width="1600"
 />
@@ -50,7 +50,7 @@ recipe for the type you picked, under the fields, in full. It is repeated here
 because this page is what you have open when you are hunting for the token.
 
 <img
-  src="/img/channel-setup.png"
+  src={require('@site/static/img/channel-setup.png').default}
   alt="The New channel dialog on Telegram: the four fields, and beneath them a numbered list headed Setting up Telegram that says where the token and the chat ID come from."
   width="1600"
 />

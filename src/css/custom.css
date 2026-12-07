@@ -2,35 +2,139 @@
  * Styling for the ProbeGlass documentation site.
  *
  * Docusaurus is themed by overriding its CSS variables rather than by
- * swizzling components, which keeps the theme upgradeable. The accent is the
- * same blue the dashboard uses as its default ("azure"), so the site and the
- * product look like one thing.
+ * swizzling components, which keeps the theme upgradeable. The tokens, the two
+ * typefaces, the glass and the soft glow behind the page are the dashboard's
+ * own, so the docs, the website and the product look like one thing.
  */
 
-:root {
-  --ifm-color-primary: #2563eb;
-  --ifm-color-primary-dark: #1d55d0;
-  --ifm-color-primary-darker: #1b50c4;
-  --ifm-color-primary-darkest: #16419f;
-  --ifm-color-primary-light: #4079ee;
-  --ifm-color-primary-lighter: #4d83f0;
-  --ifm-color-primary-lightest: #7ba3f4;
-
-  --ifm-code-font-size: 92%;
-  --ifm-font-size-base: 16px;
-  --docusaurus-highlighted-code-line-bg: rgba(37, 99, 235, 0.12);
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
 }
 
-/* The dark palette needs its own, lighter set of steps to stay legible. */
+:root {
+  --pg-bg: #e9eef6;
+  --pg-surface: #ffffff;
+  --pg-border: rgb(30 45 80 / 11%);
+  --pg-text: #101a30;
+  --pg-text-dim: #4d5b73;
+  --pg-glass: rgb(255 255 255 / 64%);
+  --pg-ok: #0f9d63;
+  --pg-accent: #2f5fe0;
+
+  --ifm-color-primary: #2f5fe0;
+  --ifm-color-primary-dark: #2453d4;
+  --ifm-color-primary-darker: #224fc8;
+  --ifm-color-primary-darkest: #1c41a5;
+  --ifm-color-primary-light: #4870e3;
+  --ifm-color-primary-lighter: #5579e5;
+  --ifm-color-primary-lightest: #7c97eb;
+
+  --ifm-background-color: var(--pg-bg);
+  --ifm-background-surface-color: var(--pg-surface);
+  --ifm-font-color-base: var(--pg-text);
+  --ifm-color-emphasis-300: var(--pg-border);
+  --ifm-toc-border-color: var(--pg-border);
+  --ifm-hr-border-color: var(--pg-border);
+  --ifm-table-border-color: var(--pg-border);
+  --ifm-card-background-color: var(--pg-surface);
+  --ifm-navbar-background-color: var(--pg-glass);
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: transparent;
+  --ifm-global-radius: 14px;
+  --ifm-code-border-radius: 8px;
+  --ifm-pagination-nav-border-radius: 14px;
+  --ifm-menu-link-padding-vertical: 0.4rem;
+
+  --ifm-font-family-base: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-heading-font-family: 'Bricolage Grotesque', var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 700;
+  --ifm-code-font-size: 92%;
+  --ifm-font-size-base: 16px;
+  --docusaurus-highlighted-code-line-bg: rgb(47 95 224 / 12%);
+}
+
 [data-theme='dark'] {
-  --ifm-color-primary: #7ba3f4;
-  --ifm-color-primary-dark: #5b8df1;
-  --ifm-color-primary-darker: #4d83f0;
-  --ifm-color-primary-darkest: #2563eb;
-  --ifm-color-primary-light: #9bbaf7;
-  --ifm-color-primary-lighter: #aac4f8;
-  --ifm-color-primary-lightest: #d9e5fc;
-  --docusaurus-highlighted-code-line-bg: rgba(123, 163, 244, 0.2);
+  --pg-bg: #0d1220;
+  --pg-surface: #141c2d;
+  --pg-border: rgb(160 178 210 / 13%);
+  --pg-text: #eaf0f8;
+  --pg-text-dim: #9eabc0;
+  --pg-glass: rgb(22 30 48 / 66%);
+  --pg-ok: #3ddc97;
+  --pg-accent: #8fb4ff;
+
+  --ifm-color-primary: #8fb4ff;
+  --ifm-color-primary-dark: #6c9cff;
+  --ifm-color-primary-darker: #5a90ff;
+  --ifm-color-primary-darkest: #2a6fff;
+  --ifm-color-primary-light: #b2ccff;
+  --ifm-color-primary-lighter: #c4d8ff;
+  --ifm-color-primary-lightest: #f6f9ff;
+  --ifm-color-emphasis-100: #1a2336;
+  --ifm-color-emphasis-200: #222c42;
+  --docusaurus-highlighted-code-line-bg: rgb(143 180 255 / 16%);
+}
+
+/* The soft glow behind the top of every page, as in the dashboard. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 640px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 70% at 15% 0%, color-mix(in oklab, var(--pg-ok) 14%, transparent), transparent 70%),
+    radial-gradient(45% 60% at 85% 5%, color-mix(in oklab, var(--pg-accent) 16%, transparent), transparent 70%);
+  filter: blur(10px);
+}
+.main-wrapper, .footer { background: transparent; }
+
+/* A glass navbar that floats a little below the top edge. */
+.navbar {
+  margin: 0.75rem 0.75rem 0;
+  border: 1px solid var(--pg-border);
+  border-radius: 22px;
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  top: 0.75rem;
+}
+.navbar__title { font-family: var(--ifm-heading-font-family); font-weight: 700; letter-spacing: -0.02em; }
+
+.markdown h1, .markdown h2, .markdown h3 { letter-spacing: -0.025em; }
+.markdown h1 { font-weight: 750; }
+
+/* Sidebar entries as soft pills. */
+.menu__link { border-radius: 10px; }
+.menu__link--active:not(.menu__link--sublist) {
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, transparent);
+}
+
+/* Glass for the boxes that sit on the page. */
+.theme-admonition, .pagination-nav__link, .card, details.alert {
+  background: var(--pg-glass);
+  border: 1px solid var(--pg-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.theme-admonition { border-left-width: 3px; }
+.pagination-nav__link:hover { border-color: var(--ifm-color-primary); }
+
+/* Screenshots get the rounded frame the product's own panels have. */
+.markdown img {
+  border: 1px solid var(--pg-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px -26px rgb(0 0 0 / 55%);
 }
 
 /* Tables carry a lot of this documentation — check options, environment
@@ -39,15 +143,166 @@
   display: table;
   width: 100%;
   font-size: 0.92rem;
+  border-radius: 14px;
+  overflow: hidden;
 }
-
 .markdown table th,
 .markdown table td {
   padding: 0.5rem 0.75rem;
 }
+.markdown table thead tr { background: var(--pg-glass); }
+.markdown table tr:nth-child(2n) { background: color-mix(in srgb, var(--pg-surface) 40%, transparent); }
 
 /* Long identifiers in tables should wrap rather than force a horizontal
    scrollbar on the whole page. */
 .markdown table code {
   white-space: nowrap;
 }
+
+.button { border-radius: 999px; }
+
+/* ===================================================== the app's own pieces */
+
+:root {
+  --pg-warn: #c27400;
+  --pg-crit: #e0283c;
+  --pg-maint: #7a52e0;
+  --pg-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+[data-theme='dark'] {
+  --pg-warn: #ffb547;
+  --pg-crit: #ff5c6c;
+  --pg-maint: #b79cff;
+}
+
+/* The sidebar as the settings page's sidebar: a glass panel of soft rows. */
+.theme-doc-sidebar-container { border-right: 0 !important; }
+.theme-doc-sidebar-menu {
+  margin: 0.75rem 0.5rem 1rem 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--pg-border);
+  border-radius: 22px;
+  background: var(--pg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.menu__link { font-weight: 500; }
+.pg-cat > .menu__list-item-collapsible > .menu__link {
+  font-family: var(--pg-display);
+  font-weight: 650;
+  color: var(--ifm-font-color-base);
+  gap: 0.6rem;
+  justify-content: flex-start;
+}
+.pg-cat > .menu__list-item-collapsible > .menu__link::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--pg-hue) 40%, transparent);
+  background:
+    var(--pg-icon) center / 0.95rem no-repeat,
+    color-mix(in srgb, var(--pg-hue) 16%, transparent);
+}
+.pg-cat-start { --pg-hue: #8fb4ff; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238fb4ff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 13 13 3M6 3h7v7'/%3E%3C/svg%3E"); }
+.pg-cat-concepts { --pg-hue: #3ddc97; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233ddc97' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.8'/%3E%3Cpath d='M8 5v3.2l2 1.4'/%3E%3C/svg%3E"); }
+.pg-cat-config { --pg-hue: #4fd1c5; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234fd1c5' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2.4 5.2h11.2M2.4 10.8h11.2'/%3E%3Ccircle cx='5.7' cy='5.2' r='1.7'/%3E%3Ccircle cx='10.3' cy='10.8' r='1.7'/%3E%3C/svg%3E"); }
+.pg-cat-ops { --pg-hue: #ff7a90; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ff7a90' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='1.5' y='2.5' width='13' height='3.5' rx='1'/%3E%3Cpath d='M3 6v6.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6M6.5 9.2h3'/%3E%3C/svg%3E"); }
+.pg-cat-reference { --pg-hue: #b79cff; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b79cff' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M3 2.5h7l3 3v8H3Z'/%3E%3Cpath d='M10 2.5v3h3M5.5 8.5h5M5.5 11h3.5'/%3E%3C/svg%3E"); }
+.pg-cat-dev { --pg-hue: #ffb547; --pg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffb547' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5'/%3E%3C/svg%3E"); }
+
+/* Page titles set like the dashboard's verdict. */
+.markdown h1:first-child, .pg-verdict {
+  font-family: var(--pg-display);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.markdown h1:first-child { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.markdown h2 { font-weight: 700; margin-top: 2.5rem; }
+
+/* Admonitions as the app's notes: a tinted glass panel with a coloured edge. */
+.theme-admonition { border-radius: 16px; }
+.alert--tip { border-left-color: var(--pg-ok); background: color-mix(in srgb, var(--pg-ok) 8%, var(--pg-glass)); }
+.alert--warning { border-left-color: var(--pg-warn); background: color-mix(in srgb, var(--pg-warn) 8%, var(--pg-glass)); }
+.alert--danger { border-left-color: var(--pg-crit); background: color-mix(in srgb, var(--pg-crit) 8%, var(--pg-glass)); }
+.alert--info, .alert--secondary { border-left-color: var(--pg-accent); background: color-mix(in srgb, var(--pg-accent) 8%, var(--pg-glass)); }
+
+/* Code blocks in glass frames. */
+.theme-code-block { border: 1px solid var(--pg-border); border-radius: 14px; }
+
+/* ------------------------------------------------------------ start page */
+.pg-hero { padding: 1.5rem 0 2rem; }
+.pg-release {
+  display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1.4rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.35rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--pg-accent) 40%, var(--pg-border));
+  background: var(--pg-glass); color: var(--pg-text-dim); font-size: 0.92rem;
+}
+.pg-release:hover { text-decoration: none; color: var(--pg-text); border-color: var(--pg-accent); }
+.pg-release b {
+  padding: 0.12rem 0.65rem; border-radius: 999px; background: var(--pg-accent);
+  color: var(--ifm-background-color); font-weight: 650;
+}
+.pg-verdict { font-size: clamp(2.6rem, 5.6vw, 4.4rem); margin: 0 0 1rem; max-width: 14ch; }
+.pg-lede { font-size: 1.2rem; color: var(--pg-text-dim); max-width: 46ch; }
+.pg-rack { display: flex; gap: 6px; margin: 1.5rem 0 1.75rem; }
+.pg-lamp { width: 18px; height: 34px; border-radius: 6px; background: var(--pg-ok); }
+.pg-lamp.pg-warn { background: var(--pg-warn); }
+.pg-lamp.pg-crit { background: var(--pg-crit); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pg-crit) 22%, transparent); }
+.pg-lamp.pg-maint { background: repeating-linear-gradient(135deg, var(--pg-maint) 0 4px, color-mix(in srgb, var(--pg-maint) 45%, transparent) 4px 8px); }
+.pg-lamp.pg-paused { background: transparent; border: 2px solid var(--pg-text-dim); opacity: 0.6; }
+.pg-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pg-btn {
+  display: inline-flex; align-items: center; padding: 0.6rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--pg-border); background: var(--pg-glass); color: var(--pg-text);
+  font-weight: 600;
+}
+.pg-btn:hover { text-decoration: none; border-color: var(--pg-accent); color: var(--pg-text); }
+.pg-btn-primary { background: var(--pg-accent); border-color: var(--pg-accent); color: var(--ifm-background-color); }
+.pg-btn-primary:hover { color: var(--ifm-background-color); filter: brightness(1.08); }
+
+/* The overview tiles, as Settings opens on them. */
+.pg-tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.9rem; margin: 0.5rem 0 2.5rem;
+}
+.pg-tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1.1rem 1.1rem 1rem; border-radius: 20px;
+  border: 1px solid var(--pg-border); background: var(--pg-glass);
+  color: var(--pg-text); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.pg-tile::after {
+  content: ''; position: absolute; top: -40px; right: -30px; width: 130px; height: 130px;
+  border-radius: 50%; background: var(--pg-hue); opacity: 0.16; filter: blur(30px); pointer-events: none;
+}
+.pg-tile:hover { text-decoration: none; color: var(--pg-text); border-color: color-mix(in srgb, var(--pg-hue) 55%, transparent); transform: translateY(-2px); }
+.pg-tile strong { font-family: var(--pg-display); font-size: 1.15rem; font-weight: 700; margin-top: 0.4rem; }
+.pg-tile-text { color: var(--pg-text-dim); font-size: 0.92rem; line-height: 1.45; }
+.pg-tile-icon {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px;
+  color: var(--pg-hue); background: color-mix(in srgb, var(--pg-hue) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pg-hue) 35%, transparent);
+}
+.pg-tile-icon svg { width: 1.2rem; height: 1.2rem; }
+.pg-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.5rem; }
+.pg-chips span {
+  font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px;
+  border: 1px solid var(--pg-border); color: var(--pg-text-dim);
+}
+.pg-hue-blue { --pg-hue: #6f9cff; }
+.pg-hue-green { --pg-hue: #3ddc97; }
+.pg-hue-amber { --pg-hue: #ffb547; }
+.pg-hue-violet { --pg-hue: #b79cff; }
+.pg-hue-teal { --pg-hue: #4fd1c5; }
+.pg-hue-rose { --pg-hue: #ff7a90; }
+.pg-hue-slate { --pg-hue: #9eabc0; }
+
+.pg-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+.pg-themes figure { margin: 0; }
+.pg-themes img { width: 100%; height: auto; }
+.pg-themes figcaption { margin-top: 0.4rem; font-family: var(--pg-display); font-weight: 650; text-align: center; }
+@media (max-width: 760px) { .pg-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

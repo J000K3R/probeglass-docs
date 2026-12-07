@@ -18,7 +18,7 @@ field instead. Wherever it is set, the symbol is then drawn beside the name in e
 view: the cards, the list, the tree, the wall and the sensor's own detail dialog.
 
 <img
-  src="/img/icon-picker.png"
+  src={require('@site/static/img/icon-picker.png').default}
   alt="The icon picker open on the sensor form: a search field at the top labelled Search by name, a row for No icon, then twenty-six built-in drawings with their names — Router, Switch, Server, NAS, Container, Cloud, Internet, Database — and below them the uploaded images and an Upload an image button."
   width="1600"
 />

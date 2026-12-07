@@ -80,7 +80,7 @@ const config = {
     ({
       image: 'img/social-card.svg',
       colorMode: {
-        defaultMode: 'light',
+        defaultMode: 'dark',
         respectPrefersColorScheme: true,
       },
       navbar: {

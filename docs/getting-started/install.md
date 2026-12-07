@@ -194,7 +194,7 @@ is what tells two containers on one machine apart.
 The first request to a fresh database redirects the dashboard to a setup screen:
 
 <img
-  src="/img/setup.png"
+  src={require('@site/static/img/setup.png').default}
   alt="The setup screen: the ProbeGlass mark, a Username field, a Password field with a strength bar, a Repeat password field and a Continue button."
   width="1600"
 />
