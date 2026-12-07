@@ -191,7 +191,7 @@ is the source of truth — this page mirrors it.
   and history stay out; that is what the JSON backup is for. Example data is left
   out unless it is asked for.
 
-## In progress — 0.3.x
+## Done — 0.3.0
 
 - **A `/metrics` endpoint.** A homelab that already runs a monitoring stack scrapes
   ProbeGlass instead of duplicating its checks. Sensor status, the three uptime
@@ -227,9 +227,9 @@ is the source of truth — this page mirrors it.
   revocable and separate from the selection; no target or probe detail is drawn.
   See [The public status page](/operations/status-page).
 
-## Next — 0.3.x and beyond
+## Next — 0.4.0 and beyond
 
-The rest of 0.3.0, ordered by value per unit of work.
+What 0.4.0 can hold, ordered by value per unit of work.
 
 - **SLA reports.** Monthly uptime per sensor and per group as a printable summary,
   built from the daily rollups that are already kept forever.
