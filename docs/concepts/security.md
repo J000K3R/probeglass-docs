@@ -128,6 +128,13 @@ so is not affected by any of that. Treat it like a root password: in a secret
 store, not in a shell history, and rotated when anyone who had it leaves.
 :::
 
+**Read-only keys.** Named keys that can read what a viewer can read and can
+**change nothing**: every write with one is refused, the viewer's own preferences
+included. They are for a wall display, Home Assistant or a script that only looks,
+so none of them has to hold the administrator's key. Each is shown once, stored
+only as a SHA-256 digest, and revoked on its own under **Settings → Access →
+Read-only keys**. See [Read-only keys](/reference/api#read-only-keys).
+
 **Metrics token.** A second generated credential, and a much smaller one: it can
 read `GET /metrics` and nothing else. A Prometheus scraper is another program
 reading the installation on a schedule, and handing it the API key would also hand
@@ -500,7 +507,8 @@ To be clear about the boundaries:
 - **Login rate limiting is per process and in memory.** It is a speed bump
   against casual guessing, not a defence against a distributed attack.
 - **The API key is a single string with no expiry and no scopes**, and it is an
-  administrator. See [Authentication](#authentication).
+  administrator. Use a read-only key for anything that only reads. See
+  [Authentication](#authentication).
 
 If any of those are wrong for your deployment, the first step is a reverse proxy
 with TLS and an IP allowlist, which is two lines of nginx configuration — and the

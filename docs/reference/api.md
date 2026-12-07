@@ -38,6 +38,31 @@ account either, so disabling one has no effect on it. Keep it in a secret store
 and rotate it when anyone who had it leaves.
 :::
 
+### Read-only keys {#read-only-keys}
+
+For anything that only looks — a wall display, Home Assistant, a script that draws
+a graph — make a **read-only key** instead, under **Settings → Access → Read-only
+keys**. It is sent the same way as the API key, in `X-API-Key` or as a bearer
+token, and it starts with `pgr_`:
+
+```bash
+curl -H "X-API-Key: pgr_…" http://localhost:8080/api/sensors
+```
+
+A read-only key can read every route a viewer can read. **Every write is refused
+with `403`**, including the ones a signed-in viewer may make, such as their own
+preferences, because there is no person behind a key whose preferences they would
+be. Each key has a name, is shown in full **only once** when it is made, and can be
+revoked on its own; the list shows its last four characters and when it was last
+used. ProbeGlass stores only a SHA-256 digest of it, so a backup carries the
+digest and a restored key keeps working.
+
+| Method | Path | Purpose | Role |
+|---|---|---|---|
+| `GET` | `/api/read-keys` | The keys: name, last four characters, who made it, when, and when it was last used. Never the key itself | admin |
+| `POST` | `/api/read-keys` | `{"name":"Home Assistant"}` — make a key. The response is the only place the key ever appears, as `secret` | admin |
+| `DELETE` | `/api/read-keys/{id}` | Revoke a key; the next request with it is refused | admin |
+
 An account with a second factor answers the first step differently:
 
 ```bash
