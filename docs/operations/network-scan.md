@@ -1,66 +1,110 @@
 ---
 title: Scanning a network
 sidebar_label: Network scan
-description: Look at a private IPv4 range, see which hosts answer, and turn the result into sensors.
+description: Look at your home network, see what each device is, and turn the ones worth watching into sensors.
 ---
 
 # Scanning a network
 
-The sensor catalogue has a **Scan network** button for the first setup: give it a
-private range and it looks for the hosts and services ProbeGlass already knows how
-to watch, then offers them as sensors.
+The sensor catalogue has a **Network scan** for the first setup. It looks at your
+home network, tells you what each device is — router, NAS, server, printer, phone —
+and suggests the checks that make sense for it.
 
-## What it does
+## Step 1: choose the network
 
 1. Open **New sensor** and choose the **Network scan** tab, next to Templates and
    Single sensor.
-2. Enter a private IPv4 range — `192.168.1.0/24`, up to 256 addresses — and,
-   optionally, SNMP credentials.
-3. **Scan.** Without SNMP the scan is TCP only. With credentials it also asks each
-   answering device for its `sysDescr`, which is what lets it name a QNAP,
-   Synology, UniFi, MikroTik, Proxmox or TrueNAS and suggest that template's checks.
-4. The usual checks start ticked: ping, the web interfaces, a recognised
-   application's own checks, SSH, the certificate on 443 and the SNMP checks. The
-   others (SMTP, DNS, SMB, printing, MQTT, a certificate on another port) are
-   offered unticked. Choose the group for the new sensors and **Add selected
-   sensors**.
+2. The network is filled in already. ProbeGlass takes it from its own network
+   card, from the address you opened the dashboard on, or from the DNS server
+   Docker passed down from the host, which is usually your router. It never
+   offers a Docker network. A chip under the field names each network it found
+   and where from; type another one if it guessed wrong. Up to 256 addresses
+   (`/24`) can be scanned.
+3. **Look closely at servers** is on by default: on a host with SSH or several
+   services the scan tries about 250 more ports where self-hosted applications
+   usually live.
+4. **SNMP credentials** are optional. With them a device that answers SNMP also
+   says what it is (`sysDescr`), which names a QNAP, Synology, UniFi, MikroTik,
+   Proxmox or TrueNAS and brings that template's SNMP checks.
+5. **Scan.** A `/24` usually takes 10 to 40 seconds.
 
-The scan dials a fixed list of ports — the ones the templates in this program
-already use (SSH, HTTP/HTTPS, SMB, MQTT, the web interfaces of common homelab apps,
-and so on). It is not a general-purpose port scanner and there is no field for an
-arbitrary port list.
+## Step 2: choose what to watch
+
+The second dialog lists every device that answered — to a port, to ping, or by
+being in the neighbour table — in two lists:
+
+- **Worth watching**: routers, network gear, NAS boxes, servers, printers,
+  smart-home devices with a service of their own. Their usual checks start ticked.
+- **Other devices**, folded away: phones, computers, speakers, TVs and devices
+  with nothing to check. They come and go by design, so a sensor on one would
+  only report that somebody went home. Their checks are offered unticked, with a
+  sentence that says why.
+
+Each device shows what the scan could find out about it:
+
+| Shown | Where it comes from |
+| --- | --- |
+| Name | mDNS (`Nicos-iPhone`), NetBIOS (Windows, Samba) or reverse DNS |
+| Kind, system and model | the title of its web page (`FRITZ!Box`, `Synology DiskStation`, `Proxmox`), its SSH greeting (`Debian`, `Ubuntu`, Dropbear on access points), SNMP, its name, and the TTL of its ping reply (64 Linux/Apple, 128 Windows, 255 network gear) as a last hint |
+| MAC address and maker | the host's neighbour table and the IEEE registry; only with `network_mode: host`, see below. A *private* address is one a phone made up. |
+| Services | the open ports in words (`SSH`, `HTTPS`, `Vaultwarden (8080)`); a server with many ports gets a table of port, protocol and application |
+
+At the top you can **search** across all of that (name, IP, maker, system,
+application) and **filter**: switch device types off (no phones, no media) or
+kinds of check (no certificates, no ping). What a filter hides is not created.
+The tick beside each device's name selects or clears all of its checks;
+**Restore recommendation** and **Untick all** work on what the filters show.
+Choose the group for the new sensors and **Add selected sensors**.
 
 ## What it suggests
 
-Each host is shown with the name reverse DNS gives it, its open ports (HTTPS ones
-marked) and the applications it was recognised as.
-
-- **Ping** for every host that answered.
+- **Ping** for every device worth watching.
 - **A recognised application's own checks** when its port answered: Jellyfin's
-  health text, Home Assistant, Immich, Uptime Kuma, Plex, InfluxDB, Mosquitto
-  and the others the catalogue knows. A check that needs an API key (the *arr
-  apps) is left to the catalogue, where the key can be entered.
-- **A web check** for every other web port. Each port is asked for a TLS
-  handshake, so Proxmox on 8006 or DSM on 5001 gets an `https://` check rather
-  than one that can only fail, and a **certificate** check for 443 (or the one
-  HTTPS port a host has).
+  health text, Home Assistant, Immich, Uptime Kuma, Plex, InfluxDB, Mosquitto and
+  the others the catalogue knows. A check that needs an API key (the *arr apps) is
+  left to the catalogue, where the key can be entered.
+- **A web check per application.** Every web port is opened and named after its
+  page's title, so the check reads "Vaultwarden (port 8080)". Error pages and web
+  server placeholders do not count as applications. Each port is asked for a TLS
+  handshake, so Proxmox on 8006 or DSM on 5001 gets an `https://` check. One
+  application on 80 and 443 gets one ticked check (the HTTPS one); an appliance
+  such as a router or printer gets one web check ticked rather than one per port;
+  on a server, ports whose page did not name itself are offered unticked.
+- **A certificate check** for 443, or the one HTTPS port a host has.
 - **SSH, SMTP, DNS, SMB, IPP and MQTT** as service checks when those ports are
-  open.
-- **Uptime** over SNMP, plus the SNMP checks of the matching template when the
-  device identified itself (a QNAP's temperatures, for example).
-- The sensors are named after what they watch — "Jellyfin · Health", "nas ·
-  SSH server" — rather than after an address.
+  open; only SSH starts ticked.
+- **Uptime** over SNMP, plus the SNMP checks of the matching template.
+- Sensors are named after what they watch — "Vaultwarden (mos)", "Jellyfin ·
+  Health", "nas · SSH server" — and get a port or a number when a name is taken.
+
+## MAC addresses and makers
+
+A container on a Docker bridge sees the LAN through network address translation,
+so it never learns the other devices' MAC addresses; the scan then says so in a
+note and identifies devices by everything else. To see MAC addresses and makers,
+run ProbeGlass with the host's network:
+
+```yaml
+services:
+  probeglass:
+    network_mode: host   # instead of the ports: section
+```
+
+and open the dashboard on the host's port 8080. Ping-only devices are found with
+`cap_add: NET_RAW`, which the shipped compose file already sets.
 
 ## Limits
 
 - **Private networks only.** RFC1918, loopback and link-local IPv4 ranges are
   accepted; a public range is refused before anything is dialled.
 - **At most 256 addresses.** Use `/24` or smaller.
+- **A fixed port list.** The scan dials the ports the templates use and, on
+  servers, a fixed list of common application ports. It is not a general-purpose
+  port scanner and there is no field for an arbitrary port list.
 - **Administrators only.** A scan dials addresses the caller chose and creates
   sensors, so it belongs with the other configuration actions.
 - **Credentials are not stored.** The SNMP values are used for the scan; the
   sensors that are created carry the ones their checks need, masked in the API like
   every other credential.
 
-A `/24` with all ports closed can take half a minute. The scan has a 90-second
-budget and reports a timeout rather than running forever.
+The scan has a 90-second budget and reports a timeout rather than running forever.
