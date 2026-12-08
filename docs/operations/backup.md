@@ -56,6 +56,24 @@ The two scopes exist because a copy of the database cannot express either of the
 A backup that is "everything except the history" is a description of a
 configuration, and a file copy has no way to be that.
 
+### Scheduled backups {#scheduled-backups}
+
+Below the download buttons, ProbeGlass can write the backup on its own: **every
+day** or **every week** at an hour you set, with or without history, into
+`<data>/backups`, keeping the last 1 to 90 files. **Back up now** writes one by
+hand; those are never pruned.
+
+Each saved backup is listed with its size and date and can be downloaded,
+restored or deleted from the list. A box that was off at the scheduled hour
+catches up a few minutes after it starts, and a run that failed says so in the
+panel.
+
+The files are readable by ProbeGlass only (mode 0600) and hold the same secrets as
+a downloaded backup — [read why](/concepts/security#backup-secrets). Because they
+live in the data directory, a backup tool that already saves it takes them along;
+a [Duplicati](/concepts/sensors#duplicati) job pointed at `<data>/backups` takes
+them off the machine.
+
 ### The configuration file {#configuration-file}
 
 Below the backup buttons, **Configuration file → Download probeglass.yaml** writes
@@ -72,7 +90,7 @@ text, as they are in the backup.
   "format": "probeglass-backup",
   "format_version": 1,
   "schema_version": 3,
-  "app_version": "0.4.0",
+  "app_version": "0.5.0",
   "created_at": "2026-10-09T21:00:00Z",
   "scope": "history",
   "days": 30,

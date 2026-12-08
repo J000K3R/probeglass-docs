@@ -23,6 +23,7 @@ and override one value per deployment in a compose file.
 | `PROBEGLASS_TRUST_PROXY` | `trust_proxy` | `true` |
 | `PROBEGLASS_RETENTION_RAW` | `retention.raw` | `7d` |
 | `PROBEGLASS_RETENTION_HOURLY` | `retention.hourly` | `90d` |
+| `PROBEGLASS_SYSLOG_LISTEN` | `syslog_listen` | `:5514` — see [syslog sensors](/concepts/sensors#syslog) |
 | `PROBEGLASS_ADMIN_PASSWORD` | — | see below |
 
 `PROBEGLASS_CONFIG` is special: it names the configuration file rather than
@@ -51,7 +52,7 @@ This is the intended way to deploy ProbeGlass unattended:
 ```yaml
 services:
   probeglass:
-    image: ghcr.io/j000k3r/probeglass:0.4.0
+    image: ghcr.io/j000k3r/probeglass:0.5.0
     restart: unless-stopped
     ports: ["8080:8080"]
     volumes: ["probeglass-data:/data"]
@@ -112,7 +113,7 @@ The practical consequences:
 ```yaml
 services:
   probeglass:
-    image: ghcr.io/j000k3r/probeglass:0.4.0
+    image: ghcr.io/j000k3r/probeglass:0.5.0
     volumes: ["/srv/appdata/probeglass:/data"]
     cap_add: ["NET_RAW"]
     environment:

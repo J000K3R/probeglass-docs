@@ -25,6 +25,10 @@ can be declared in [YAML](/configuration/file).
 | `dns` | a hostname | A DNS lookup against a resolver you choose, asserting on the records |
 | `docker` | a container name | The state, health and restart count of a container on this host |
 | `snmp` | a host or `host:port` | One OID from a switch, router or NAS, checked against a value you set |
+| `docker_updates` | `*` or container names | Which running containers have a newer image under the same tag |
+| `syslog` | a sender's IP or host name | The syslog messages a device sent: errors, a pattern, or silence |
+| `duplicati` | a Duplicati address | Every backup job on a Duplicati server: overdue, failed or never run |
+| `nut` | `ups@host` or a host | A UPS through Network UPS Tools: mains or battery, charge, runtime, load |
 
 In the dashboard the types are grouped as **Web**, **Network**, **Services** and
 **Infrastructure**, in a chooser with a search field rather than a long
@@ -322,6 +326,43 @@ container is up and how often it has restarted, and asks nothing of a health che
 that may not exist. In the dashboard the same choice is the empty entry in the
 health chips, the first one labelled "only check that it runs".
 
+## 🆕 `docker_updates` {#docker-updates}
+
+Target: `*` for every running container, or a comma-separated list of container
+names.
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `socket` | string | `/var/run/docker.sock` | Path to the Docker socket |
+| `ignore` | string | — | Comma-separated container names to leave out |
+| `alert` | bool | `false` | An available update is a problem, not only a line in the message |
+
+The probe reads the image each container runs from the Docker socket, asks the
+image's registry which manifest the tag points at now, and reports the container
+when none of the image's digests is that one: the container runs
+`nextcloud:latest`, and `latest` has moved on. It asks with a `HEAD` request, which
+Docker Hub does not count against its pull limit, and it never pulls, restarts or
+changes anything.
+
+Public images on Docker Hub, GHCR, lscr.io, Quay and other registries that hand
+out anonymous tokens work without a login. An image it cannot check — one built
+locally, one from a private registry, one pinned by digest — is named in the
+message with the reason, and does not make the sensor fail. The sensor fails only
+when nothing at all could be checked, or, with `alert`, when an update is there.
+
+The interval is at least 15 minutes and defaults to six hours in the dashboard:
+images do not change by the minute, and registries are entitled to notice a
+program that asks as if they did.
+
+```yaml
+- name: Container updates
+  type: docker_updates
+  target: "*"
+  interval: 6h
+  options:
+    ignore: probeglass, watchtower
+```
+
 ## 📡 `snmp` {#snmp}
 
 Target: a hostname or IP, optionally with a port — a bare host means port 161.
@@ -563,6 +604,112 @@ use":
     resolver: 192.168.1.1:53
     record_type: A
     expected: 192.168.1.42
+```
+
+## 📜 `syslog` {#syslog}
+
+Target: the sender — its IP address, or the host name its messages carry.
+
+A syslog sensor does not send anything. ProbeGlass listens for syslog when
+[`PROBEGLASS_SYSLOG_LISTEN`](/configuration/environment) is set, for example to
+`:5514`, over UDP and TCP, in both common formats (RFC 3164 and RFC 5424), and keeps
+the last 200 messages of each sender in memory. Map the port the devices send to,
+usually 514, onto it:
+
+```yaml
+    environment:
+      PROBEGLASS_SYSLOG_LISTEN: ":5514"
+    ports:
+      - "514:5514/udp"
+      - "514:5514/tcp"
+```
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `severity` | string | `err` | A message at this severity or worse is a problem; `none` switches it off |
+| `match` | string | — | A message matching this pattern is a problem (case-insensitive), e.g. `link down\|disk failure` |
+| `recover` | string | — | A message matching this pattern after a problem clears it at once |
+| `hold` | int | `15` | Minutes the sensor stays down after the last problem (1–1440) |
+| `silence` | int | `0` | No message at all for this many minutes is a problem too; `0` switches it off |
+
+Each run on the sensor's interval looks at what the receiver kept, so outages,
+alerts, reminders and uptime work the same as for any other sensor. The message
+quotes the message that made it go down.
+
+The receiver keeps messages in memory only: after a restart the sensor starts
+from nothing, and with `silence` set it waits a whole silence period before it
+calls a quiet device a problem.
+
+## 💾 `duplicati` {#duplicati}
+
+Target: the address of a Duplicati server, version 2.1 or later, such as
+`http://nas:8200`.
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `password` | secret | — | The web interface password |
+| `preauth_token` | secret | — | A token set on the server with `--webservice-pre-auth-tokens`, instead of the password |
+| `job` | string | — | Only this backup job, by name; empty for every job |
+| `max_age` | int | `0` | A job is overdue after this many hours; `0` takes it from the job's schedule |
+| `server_errors` | bool | `true` | An error the server itself reports is a problem |
+| `insecure_skip_verify` | bool | `false` | Accept a self-signed certificate |
+
+Every job is judged on its own. A job is down when its last finished run is older
+than its schedule allows — the repeat interval plus a tenth, at least two hours —
+or older than `max_age`; when its last run failed; or when it never finished one.
+The message names each job in trouble and why.
+
+The token is the better way in: it keeps the password out of ProbeGlass, and the
+server can withdraw it without changing the password anyone types.
+
+The sensor's window shows a card per job — last backup, duration, files, source
+and stored size, versions, schedule — with a strip of recent runs, their sizes and
+durations, and a table of every run with its warnings and errors, read from the
+job's log and kept for 400 runs. On the dashboard a Duplicati sensor draws one line
+per job with its last 20 runs.
+
+Pointing a Duplicati job at ProbeGlass's own [scheduled
+backups](/operations/backup#scheduled-backups) in `<data>/backups` takes them off
+the machine.
+
+## 🔋 `nut` {#nut}
+
+Target: a [Network UPS Tools](https://networkupstools.org/) server — `upsd`, port
+3493 — as `ups@host`, `host:port` or just the host, in which case the first UPS it
+lists is used.
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `ups` | string | — | The UPS name on the server, instead of the `ups@` in the target |
+| `nut_user` | string | — | A `upsd` user, only if the server wants a login to read |
+| `nut_password` | secret | — | Its password |
+| `min_charge` | int | `0` | A charge below this percentage is a problem; `0` switches it off |
+| `min_runtime` | int | `0` | A runtime below this many minutes is a problem; `0` switches it off |
+| `ignore_on_battery` | bool | `false` | A power cut alone is not a problem; a low battery still is |
+
+A power cut (the UPS on battery), a low battery, an overload, a battery that needs
+replacing, an output that is off or a forced shutdown is a problem. The message
+reads like `2U_1500VA_230V: on mains · battery 100% · runtime 42 min · load 18%`.
+
+Each probe also stores the UPS's numbers — charge, runtime, load, watts, input and
+output voltage, frequency, battery voltage and temperature, whichever it reports.
+The sensor's window is an overview of the UPS rather than a latency chart: its
+state, charge, runtime and load; panels for power and for the device, with model,
+serial, rated power and the last self-test; every variable it reports; and charts
+of charge and load, runtime, power and voltage, with power cuts shaded. The charts
+reach back as far as the [raw probes are kept](/concepts/history). On the
+dashboard the card shows charge and load as bars.
+
+The UPS itself usually hangs on USB from one machine, which runs NUT. Some UPSes,
+such as the UniFi UPS models, run a NUT server of their own.
+
+```yaml
+- name: UPS
+  type: nut
+  target: ups@nas
+  interval: 60s
+  options:
+    min_runtime: 10
 ```
 
 ## ✅ Validation {#validation}

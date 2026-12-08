@@ -170,6 +170,9 @@ route as `/status/…`, not the token.
 | `POST` | `/api/sensors/validate` | Validate a draft without saving; add `"probe": true` to run it once | operator |
 | `POST` | `/api/sensors/{id}/probe` | Run now: store a result, no incident, no alert | operator |
 | `POST` | `/api/sensors/{id}/ack` | Acknowledge, suppressing reminders until it recovers | operator |
+| `GET` | `/api/sensors/{id}/duplicati?runs=60` | A [Duplicati](/concepts/sensors#duplicati) sensor's jobs and their recent runs | viewer |
+| `GET` | `/api/sensors/{id}/ups` | Every variable a [UPS](/concepts/sensors#nut) sensor's UPS reports, read live | viewer |
+| `GET` | `/api/sensors/{id}/metrics?range=24h` | The numbers a sensor stores besides its latency (a UPS's charge, load, voltages), averaged into buckets as `{"points":[{"ts":…,"values":{…}}]}` | viewer |
 | `PUT` | `/api/sensor-order` | `{"ids":[3,1,2]}` — dashboard order | admin |
 
 `PUT` and `PATCH` are separate on purpose. `PUT` takes a whole sensor and is an
@@ -297,6 +300,10 @@ the way.
 | `GET` | `/api/channel-types` | Per channel type: its label, its field descriptions, and a numbered `setup` recipe for getting the credentials — this is what drives the editor dialog, and what the documentation's [per-type recipes](/concepts/alerts#getting-the-credentials) are written from | viewer |
 | `POST` | `/api/channels/test` | Send a test through a channel that is not saved yet | admin |
 | `POST` | `/api/channels/{id}/test` | Send a test through a stored channel | admin |
+| `GET` | `/api/report` | The [weekly report](/concepts/alerts#weekly-report)'s schedule, channels, last run and next one | admin |
+| `PUT` | `/api/report` | `{"enabled":true,"weekday":1,"hour":8,"channel_ids":[1,2]}` | admin |
+| `GET` | `/api/report/preview` | The report as it would go out now, as `{"title":"…","body":"…"}` | admin |
+| `POST` | `/api/report/send` | Send it now; `{"channel_ids":[…]}` optionally picks other channels | admin |
 
 ### Settings and your own account
 
@@ -355,6 +362,15 @@ Administrators only.
 | `DELETE` | `/api/users/{id}` | Delete the account and its recovery codes |
 | `POST` | `/api/users/{id}/password` | `{"new_password":"…"}` — reset without the old password, signing that person out everywhere |
 
+| `GET` | `/api/invites` | Open and used invitations |
+| `POST` | `/api/invites` | `{"role":"viewer","note":"…","days":7}` — the answer carries the link, once |
+| `DELETE` | `/api/invites/{id}` | Withdraw an unused invitation |
+
+Accepting an invitation is public and throttled: `POST /api/invite/check` with
+`{"token":"…"}` says whether a link is still good, and `POST /api/invite/accept`
+with `{"token":"…","username":"…","password":"…"}` makes the account and signs it
+in.
+
 Two rules are enforced here rather than in the interface: the last active
 administrator cannot be deleted, demoted or disabled, and nobody can delete or
 disable themselves. Both answer `409`.
@@ -366,6 +382,12 @@ disable themselves. Both answer `409`.
 | `GET` | `/api/backup?scope=config\|history&days=7\|30\|90\|all` | Write the installation out as one JSON document | admin |
 | `POST` | `/api/restore` | Read one back in. The file **is** the request body | admin |
 | `GET` | `/api/config/export?examples=1` | Write the sites, channels and sensors as a `probeglass.yaml` | admin |
+| `GET` | `/api/backups` | The [scheduled backups](/operations/backup#scheduled-backups): the schedule, the last run, and every saved file | admin |
+| `PUT` | `/api/backups/schedule` | `{"schedule":"daily","hour":3,"scope":"history","days":30,"keep":14}` — `schedule` is `off`, `daily` or `weekly` (with `weekday`, 0 = Sunday) | admin |
+| `POST` | `/api/backups` | Write a backup now, kept until deleted | admin |
+| `GET` | `/api/backups/{name}` | Download a saved backup | admin |
+| `DELETE` | `/api/backups/{name}` | Delete it | admin |
+| `POST` | `/api/backups/{name}/restore` | Restore from it | admin |
 
 `scope=config` (the default) writes the settings, the sites, the sensors, the
 channels and the accounts. `scope=history` writes all of that **plus** the

@@ -20,6 +20,8 @@ channel never delays the others, and never suppresses them.
 
 | Channel | Required fields | Optional fields |
 |---|---|---|
+| E-mail | `host`, `from`, `to` | `port`, `security`, `username`, `password` |
+| Home Assistant | `server_url`, `token`, `service` | `open_dashboard` |
 | Telegram | `bot_token`, `chat_id` | `thread_id`, `silent` |
 | Discord | `webhook_url` | `username` |
 | Matrix | `homeserver_url`, `access_token`, `room_id` | — |
@@ -54,6 +56,34 @@ because this page is what you have open when you are hunting for the token.
   alt="The New channel dialog on Telegram: the four fields, and beneath them a numbered list headed Setting up Telegram that says where the token and the chat ID come from."
   width="1600"
 />
+
+### E-mail
+
+1. Enter the SMTP server and its port: 587 with **STARTTLS** is the usual one,
+   465 with **TLS** the other. **None** is for a relay on your own network and
+   sends everything, a password included, in the clear — ProbeGlass refuses to
+   send a password unencrypted unless you chose it on purpose.
+2. Fill in user and password if the server wants a login. Gmail, Outlook and most
+   other providers want an **app password** here, made in the account's security
+   settings, not the password you sign in with.
+3. Enter the sender address and one or more recipients, separated by commas.
+4. Press **Test**. A temporary refusal (4xx) is retried like any other delivery; a
+   permanent one (5xx) is not, and the server's answer is shown.
+
+### Home Assistant
+
+1. In Home Assistant, open your profile, then **Security → Long-lived access
+   tokens**, and make a token. Paste it here.
+2. Enter Home Assistant's address, such as `http://homeassistant.local:8123`.
+3. Enter the notify service to call: `notify.mobile_app_phone` for one phone, or
+   a notify group such as `notify.family` for several. The `notify.` is optional.
+4. With **Tap opens dashboard**, a tap on the notification opens the sensor in
+   ProbeGlass. That needs `PROBEGLASS_BASE_URL` set to the address your phone
+   reaches ProbeGlass at.
+
+This is the other direction from the [Home Assistant
+integration](https://github.com/j000k3r/probeglass-homeassistant), which shows
+ProbeGlass's sensors as entities in Home Assistant.
 
 ### Telegram
 
@@ -164,6 +194,21 @@ send somewhere else; the `#` is added for you.
 Nothing is sent for the individual failed probes below the retry threshold, for
 **Run now** probes, or for a sensor that was already down when ProbeGlass
 started — a container restart neither loses an outage nor re-announces one.
+
+## 📊 Weekly report {#weekly-report}
+
+At the bottom of **Alert channels**, a summary of the last seven days can go out
+once a week, on the day and at the hour you choose, through the channels you tick:
+
+- how available everything was, and how many outages there were and how long;
+- what is down right now;
+- the sensors with the most trouble, and the slowest ones;
+- how the Duplicati backup jobs stand;
+- a link to the dashboard, when `PROBEGLASS_BASE_URL` is set.
+
+**Preview** shows the report as it would go out, **Send now** sends it at once.
+A ProbeGlass that was off at the hour sends the missed report shortly after it
+starts. The panel shows when the last one went out and, if it failed, why.
 
 ## ⏫ Escalation {#escalation}
 

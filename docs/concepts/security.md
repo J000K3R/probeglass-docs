@@ -23,6 +23,21 @@ more people, their roles, their second factor — is managed under
   width="1600"
 />
 
+### Invitations {#invitations}
+
+Instead of choosing a password for somebody, an administrator makes an
+**invitation** under **Settings → Access → Users**: a one-time link with a role, a
+note, and a validity of 1, 7 or 30 days. The person opens it, picks their own
+username and password, and is signed in.
+
+The link is shown once and stored only as a digest. The secret part lives in the
+address's fragment, after the `#`, so it never reaches a server log or a proxy. It
+works exactly once, can be withdrawn while unused, and the list says who used each
+link and when. The public steps of accepting it are throttled like a sign-in.
+
+The user list also shows when each account was last active, not only when it last
+signed in.
+
 ### Roles
 
 Three roles, and the difference between them is what they may *change*, never
@@ -483,7 +498,7 @@ be one.
 ## ⚠️ What is not protected {#what-is-not-protected}
 
 :::danger This is not ready for the internet
-Everything below is a boundary of a version 0.4.0 installation, and taken together
+Everything below is a boundary of a version 0.5.0 installation, and taken together
 they mean ProbeGlass must not be reachable from outside your own network yet. A
 reverse proxy with TLS and an allowlist is for a LAN; it is not a way to publish
 this. See [Running behind a reverse proxy](/operations/reverse-proxy) for the
