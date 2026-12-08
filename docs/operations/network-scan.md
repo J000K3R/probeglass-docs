@@ -15,7 +15,9 @@ and suggests the checks that make sense for it.
 1. Open **New sensor** and choose the **Network scan** tab, next to Templates and
    Single sensor.
 2. The network is filled in already. ProbeGlass takes it from its own network
-   card, from the address you opened the dashboard on, or from the DNS server
+   card, from the host's routing table when it is mounted (see
+   [MAC addresses and makers](#mac-addresses-and-makers)), from the address you
+   opened the dashboard on, or from the DNS server
    Docker passed down from the host, which is usually your router. It never
    offers a Docker network. A chip under the field names each network it found
    and where from; type another one if it guessed wrong. Up to 256 addresses
@@ -46,7 +48,7 @@ Each device shows what the scan could find out about it:
 | --- | --- |
 | Name | mDNS (`Nicos-iPhone`), NetBIOS (Windows, Samba) or reverse DNS |
 | Kind, system and model | the title of its web page (`FRITZ!Box`, `Synology DiskStation`, `Proxmox`), its SSH greeting (`Debian`, `Ubuntu`, Dropbear on access points), SNMP, its name, and the TTL of its ping reply (64 Linux/Apple, 128 Windows, 255 network gear) as a last hint |
-| MAC address and maker | the host's neighbour table and the IEEE registry; only with `network_mode: host`, see below. A *private* address is one a phone made up. |
+| MAC address and maker | the host's neighbour table and the IEEE registry; on a Docker bridge only with the `/host/net` mount or `network_mode: host`, see below. A *private* address is one a phone made up. |
 | Services | the open ports in words (`SSH`, `HTTPS`, `Vaultwarden (8080)`); a server with many ports gets a table of port, protocol and application |
 
 At the top you can **search** across all of that (name, IP, maker, system,
@@ -81,8 +83,25 @@ Choose the group for the new sensors and **Add selected sensors**.
 
 A container on a Docker bridge sees the LAN through network address translation,
 so it never learns the other devices' MAC addresses; the scan then says so in a
-note and identifies devices by everything else. To see MAC addresses and makers,
-run ProbeGlass with the host's network:
+note and identifies devices by everything else. The host does learn them: it
+forwards every probe of the scan and resolves each answering device's MAC
+address. Hand the container the host's network tables, read-only, and the scan
+reads them from there:
+
+```yaml
+services:
+  probeglass:
+    volumes:
+      - probeglass-data:/data
+      - /proc/1/net:/host/net:ro
+```
+
+The mount also gives the scan dialog the host's routing table, so it fills in
+the right home network on a bridge too. It shows the host's network tables
+(neighbours, routes, open connections) and nothing else; it gives no way to
+change them.
+
+The other way is the host's network itself:
 
 ```yaml
 services:
@@ -90,7 +109,7 @@ services:
     network_mode: host   # instead of the ports: section
 ```
 
-and open the dashboard on the host's port 8080. Ping-only devices are found with
+with the dashboard on the host's port 8080. Ping-only devices are found with
 `cap_add: NET_RAW`, which the shipped compose file already sets.
 
 ## Limits
