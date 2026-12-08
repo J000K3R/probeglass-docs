@@ -98,10 +98,20 @@ Target: a full URL, including the scheme.
 | `follow_redirects` | bool | `true` | Set false to treat a redirect as the answer |
 | `insecure_skip_verify` | bool | `false` | Accept self-signed certificates. **Per sensor, never global** |
 | `cert_warn_days` | int | — | Fail when the certificate expires within this many days |
+| `json_path` | string | — | A field of a JSON answer to judge with `json_expect`, `json_present`, `json_min` or `json_max` |
+| `unit` | string | — | With `json_path`: the value's unit (`%`, `°C`). The value is then stored per probe, shown on the card and drawn as a chart |
+| `show` | string | — | A JSON field to put into the message, such as `version` |
+| `show_label` | string | — | The word before it: `Nextcloud` makes "HTTP 200 OK · Nextcloud 32.0.2" |
+| `show_text` | bool | `false` | Put the first line of a text answer into the message ("Healthy") |
 
 `body_contains` and `expected_status` together are what turn a liveness sensor
 into one that means something. A reverse proxy whose backend is dead usually
 returns `200 OK` with an error page; only the body assertion catches that.
+
+`show`, `show_label` and `show_text` change nothing about up or down: they make
+the message say what the application says about itself, which is the line worth
+reading on a card. The application templates use them for versions and health
+texts.
 
 `insecure_skip_verify` exists because self-signed certificates are normal in a
 homelab. It is never enabled globally and never inferred — if you want it, you
@@ -350,6 +360,13 @@ locally, one from a private registry, one pinned by digest — is named in the
 message with the reason, and does not make the sensor fail. The sensor fails only
 when nothing at all could be checked, or, with `alert`, when an update is there.
 
+The card says **2 updates** or **Up to date** rather than "Up", and the sensor's
+window lists every container: the ones with an update first, with the running
+version and the one available when the image carries an
+`org.opencontainers.image.version` (or linuxserver `build_version`) label, then
+the ones that could not be checked and why, then the rest. Where an image has no
+version label the short digests are shown instead.
+
 The interval is at least 15 minutes and defaults to six hours in the dashboard:
 images do not change by the minute, and registries are entitled to notice a
 program that asks as if they did.
@@ -381,6 +398,9 @@ Target: a hostname or IP, optionally with a port — a bare host means port 161.
 | `context_name` | string | — | v3 context, usually empty |
 | `expect` | string | — | Fail unless the value contains this substring |
 | `min`, `max` | number | — | Bounds a numeric value must lie within |
+| `unit` | string | — | The value's unit, such as `°C` or `%`. Known objects (temperatures, loads, levels) get theirs without it |
+| `percent_of` | string | — | A second OID holding the maximum: the value is shown and judged as its share, in percent. For toner and ink levels |
+| `profile` | string | — | `apc-ups` reads an APC UPS as a whole instead of one OID; see below |
 
 This is one `GET` of **one OID**. No walk and no traps — a switch, a router or a
 NAS answers "how warm is the CPU", "how long has it been up" and "how much ink is
@@ -398,7 +418,17 @@ random bits as hex, shows the value and copies it, so it can be entered on the
 device and in the sensor in the same step. The same button appears on an HTTP
 basic-auth password and on a generic webhook's HMAC secret.
 
-You must give at least one of `expect`, `min` or `max`. That the agent answered at
+A numeric value is stored with every probe, so the card shows it — `43 °C`,
+`87%` — and the sensor's window draws it over time with the `min`/`max` limits,
+instead of a response time that says nothing about a temperature.
+
+With `profile: apc-ups` the sensor reads the APC PowerNet MIB in one request:
+status, charge, runtime, load, voltages, temperature, the last self-test and the
+reason for the last switch to battery. It is judged and shown exactly like a
+[`nut`](#nut) UPS, with the same options (`min_charge`, `min_runtime`,
+`ignore_on_battery`) and the same window; the APC template uses it.
+
+You must give at least one of `expect`, `min` or `max` (not with a profile). That the agent answered at
 all is what a `ping` already tells you, so the value has to be judged against
 something you wrote down, or the sensor is a liveness check wearing a number.
 

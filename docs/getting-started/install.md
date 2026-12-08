@@ -34,9 +34,9 @@ The image lives on the GitHub Container Registry as
 `ghcr.io/j000k3r/probeglass`. It is public, so pulling it needs no account and
 no `docker login`.
 
-Every release carries three tags. **`0.5.0`** is the exact version and never
-changes under you; `0.5` follows the 0.5.x patch releases; `latest` follows the
-newest release of all. The commands below pull `0.5.0`, so the version changes
+Every release carries three tags. **`0.6.0`** is the exact version and never
+changes under you; `0.6` follows the 0.6.x patch releases; `latest` follows the
+newest release of all. The commands below pull `0.6.0`, so the version changes
 when you edit that line rather than when a container restarts. Each image also
 carries the commit it was built from (`sha-4a1c2e7`), which is the tag to pin if
 you want one exact build.
@@ -54,8 +54,8 @@ cd probeglass
 docker compose up -d
 ```
 
-The compose file pins `ghcr.io/j000k3r/probeglass:0.5.0`. Change that line to
-`0.5` or `latest` if you would rather it followed the patch releases or the
+The compose file pins `ghcr.io/j000k3r/probeglass:0.6.0`. Change that line to
+`0.6` or `latest` if you would rather it followed the patch releases or the
 newest release; the deployment stays reproducible either way.
 
 </TabItem>
@@ -68,7 +68,7 @@ docker run -d \
   -p 8080:8080 \
   -v probeglass-data:/data \
   --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.5.0
+  ghcr.io/j000k3r/probeglass:0.6.0
 ```
 
 Notes on the flags:
@@ -223,7 +223,7 @@ To skip the interactive step in an automated deployment, set
 docker run -d --name probeglass -p 8080:8080 \
   -v probeglass-data:/data \
   -e PROBEGLASS_ADMIN_PASSWORD='correct horse battery staple' \
-  ghcr.io/j000k3r/probeglass:0.5.0
+  ghcr.io/j000k3r/probeglass:0.6.0
 ```
 
 This creates an account called **`admin`** with that password. It is read **only

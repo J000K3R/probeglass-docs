@@ -10,7 +10,7 @@ description: A small, self-hosted watchdog for your homelab — one binary, one 
 import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
 
 <Hero
-  release="0.5.0: Duplicati, UPS and container updates as sensors, e-mail and Home Assistant alerts, a weekly report"
+  release="0.6.0: sensors say what they measured — values with units, APC UPS, container versions, a smarter scan"
   releaseTo="/development/roadmap"
   title="Know when something in your homelab breaks."
   lede="A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
@@ -78,7 +78,7 @@ Mist, Graphite and Plum complete the set, or Auto follows your system. See
 ```bash
 docker run -d --name probeglass --restart unless-stopped \
   -p 8080:8080 -v probeglass-data:/data --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.5.0
+  ghcr.io/j000k3r/probeglass:0.6.0
 ```
 
 Open [http://localhost:8080](http://localhost:8080), create the administrator
@@ -173,7 +173,7 @@ building the image needs nothing but the Go toolchain.
 
 ## 📌 Project status {#project-status}
 
-Version 0.5.0 — the foundation is in place and works; the feature set is still
+Version 0.6.0 — the foundation is in place and works; the feature set is still
 growing. The dashboard ships in English and German. The UI is built on a message
 catalogue, so an additional language is a dictionary file and one picker entry, and
 translated documentation is a locale directory in this repository.

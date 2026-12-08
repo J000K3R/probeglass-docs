@@ -19,8 +19,11 @@ to watch, then offers them as sensors.
 3. **Scan.** Without SNMP the scan is TCP only. With credentials it also asks each
    answering device for its `sysDescr`, which is what lets it name a QNAP,
    Synology, UniFi, MikroTik, Proxmox or TrueNAS and suggest that template's checks.
-4. Every suggestion starts ticked. Untick what you do not want, choose the group
-   for the new sensors, and **Add selected sensors**.
+4. The usual checks start ticked: ping, the web interfaces, a recognised
+   application's own checks, SSH, the certificate on 443 and the SNMP checks. The
+   others (SMTP, DNS, SMB, printing, MQTT, a certificate on another port) are
+   offered unticked. Choose the group for the new sensors and **Add selected
+   sensors**.
 
 The scan dials a fixed list of ports — the ones the templates in this program
 already use (SSH, HTTP/HTTPS, SMB, MQTT, the web interfaces of common homelab apps,
@@ -29,13 +32,24 @@ arbitrary port list.
 
 ## What it suggests
 
+Each host is shown with the name reverse DNS gives it, its open ports (HTTPS ones
+marked) and the applications it was recognised as.
+
 - **Ping** for every host that answered.
-- **HTTP** or **HTTPS** for a web port, and a **TLS certificate** check for port
-  443.
+- **A recognised application's own checks** when its port answered: Jellyfin's
+  health text, Home Assistant, Immich, Uptime Kuma, Plex, InfluxDB, Mosquitto
+  and the others the catalogue knows. A check that needs an API key (the *arr
+  apps) is left to the catalogue, where the key can be entered.
+- **A web check** for every other web port. Each port is asked for a TLS
+  handshake, so Proxmox on 8006 or DSM on 5001 gets an `https://` check rather
+  than one that can only fail, and a **certificate** check for 443 (or the one
+  HTTPS port a host has).
+- **SSH, SMTP, DNS, SMB, IPP and MQTT** as service checks when those ports are
+  open.
 - **Uptime** over SNMP, plus the SNMP checks of the matching template when the
   device identified itself (a QNAP's temperatures, for example).
-- The matching template's name is shown beside the host, so a device the scan
-  cannot fully expand can still be added from the catalogue with one click.
+- The sensors are named after what they watch — "Jellyfin · Health", "nas ·
+  SSH server" — rather than after an address.
 
 ## Limits
 

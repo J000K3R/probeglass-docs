@@ -171,8 +171,9 @@ route as `/status/…`, not the token.
 | `POST` | `/api/sensors/{id}/probe` | Run now: store a result, no incident, no alert | operator |
 | `POST` | `/api/sensors/{id}/ack` | Acknowledge, suppressing reminders until it recovers | operator |
 | `GET` | `/api/sensors/{id}/duplicati?runs=60` | A [Duplicati](/concepts/sensors#duplicati) sensor's jobs and their recent runs | viewer |
-| `GET` | `/api/sensors/{id}/ups` | Every variable a [UPS](/concepts/sensors#nut) sensor's UPS reports, read live | viewer |
-| `GET` | `/api/sensors/{id}/metrics?range=24h` | The numbers a sensor stores besides its latency (a UPS's charge, load, voltages), averaged into buckets as `{"points":[{"ts":…,"values":{…}}]}` | viewer |
+| `GET` | `/api/sensors/{id}/ups` | Every variable a [UPS](/concepts/sensors#nut) sensor's UPS reports, read live (NUT, or an SNMP sensor with `profile: apc-ups`) | viewer |
+| `GET` | `/api/sensors/{id}/containers` | A [container-update](/concepts/sensors#docker-updates) sensor's last report: `{"checked":…,"containers":[{"name","image","status":"update\|current\|skipped","current","available","current_digest","available_digest","note"}]}` | viewer |
+| `GET` | `/api/sensors/{id}/metrics?range=24h` | The numbers a sensor stores besides its latency (a UPS's charge, load, voltages; an SNMP or JSON value as `value`), averaged into buckets as `{"points":[{"ts":…,"values":{…}}]}` | viewer |
 | `PUT` | `/api/sensor-order` | `{"ids":[3,1,2]}` — dashboard order | admin |
 
 `PUT` and `PATCH` are separate on purpose. `PUT` takes a whole sensor and is an

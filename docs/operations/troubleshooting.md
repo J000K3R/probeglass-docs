@@ -199,7 +199,7 @@ docker run -d --name probeglass \
   -v probeglass-data:/data \
   --cap-add NET_RAW \
   --restart unless-stopped \
-  ghcr.io/j000k3r/probeglass:0.5.0
+  ghcr.io/j000k3r/probeglass:0.6.0
 ```
 
 Nothing inside the container needs a particular host path — the whole state is one
