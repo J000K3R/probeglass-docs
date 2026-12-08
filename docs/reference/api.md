@@ -454,8 +454,7 @@ The whole procedure, both directions, and what the two scopes are for, is in
 
 | Method | Path | Purpose | Role |
 |---|---|---|---|
-| `GET` | `/api/examples` | `{"sensors":n,"results":n,"incidents":n,"sites":n}` — what the setup and `seed --demo` left behind | viewer |
-| `POST` | `/api/examples` | Load the sample data back, with an invented week of history. Answer is the `GET` shape | admin |
+| `GET` | `/api/examples` | `{"sensors":n,"results":n,"incidents":n,"sites":n}` — what `seed --demo` or an older version's setup left behind | viewer |
 | `DELETE` | `/api/examples` | Remove exactly those sensors, and their history with them | admin |
 
 The response to the `DELETE` is the same shape as the `GET`: how much went. It is
@@ -468,22 +467,9 @@ removal leaves empty — a place that has since been given a sensor of your own 
 use and stays, and the `sites` count says how many would go before anything is
 deleted.
 
-The `POST` is the way back from the `DELETE`, and it deliberately loads the
-**richer** dataset — more sensors than the setup writes, in their groups, with a
-week of invented history — rather than the four sensors a fresh installation starts
-with, which carry a shorter but real history of their own. Somebody who has just
-deleted everything and asked for it back wants to see what the dashboard looks like
-with a whole homelab on it, curves and all. The answer is the table's new totals
-rather than what this call created, because "example sensors" is what the panel is
-about.
-
-Running it twice is harmless. A name already in the table is left alone, so the
-second call creates nothing and invents nothing — the uniqueness constraint on a
-sensor name is a `409` waiting to happen, and this is where it does not happen.
-
-It answers `409` on an installation configured from a file, for the same reason
-the setup route does: the file is the source of truth for sensors, and writing
-rows it does not declare is how two sources of truth begin to disagree.
+A fresh installation has no sample data: the panel in Settings and these routes
+are for a database seeded with `seed --demo`, or set up by a version before
+0.6.0, which wrote four example sensors on its own.
 
 ### Sites
 

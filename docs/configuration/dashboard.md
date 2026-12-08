@@ -838,13 +838,11 @@ simple mode on the kitchen tablet while another keeps the full one open.
 
 ## 🧪 Sample data {#sample-data}
 
-A new installation comes with a few invented sensors so that there is something to
-look at — four of them, carrying a week of invented history, so the cards are not
-empty and nothing is grey, and standing at two invented places so that the map has
-something to draw — and `probeglass seed --demo` adds more. Both are marked in the
-database as **sample data**, and Settings has a panel that says how much of it there
-is. The picture below is of the demo set rather than of a fresh installation, so it
-is the fuller of the two: thirteen sensors at three places.
+A new installation starts empty. `probeglass seed --demo` fills one with invented
+sensors — one of every type, with a week of invented history, at three invented
+places — and versions before 0.6.0 wrote four example sensors at setup. Both are
+marked in the database as **sample data**, and while there is any, Settings has a
+panel that says how much of it there is. The picture below is of the demo set.
 
 <img
   src={require('@site/static/img/dashboard.png').default}

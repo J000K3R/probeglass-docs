@@ -55,7 +55,8 @@ is exercised too.
 
 ## What the demo set contains
 
-Thirteen sensors covering all six types, in four groups and at three places:
+One sensor of every type, plus a group of device and application templates —
+32 sensors in six groups and at three places:
 
 | Sensor | Type | Place | What it exercises |
 |---|---|---|---|
@@ -67,10 +68,21 @@ Thirteen sensors covering all six types, in four groups and at three places:
 | Package mirror | `http` | Frankfurt | A second public HTTP target, a mirror that redirects |
 | DNS over TLS | `tls` | Frankfurt | Certificate expiry read out of the reply |
 | Router: ping | `ping` | Homelab | Paused — the homelab's own gateway |
-| NAS: SSH | `tcp` | Homelab | Paused — a NAS, by port |
+| NAS: SSH | `ssh` | Homelab | Paused — a NAS, by its SSH banner |
 | NAS: web interface | `http` | Homelab | Paused — the same NAS, over HTTP |
+| NAS: HTTPS redirect | `redirect` | Homelab | Paused — the redirect chain ends on HTTPS |
+| NAS: container | `docker` | Homelab | Paused — a container's state and health |
 | Printer: ink level | `snmp` | Homelab | Paused — an SNMP walk |
-| Rented server: SSH | `tcp` | Rented server | Paused — a machine somewhere else |
+| Upstream: hop 2 | `hop` | Homelab | Paused — the second hop on the way out |
+| Router: WireGuard | `udp` | Homelab | Paused — a UDP port |
+| Switch: syslog | `syslog` | Homelab | Paused — messages a device sends in |
+| Mail: SMTP, Mail: IMAP | `smtp`, `imap` | Homelab | Paused — a mail server's two doors |
+| UPS | `nut` | Homelab | Paused — charge, runtime, load and a power cut, with the full UPS window |
+| Backups | `duplicati` | Homelab | Paused — three backup jobs and their runs, one of them failing |
+| Container updates | `docker_updates` | Homelab | Paused — images with a newer version waiting |
+| Synology, APC UPS, Proxmox | `snmp` templates | Homelab | Paused — device templates |
+| Home Assistant, Pi-hole, Jellyfin, Nextcloud, Immich | `http` templates | Homelab | Paused — application templates |
+| Rented server: ping, SSH | `ping`, `tcp` | Rented server | A machine somewhere else |
 | Rented server: web | `http` | Rented server | Enabled, and failing on purpose — the red pin |
 
 Seven of them are **enabled** and reach a public service. These are real sensors
@@ -78,12 +90,12 @@ that the scheduler really probes: the history above them is a week of green, and
 a sensor that started failing a minute after it was seeded would contradict it.
 They all stand on **Frankfurt**.
 
-Four are the homelab's own addresses, and they arrive **paused**.
+The homelab's own addresses arrive **paused**.
 `192.168.1.10` does not answer on anybody else's network, so they place pins on
 the map and fill the wall without claiming anything about a network this
 installation cannot see. Turning one on is a click.
 
-The thirteenth is the odd one, and it is there to show what a failure looks
+One is the odd one, and it is there to show what a failure looks
 like. **Rented server: web** points at `vps.example.net` — a name in the range
 reserved for documentation, so it genuinely does not resolve — and its invented
 history ends in a ninety-minute outage that has not finished. Restoring that
@@ -179,8 +191,7 @@ see `TestDeletingTheExampleDataLetsARealSensorGo` in `internal/store`.
 ## Starting over for real
 
 If you seeded into a volume you actually want to keep, the demo sensors are now
-in it — and the four that setup created are beside them, on two of the three
-places the demo knows. Both are marked as **sample data**, so a single button under
+in it. They are marked as **sample data**, so a single button under
 **Settings → Monitoring → Example data** removes the whole lot, places included:
 
 <img
@@ -191,5 +202,6 @@ places the demo knows. Both are marked as **sample data**, so a single button un
 
 Their history goes with them, and the button asks before it does anything. Sensors
 you created yourself are never touched, whatever they are called — only the ones
-that came from the setup or from `seed --demo` are marked. See
+that came from `seed --demo` (or from the setup of a version before 0.6.0) are
+marked. The panel is only there while such sensors are. See
 [Sample data](/configuration/dashboard#sample-data).

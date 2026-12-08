@@ -82,12 +82,11 @@ docker run -d --name probeglass --restart unless-stopped \
 ```
 
 Open [http://localhost:8080](http://localhost:8080), create the administrator
-account, then choose whether you want the simple or the advanced interface. Four
-example sensors are created for you — with a week of invented history behind them, so
-the sparklines, the uptime bars and the 24h/7d/30d columns are populated, and a red
-stretch in the chart shows what an outage looks like — and a guided tour offers to walk
-you through them. They stand at two example places, a homelab and a server somewhere
-else, so the map has something to draw on the first day too.
+account, then choose whether you want the simple or the advanced interface. The
+dashboard starts empty, with a button for your first sensor and a link to the
+[live demo](https://j000k3r.github.io/probeglass-website/demo.html), which shows one
+sensor of every type with a week of history behind it. Once your first sensor is in,
+a guided tour offers to walk you through it.
 
 <img
   src={require('@site/static/img/tour.png').default}
@@ -95,9 +94,7 @@ else, so the map has something to draw on the first day too.
   width="1600"
 />
 
-*The tour names the parts of one sensor and says plainly that the data is
-invented. When you are done with it, **Settings → Monitoring → Example data** removes the whole
-invented set in one click.*
+*The tour names the parts of a sensor card, one at a time.*
 
 :::tip Try it before you install it
 There is a [clickable demo](https://j000k3r.github.io/probeglass-website/demo/)
