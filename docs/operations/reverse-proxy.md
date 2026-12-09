@@ -14,9 +14,9 @@ your own network. A reverse proxy is for TLS, a hostname and an IP allowlist
 
 What is missing, concretely:
 
-- **The login throttling is per process and in memory.** It slows a single
-  attacker down. It is not a lockout, it does not survive a restart, and it
-  knows nothing about a second instance.
+- **The login throttling is per process and in memory.** It locks out an
+  address and an account after repeated failures, for longer each time, but it
+  does not survive a restart and knows nothing about a second instance.
 - **There is no account recovery and no audit trail** of who signed in from
   where, so an intrusion would leave little to notice.
 - **The API key carries full administrative rights** and is a single string
@@ -52,7 +52,10 @@ alerts carry no link — harmless, but a link straight to the dashboard turns
 **`trust_proxy`** makes the API believe `X-Forwarded-For` and `X-Forwarded-Proto`.
 Turn it on **only** when a proxy you control is actually in front, because
 otherwise any client can claim any address and the login rate limiter becomes
-trivial to sidestep.
+trivial to sidestep. With it on, the limiter counts the last address in
+`X-Forwarded-For`, the one your proxy appended; without it, every sign-in
+through the proxy shares the proxy's address, and one person guessing locks
+everybody out for a while.
 
 ## Streaming: the one thing that breaks
 

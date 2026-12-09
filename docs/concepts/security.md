@@ -156,6 +156,30 @@ reading the installation on a schedule, and handing it the API key would also ha
 it every write route. Generate, rotate and remove it under **Settings →
 Monitoring → Metrics**. It opens no `/api/` route; see [Metrics](/operations/metrics).
 
+### Guessing is slowed down {#throttling}
+
+Every sign-in attempt is counted three ways, and each count locks out on its
+own:
+
+| What is counted | Allowed failures | Locked out for |
+| --- | --- | --- |
+| The client address (password, invitation codes) | 5 per minute | 1 minute, then 2, 4, 8 … up to 1 hour |
+| The username tried, from any address | 10 per 15 minutes | 15 minutes, then 30, then 1 hour |
+| The six-digit code of one account | 5 per minute | 1 minute, then 2, 4, 8 … up to 1 hour |
+
+- **Waiting does not reset it.** Each lockout is twice the one before, and the
+  count is kept for a day after the last failure. A correct sign-in clears it.
+- **A made-up username is counted like a real one,** so a lockout tells nobody
+  which names exist. The answer to a wrong name and a wrong password is the same
+  too, and takes as long.
+- **Changing address does not help** against one account: the username has a
+  count of its own. The price is that somebody guessing at your name can lock
+  you out for up to an hour; it is logged with the address it came from.
+- **Behind a reverse proxy,** set [`trust_proxy`](/operations/reverse-proxy) so
+  the real client address is counted rather than the proxy's.
+- With a lockout the answer is `429 Too Many Requests` and a `Retry-After`
+  header. Every lockout is a warning in the log.
+
 ### Cross-site protection
 
 Cookie-authenticated **writes** are additionally checked against `Origin`,
@@ -519,8 +543,9 @@ To be clear about the boundaries:
   is a different product.
 - **The database is not encrypted.** It is a SQLite file. If your threat model
   includes someone with the disk, use full-disk encryption.
-- **Login rate limiting is per process and in memory.** It is a speed bump
-  against casual guessing, not a defence against a distributed attack.
+- **Login rate limiting is per process and in memory.** A restart forgets
+  every count, and a guesser who also knows the username can keep its owner
+  locked out. See [Guessing is slowed down](#throttling).
 - **The API key is a single string with no expiry and no scopes**, and it is an
   administrator. Use a read-only key for anything that only reads. See
   [Authentication](#authentication).
