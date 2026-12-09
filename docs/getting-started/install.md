@@ -130,7 +130,7 @@ The shipped `docker-compose.yml` already runs the container locked down. With
 ```bash
 --cap-drop ALL --cap-add CHOWN --cap-add DAC_READ_SEARCH \
 --cap-add SETUID --cap-add SETGID --cap-add NET_RAW \
---read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+--read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
 --security-opt no-new-privileges:true --pids-limit 256 --memory 512m
 ```
 

@@ -135,6 +135,23 @@ in as many words. Read [The backup file carries secrets in the
 clear](/concepts/security#backup-secrets) before you email one to yourself.
 :::
 
+### Encryption {#encryption}
+
+**Settings → Backup → Encryption** takes a passphrase of at least 12
+characters. From then on every backup the installation writes is sealed: the
+ones you download and the automatic ones. A sealed file starts with
+`"format":"probeglass-backup-sealed"` and holds the backup encrypted with
+AES-256-GCM, under a key derived from the passphrase with scrypt.
+
+- **Restoring a sealed file** asks for its passphrase. A backup this
+  installation sealed itself opens without asking.
+- **Restoring brings the passphrase back** with the rest of the settings, so a
+  restored installation goes on encrypting.
+- **Stop encrypting** makes new backups plain again; files already sealed stay
+  sealed.
+- **There is no way back without the passphrase.** Keep it somewhere other
+  than the server, for example in a password manager.
+
 ### Restoring {#restoring}
 
 **Restore from a file…** reads a backup back in. It asks twice, because it is not an

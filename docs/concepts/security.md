@@ -275,6 +275,12 @@ forbids *gaining* privileges, not giving them away.
 
 ## 💾 The backup file carries secrets in the clear {#backup-secrets}
 
+:::tip Encrypt it
+With a passphrase under **Settings → Backup → Encryption** every backup is
+sealed with AES-256-GCM (key from scrypt) and none of what follows is readable
+without it. See [Encryption](/operations/backup#encryption).
+:::
+
 **Settings → Backup** writes the installation into one JSON document: the
 settings, the sites, the sensors, the channels and the accounts, plus the history
 if you ask for it. That document names every secret the installation holds.
@@ -555,6 +561,39 @@ with TLS and an IP allowlist, which is two lines of nginx configuration — and 
 second step, before anything is reachable from outside, is waiting for a version
 that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy).
 
+## 🩺 The security check and the audit log {#security-check}
+
+**Settings → Security** (administrators only) has two panels.
+
+**The security check** reads how this installation is run and set up and
+says, point by point, what to change: whether the daemon runs as root or keeps
+capabilities it does not need, whether the image is read-only, whether the
+page came over HTTPS and from where, whether a reverse proxy is in front and
+`trust_proxy` matches, which administrators have no second factor, whether
+`PROBEGLASS_ADMIN_PASSWORD` is still set, the API key and unused read-only
+keys, failed sign-ins and lockouts of the last day, backups and their
+encryption, the Docker socket, sensors with certificate checks switched off,
+SNMP sensors on `public`, alert channels that send over plain HTTP to the
+internet, the public status page and map tiles from another server. It only
+reads; nothing is changed.
+
+### The audit log {#audit-log}
+
+Every sign-in, every failed one, every lockout, every sign-out, every refused
+request, every unknown API key and every change made through the API is
+recorded: who, when, from which address, what and with what result. A
+password, a token or a request body is never written into it. A person's own
+theme and language are left out, since they change nothing for anybody else.
+Entries are kept for 180 days, 50,000 at most. The panel has a search and a
+filter for failed and refused attempts.
+
+### The sign-in page warns about plain HTTP {#sign-in-warning}
+
+When the sign-in page was loaded over plain HTTP from an address outside the
+home network, it says so above the form: the password would travel in the
+clear. On the LAN (private addresses, `.lan`, `.local`, a name without dots)
+it stays quiet.
+
 ## 🧪 How the code and the image are checked {#supply-chain}
 
 - **On every push and pull request:** CodeQL, golangci-lint with gosec, the
@@ -565,6 +604,10 @@ that is meant for it. See [Running behind a reverse proxy](/operations/reverse-p
 - **Every Monday** the scans run again, because an advisory can appear
   without a single commit, together with the
   [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/J000K3R/probeglass).
+- **Fuzzing:** the parsers of everything the network, a browser or an upload
+  sends (scan answers, syslog, NUT, SNMP, the session cookie, the
+  forwarded-for header, backup files) are fuzzed on every push and every
+  Monday.
 - **Nothing floats.** GitHub Actions run from a fixed commit and the base
   images from a fixed digest; Dependabot moves the pins. Workflows get a
   read-only token and ask per job for more.

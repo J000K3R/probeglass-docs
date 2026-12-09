@@ -390,6 +390,19 @@ disable themselves. Both answer `409`.
 | `GET` | `/api/backups/{name}` | Download a saved backup | admin |
 | `DELETE` | `/api/backups/{name}` | Delete it | admin |
 | `POST` | `/api/backups/{name}/restore` | Restore from it | admin |
+| `PUT` | `/api/backups/passphrase` | `{"passphrase":"…"}` (12 characters at least): [encrypt](/operations/backup#encryption) every backup from now on | admin |
+| `DELETE` | `/api/backups/passphrase` | Stop encrypting; files already sealed stay sealed | admin |
+
+A sealed file is restored with the passphrase in the `X-Backup-Passphrase`
+header, or without it if this installation sealed it. A missing or wrong
+passphrase is answered with `422` and `"passphrase_required": true`.
+
+### Security
+
+| Method | Path | Purpose | Role |
+|---|---|---|---|
+| `GET` | `/api/security-check` | The [security check](/concepts/security#security-check): `{"findings":[{"id","level","n","items"}],"summary","ran_at"}`, worst first; `level` is `fail`, `warn`, `info` or `ok` | admin |
+| `GET` | `/api/audit?q=&outcome=ok\|failed\|denied&before=&limit=` | The [audit log](/concepts/security#audit-log), newest first; `before` is the id of the oldest entry already shown | admin |
 
 `scope=config` (the default) writes the settings, the sites, the sensors, the
 channels and the accounts. `scope=history` writes all of that **plus** the
