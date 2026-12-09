@@ -332,7 +332,7 @@ the way.
 | `POST` | `/api/me/totp/disable` | `{"password":"…"}` — clears the secret and the recovery codes | viewer |
 | `POST` | `/api/me/totp/recovery` | `{"password":"…"}` → a fresh set; the old one stops working | viewer |
 | `POST` | `/api/doctor` | Run the self-check | operator |
-| `POST` | `/api/scan` | Scan a private IPv4 range (`{"cidr":"192.168.1.0/24","snmp":{…},"deep":true}`) and return the answering hosts with what they are (`kind`, `os`, `model`, names, `mac`, `vendor`, `apps` by port), whether they are worth watching (`monitor`, `reason`) and sensor suggestions | admin |
+| `POST` | `/api/scan` | Scan a private IPv4 range (`{"cidr":"192.168.1.0/24","snmp":{…},"deep":true}`) and return the answering hosts with what they are (`kind`, `os`, `model`, names, `mac`, `vendor`, `apps` by port), whether they are worth watching (`monitor`, `reason`) and sensor suggestions. With `?stream=1` the answer is NDJSON: `{"progress":{"done","total","found","stage"}}` lines, then the result or `{"error":…}` | admin |
 | `GET` | `/api/scan/networks` | The home networks to offer in the scan dialog, each with its `source` (`interface`, `host`, `browser` or `dns`); never a Docker network | admin |
 
 :::note

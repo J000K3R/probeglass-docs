@@ -447,8 +447,9 @@ text](/concepts/security#snmp-v2c).
 
 ### Device templates
 
-**New sensor** opens the catalogue itself: the device templates come first, and
-the single sensor types are one tab away. The address, name, group and credentials
+**New sensor** first asks what to add: a template, a single sensor or a network
+scan. Once one is chosen the three become tabs, so the others stay one click
+away. The address, name, group and credentials
 entered for one template are kept for the next template in the same dialog, so a
 device can receive several sets of sensors without being typed in again.
 

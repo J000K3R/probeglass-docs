@@ -12,8 +12,8 @@ and suggests the checks that make sense for it.
 
 ## Step 1: choose the network
 
-1. Open **New sensor** and choose the **Network scan** tab, next to Templates and
-   Single sensor.
+1. Open **New sensor** and choose **Network scan**, the third of the three ways
+   in beside Templates and Single sensor.
 2. The network is filled in already. ProbeGlass takes it from its own network
    card, from the host's routing table when it is mounted (see
    [MAC addresses and makers](#mac-addresses-and-makers)), from the address you
@@ -28,7 +28,8 @@ and suggests the checks that make sense for it.
 4. **SNMP credentials** are optional. With them a device that answers SNMP also
    says what it is (`sysDescr`), which names a QNAP, Synology, UniFi, MikroTik,
    Proxmox or TrueNAS and brings that template's SNMP checks.
-5. **Scan.** A `/24` usually takes 10 to 40 seconds.
+5. **Scan.** A `/24` usually takes 10 to 40 seconds. A bar shows how many
+   addresses are checked, how many devices answered and about how long is left.
 
 ## Step 2: choose what to watch
 
@@ -49,6 +50,7 @@ Each device shows what the scan could find out about it:
 | Name | mDNS (`Nicos-iPhone`), NetBIOS (Windows, Samba) or reverse DNS |
 | Kind, system and model | the title of its web page (`FRITZ!Box`, `Synology DiskStation`, `Proxmox`), its SSH greeting (`Debian`, `Ubuntu`, Dropbear on access points), SNMP, its name, and the TTL of its ping reply (64 Linux/Apple, 128 Windows, 255 network gear) as a last hint |
 | MAC address and maker | the host's neighbour table and the IEEE registry; on a Docker bridge only with the `/host/net` mount or `network_mode: host`, see below. A *private* address is one a phone made up. |
+| Symbol | the logo of its system or maker where ProbeGlass ships one (UniFi, Synology, Proxmox, MOS, Pi-hole, …), otherwise a drawing of its kind; the sensors created for it carry the same symbol |
 | Services | the open ports in words (`SSH`, `HTTPS`, `Vaultwarden (8080)`); a server with many ports gets a table of port, protocol and application |
 
 At the top you can **search** across all of that (name, IP, maker, system,
