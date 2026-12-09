@@ -122,6 +122,28 @@ which is exactly what lets the image be built for a Pi with no C toolchain in it
 </TabItem>
 </Tabs>
 
+## Hardening the container {#hardening}
+
+The shipped `docker-compose.yml` already runs the container locked down. With
+`docker run`, or in a template of your own, the same is these flags:
+
+```bash
+--cap-drop ALL --cap-add CHOWN --cap-add DAC_READ_SEARCH \
+--cap-add SETUID --cap-add SETGID --cap-add NET_RAW \
+--read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+--security-opt no-new-privileges:true --pids-limit 256 --memory 512m
+```
+
+| Flag | What it does |
+| --- | --- |
+| `--cap-drop ALL` and the five `--cap-add` | Only the rights the start needs: taking `/data` over (`CHOWN`, `DAC_READ_SEARCH`), leaving root (`SETUID`, `SETGID`), and ping (`NET_RAW`). After the start the daemon keeps only `NET_RAW`. |
+| `--read-only` and `--tmpfs /tmp` | The image cannot be changed while it runs. Only `/data` and a small `/tmp`, where nothing can be executed, are writable. |
+| `no-new-privileges` | Nothing inside the container can gain rights, for example through a setuid file. |
+| `--pids-limit`, `--memory` | A fault cannot take the host down with it. ProbeGlass needs well under 100 MB. |
+
+Everything works with all of these, including the network scan and the Docker
+socket if you mount it. The CI starts the image exactly so on every push.
+
 ## The image
 
 Available architectures: `linux/amd64`, `linux/arm64`, `linux/arm/v7`.
