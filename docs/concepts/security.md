@@ -530,6 +530,37 @@ with TLS and an IP allowlist, which is two lines of nginx configuration — and 
 second step, before anything is reachable from outside, is waiting for a version
 that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy).
 
+## 🧪 How the code and the image are checked {#supply-chain}
+
+- **On every push and pull request:** CodeQL, golangci-lint with gosec, the
+  race detector, govulncheck (Go vulnerabilities the code can actually reach,
+  standard library included) and a Grype scan of the finished image. A known,
+  fixable high or critical vulnerability turns the build red. A pull request
+  that adds a vulnerable module is stopped by dependency review.
+- **Every Monday** the scans run again, because an advisory can appear
+  without a single commit, together with the
+  [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/J000K3R/probeglass).
+- **Nothing floats.** GitHub Actions run from a fixed commit and the base
+  images from a fixed digest; Dependabot moves the pins. Workflows get a
+  read-only token and ask per job for more.
+
+### Verifying an image {#verify-image}
+
+Every image, a release and `:dev` alike, carries a signed build provenance
+attestation and a software bill of materials. With the GitHub CLI you can check
+that an image was built by this repository, from which commit and by which
+workflow:
+
+```sh
+gh attestation verify oci://ghcr.io/j000k3r/probeglass:0.7.0 -R J000K3R/probeglass
+```
+
+The list of everything inside the image, without pulling it:
+
+```sh
+docker buildx imagetools inspect ghcr.io/j000k3r/probeglass:0.7.0 --format '{{ json .SBOM }}'
+```
+
 ## 🐛 Reporting a vulnerability {#reporting-a-vulnerability}
 
 Please do not open a public issue for a security problem. See
