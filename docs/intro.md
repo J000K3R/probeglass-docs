@@ -19,6 +19,13 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
   <Button to="https://mos-official.net/de/apps.html?search=probeglass">Find it in the MOS Hub</Button>
 </Hero>
 
+<div className="cta-cards">
+
+[![Open the live demo: the real dashboard in your browser, no install](/img/live-demo.svg)](https://j000k3r.github.io/probeglass-website/demo.html)
+[![Install it from the MOS Hub: one click on MOS, nothing to prepare by hand](/img/mos-hub-card.svg)](https://mos-official.net/de/apps.html?search=probeglass)
+
+</div>
+
 <Tiles>
   <Tile to="/getting-started/install" icon="start" hue="blue" title="Getting started" chips={['Install', 'First sensor', 'Demo data']}>
     From one container to the first red lamp in a few minutes.
@@ -26,7 +33,7 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
   <Tile to="/concepts/sensors" icon="concepts" hue="green" title="Concepts" chips={['Sensors', 'History', 'Incidents']}>
     What a sensor is, what is kept, and when an outage opens.
   </Tile>
-  <Tile to="/concepts/alerts" icon="alerts" hue="amber" title="Alerts" chips={['7 channels', 'Escalation']}>
+  <Tile to="/concepts/alerts" icon="alerts" hue="amber" title="Alerts" chips={['9 channels', 'Escalation']}>
     Where ProbeGlass tells you when something breaks.
   </Tile>
   <Tile to="/configuration/dashboard" icon="look" hue="violet" title="Dashboard and settings" chips={['8 themes', 'Views', 'Widgets']}>
