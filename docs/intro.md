@@ -167,6 +167,8 @@ building the image needs nothing but the Go toolchain.
   bcrypt hashing, session cookies, **accounts with three roles**, an optional
   **second factor** with one-time recovery codes, and an API key for scripts and
   Home Assistant.
+- **[Home Assistant](/operations/home-assistant)** — the integration, listed in
+  HACS, shows every sensor as an entity.
 - **Config as code** — sensors, sites and channels can be declared in a YAML file,
   so a rebuild from zero takes seconds.
 

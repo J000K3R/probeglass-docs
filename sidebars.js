@@ -62,6 +62,7 @@ const sidebars = {
         'operations/metrics',
         'operations/certificates',
         'operations/status-page',
+        'operations/home-assistant',
         'operations/network-scan',
         'operations/troubleshooting',
       ],

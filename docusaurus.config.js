@@ -132,6 +132,10 @@ const config = {
                 href: 'https://github.com/j000k3r/probeglass/pkgs/container/probeglass',
               },
               {
+                label: 'Home Assistant integration',
+                href: 'https://github.com/J000K3R/probeglass-homeassistant',
+              },
+              {
                 label: 'Issues',
                 href: 'https://github.com/j000k3r/probeglass/issues',
               },

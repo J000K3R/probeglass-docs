@@ -82,7 +82,7 @@ because this page is what you have open when you are hunting for the token.
    reaches ProbeGlass at.
 
 This is the other direction from the [Home Assistant
-integration](https://github.com/j000k3r/probeglass-homeassistant), which shows
+integration](/operations/home-assistant), which shows
 ProbeGlass's sensors as entities in Home Assistant.
 
 ### Telegram
