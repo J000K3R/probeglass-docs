@@ -224,41 +224,96 @@ file as `escalate_after` and `escalate_channels`.
 
 ## ✏️ Message templates {#message-templates}
 
-Every channel takes an optional `title_template` and `body_template`. Both are Go
-[`text/template`](https://pkg.go.dev/text/template) strings rendered against the
-event:
+Messages are written in the language of the dashboard: the one the first
+administrator chose. **Language of the messages** in the channel's form sets another
+one for that channel. A generic webhook stays English unless you change it there,
+because a program may be matching on the words.
+
+Every message can also say what you want it to. Open **Alerts**, edit a channel and
+unfold **Message texts**: pick a message, write a title and a text, and press
+**Preview** to read it with example values. An empty box uses the built-in text.
+There is one text for each of down, recovered, reminder, escalation, the test
+message and the weekly report, and one for all other alerts.
+
+These variables are replaced when the message is sent:
 
 | Variable | |
 |---|---|
-| `.Name` `.Type` `.Target` `.Group` | The sensor |
-| `.Status` | `up`, `down`, `warn`, `unknown`, `paused` |
-| `.Message` | The probe's own message — `HTTP 503 Service Unavailable` |
-| `.LatencyMS` `.StatusCode` | From the most recent probe |
-| `.DownSince` `.DownFor` | When the outage started, and how long it has lasted |
-| `.Time` | When this alert was produced |
-| `.URL` | A link to the dashboard, built from `base_url` |
+| `%NAME%` | Name of the sensor |
+| `%TYPE%` | Its type, such as `http` or `ping` |
+| `%TARGET%` | Its address or target |
+| `%GROUP%` | Its group |
+| `%TAGS%` | Its tags, separated by commas |
+| `%STATUS%` | The status in words, in the message's language |
+| `%MESSAGE%` | What the last check answered, such as `HTTP 503 Service Unavailable` |
+| `%LATENCY%` | Response time, only when the check succeeded |
+| `%STATUS_CODE%` | HTTP status code, if there is one |
+| `%DOWN_FOR%` | How long the outage has lasted |
+| `%DOWN_SINCE%` | When the outage began |
+| `%TIME%` | When this message was written |
+| `%URL%` | A link to the sensor, built from `base_url` |
+
+The weekly report is about all sensors and has its own:
+
+| Variable | |
+|---|---|
+| `%REPORT%` | The report itself. Without it, only your text is sent |
+| `%PERIOD%` | The seven days it covers |
+| `%UPTIME%` | Availability in percent |
+| `%SENSORS%` `%OUTAGES%` | Number of sensors and of outages |
+| `%DOWNTIME%` | Length of all outages together |
+| `%TIME%` `%URL%` | When it was written, and a link to the dashboard |
+
+A line whose variables are all empty is left out, so `Group: %GROUP%` disappears for
+a sensor without a group.
+
+### ✉️ The mail editor {#mail-editor}
+
+An e-mail channel has an editor of its own: edit the channel and press **Open the
+editor**. The mail as it will arrive is always beside it, on a computer's or a
+phone's width, and changes while you type.
+
+- **Template.** Signal, Paper, Poster, Compact, Night and Console, each with a small
+  preview in the language of your dashboard.
+- **Words.** Subject, headline and text for every message, with the variables above.
+  The buttons over the text add bold, italic, headings, lists, links and pictures;
+  emojis are in a list below it. A picture from the computer or phone is made smaller
+  if needed and travels inside the mail, so the mail app does not have to load it.
+- **Look.** Your own logo or none, the name beside it, the colours for an outage, a
+  recovery and the button, the font, always light or always dark, the button's label,
+  the table of details and the line at the bottom.
+
+**Apply** hands the result to the channel; **Save** there keeps it. Use **Test** to
+send yourself one, because mail apps differ in small ways from the preview.
+
+### In the configuration file {#message-texts-in-the-file}
+
+The texts are `title_template_<event>` and
+`body_template_<event>`, with `down`, `up`, `reminder`, `escalation`, `test` or
+`report`. Without the event they apply to every alert that has no text of its own:
 
 ```yaml
 channels:
-  - name: telegram
+  - name: Homelab Telegram
     type: telegram
-    options:
+    config:
       bot_token: "123456:ABC-DEF..."
       chat_id: "-1001234567890"
-    body_template: |
-      {{.Name}} is {{.Status}}
-      {{.Message}}
-      down for {{.DownFor}}
-      {{.URL}}
+      language: de
+      title_template_down: "%NAME% is down"
+      body_template_down: |
+        %MESSAGE%
+        Group: %GROUP%
+        %URL%
 ```
 
-A template that fails to parse, or that executes against a missing field, falls
-back to the built-in wording for that event rather than losing the alert. An
-alert with the wrong words is a nuisance; an alert that never arrives because a
-template had a typo is a monitoring outage.
+For conditions, a text may also be a Go
+[`text/template`](https://pkg.go.dev/text/template) with `.Name`, `.Type`,
+`.Target`, `.Group`, `.Status`, `.Message`, `.LatencyMS`, `.StatusCode`,
+`.DownFor`, `.DownSince`, `.Time` and `.URL`.
 
-The built-in wording differs per event, so a recovery alert reads like a
-recovery, not like a second outage.
+A text that fails to parse, or that comes out empty, falls back to the built-in
+wording for that event rather than losing the alert.
 
 ## 🪝 Generic webhooks {#generic-webhooks}
 
