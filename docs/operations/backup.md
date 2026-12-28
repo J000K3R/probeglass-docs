@@ -23,7 +23,7 @@ history behind on purpose.
 | Where | **Settings → Backup**, or the API | `docker cp`, `VACUUM INTO`, or a plain copy |
 | Partial? | yes — without history, or only the last 7, 30 or 90 days | no. All of it or none of it |
 | Readable without tools? | yes, it is JSON | only with SQLite |
-| Secrets | in clear text | in clear text |
+| Secrets | in clear text, or [encrypted](#encryption) with a passphrase | in clear text |
 | Good for | moving a configuration, a copy you can read, trimming history | a real restore, a migration, a snapshot before an upgrade |
 
 Whichever one you take, the file is the installation. Guard it as such — see
@@ -127,7 +127,7 @@ megabytes makes the document a few megabytes larger; the restore accepts up to
 12 MiB image.
 
 :::warning
-The file carries your secrets in clear text — password hashes, TOTP secrets,
+Unless you [encrypt it](#encryption), the file carries your secrets in clear text — password hashes, TOTP secrets,
 recovery-code hashes, the API key, and the credentials of every alert channel. That
 is deliberate: a backup with masked credentials would restore a channel that cannot
 send anything, and you would not find out until the first outage. The panel says so

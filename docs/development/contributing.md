@@ -66,7 +66,7 @@ so that a missing browser can never quietly pass as coverage.
 It lives in `e2e/`, a module of its own, and that is deliberate: a browser driver
 is a large dependency and it belongs to the harness, not to the thing being
 shipped. Keeping it in a separate module is what keeps the product's `go.mod` at
-SQLite, `x/net`, `x/crypto` and `yaml.v3`. Note that `go test ./...` in the
+SQLite, `x/net`, `x/crypto`, `yaml.v3`, `gosnmp` and `rsc.io/qr`. Note that `go test ./...` in the
 repository root does not descend into it; the CI job runs it by name.
 
 ## Adding a probe engine
@@ -120,19 +120,19 @@ Two rules:
 The dashboard has no user-facing strings in its markup — everything goes through
 `t()` or a `data-i18n` attribute — so a new language is:
 
-1. A dictionary object in `internal/web/assets/i18n.js`, with every key the English
-   catalogue has. English is the reference catalogue; a missing key is a bug.
+1. A dictionary file beside `internal/web/assets/i18n.de.js`, with every key the English
+   catalogue in `i18n.js` has. English is the reference catalogue; a missing key is a bug.
 2. That language's code in the `available` list and in the server's allowed UI
    values.
 
-Nothing else changes. German is the first planned addition.
+Nothing else changes. English and German ship today.
 
 ## Coding guidelines
 
 - Write idiomatic Go, and run `gofmt` on everything you touch. CI fails on
   unformatted code.
 - Keep dependencies minimal, and justify any new one in the pull request. The current
-  set is SQLite, `x/net`, `x/crypto`, and `yaml.v3`.
+  set is SQLite, `x/net`, `x/crypto`, `yaml.v3`, `gosnmp`, and `rsc.io/qr`.
 - Do not add a frontend dependency. No npm, no bundler, no CDN. This is a
   constraint, not a preference.
 - Prefer table-driven tests, and add a test for every behaviour change.

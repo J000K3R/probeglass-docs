@@ -228,11 +228,10 @@ The first request to a fresh database redirects the dashboard to a setup screen:
 3. Answer the one question about how much interface to show — this is the
    [simple or advanced mode](/configuration/dashboard#simple-and-advanced), and
    it can be changed later.
-4. You are signed in as the installation's first **administrator**. Four example
-   sensors are created with it, carrying a week of invented history so the dashboard has
-   something to show before you have added anything, and standing at two example
-   places so that the map is not the one screen left blank. Add your first sensor —
-   see [Your first sensor](/getting-started/first-sensor).
+4. You are signed in as the installation's first **administrator**. The dashboard
+   starts empty, with a button for your first sensor — see
+   [Your first sensor](/getting-started/first-sensor) — and a link to the
+   [live demo](https://j000k3r.github.io/probeglass-website/demo.html).
 
 More accounts, their roles and their second factors are managed under
 **Settings → Access → Users**; [Security](/concepts/security#accounts) describes what each

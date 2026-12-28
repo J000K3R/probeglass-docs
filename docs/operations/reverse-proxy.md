@@ -17,16 +17,17 @@ What is missing, concretely:
 - **The login throttling is per process and in memory.** It locks out an
   address and an account after repeated failures, for longer each time, but it
   does not survive a restart and knows nothing about a second instance.
-- **There is no account recovery and no audit trail** of who signed in from
-  where, so an intrusion would leave little to notice.
+- **There is no account recovery.** Another administrator can reset a password;
+  the last one who loses theirs has to go into the database.
 - **The API key carries full administrative rights** and is a single string
   with no expiry and no scopes. Anyone who reads it owns the installation. See
   [Security](/concepts/security#authentication).
-- **The session cookie has no `Secure` flag**, deliberately, because homelab
-  installs are often plain HTTP. Behind a TLS proxy the cookie is still willing
-  to travel in clear text.
+- **The session cookie is only `Secure` when the proxy says so.** Without
+  `X-Forwarded-Proto: https` from the proxy, the cookie is set without the flag
+  and is willing to travel in clear text.
 - **The alert channels hold credentials** — a bot token, a webhook URL — and
-  the backup file contains them unmasked on purpose.
+  the backup file contains them unmasked on purpose, unless you
+  [encrypt it](/operations/backup#encryption).
 
 An IP allowlist narrows who can reach it. It does not fix any of the above, and
 it is one misconfigured rule away from being no protection at all. When the
@@ -147,11 +148,11 @@ Traefik does not buffer by default and sets the forwarded headers itself.
 
 ## The session cookie
 
-The session cookie deliberately has **no `Secure` flag**, even when the dashboard
-is reached over HTTPS. This is a documented decision, not an oversight: the same
-build has to work on a plain-HTTP LAN, and a `Secure` cookie sent over HTTP is
-silently dropped by the browser — which presents as "the password works but
-nothing happens".
+The session cookie is marked `Secure` when the request arrived over HTTPS, which
+behind a proxy means that the proxy sends `X-Forwarded-Proto: https`. Over plain
+HTTP the flag is left out on purpose: the same build has to work on a plain-HTTP
+LAN, where a browser silently drops a `Secure` cookie — which presents as "the
+password works but nothing happens".
 
 The practical consequence is that on a plain-HTTP LAN the cookie travels in clear
 text. See [Security](/concepts/security#transport-security-honestly) for the

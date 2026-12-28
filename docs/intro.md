@@ -143,8 +143,10 @@ building the image needs nothing but the Go toolchain.
 ## 🧭 What it does {#what-it-does}
 
 - **[Sensors](/concepts/sensors)** — HTTP(S), TCP (with optional TLS and
-  send/expect), TLS certificate expiry, ICMP ping, DNS, Docker containers, and
-  single-OID SNMP. Configured in the web UI or declared in YAML.
+  send/expect), TLS certificate expiry, ICMP ping, DNS, Docker containers and their
+  image updates, single-OID SNMP, a UPS over NUT, Duplicati backups, syslog and more:
+  seventeen types, with device and application templates. Configured in the web UI or
+  declared in YAML.
 - **[Dashboard](/getting-started/first-sensor)** — live status as cards, a dense
   list, a foldable **tree** by site and group, a **wall** of tiles with the recent
   checks on each one, or on a **map** of your sites. Per-sensor response-time
@@ -160,13 +162,13 @@ building the image needs nothing but the Go toolchain.
 - **[Incidents](/concepts/incidents)** — a sensor that starts failing opens an
   incident, a recovery closes it. You see what is broken *now* and what broke
   last Tuesday.
-- **[Alerts](/concepts/alerts)** — Telegram, Discord, Matrix, ntfy, Slack, and
-  generic webhooks with an HMAC signature. Per-sensor channel selection, per-sensor
+- **[Alerts](/concepts/alerts)** — e-mail, Home Assistant, Telegram, Discord, Matrix,
+  ntfy, Gotify, Slack, and generic webhooks with an HMAC signature. Per-sensor channel selection, per-sensor
   reminder intervals, custom message templates.
 - **[Auth](/concepts/security)** — first-run setup with a username and a password,
   bcrypt hashing, session cookies, **accounts with three roles**, an optional
-  **second factor** with one-time recovery codes, and an API key for scripts and
-  Home Assistant.
+  **second factor** with one-time recovery codes, and an API key for scripts, and
+  read-only keys for Home Assistant or a wall display.
 - **[Home Assistant](/operations/home-assistant)** — the integration, listed in
   HACS, shows every sensor as an entity.
 - **Config as code** — sensors, sites and channels can be declared in a YAML file,

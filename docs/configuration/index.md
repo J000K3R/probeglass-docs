@@ -48,6 +48,7 @@ start rather than silently running on defaults.
 | `log_level` | `info` | `debug`, `info`, `warn`, or `error` |
 | `log_format` | `text` | `text` or `json` |
 | `trust_proxy` | `false` | Honour `X-Forwarded-*` headers from a reverse proxy |
+| `syslog_listen` | — | Address to receive syslog on, such as `:5514`; see [syslog sensors](/concepts/sensors#syslog) |
 
 `PROBEGLASS_ADMIN_PASSWORD` is the one setting with no file equivalent:
 putting a password in a file that gets committed is how it ends up in a
