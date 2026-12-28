@@ -10,7 +10,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'ProbeGlass',
-  tagline: 'A small, self-hosted watchdog for your homelab.',
+  tagline: 'Probe everything. Miss nothing.',
 
   // Used in the sitemap and in social cards. For a project page on GitHub Pages
   // the baseUrl is the repository name; for a custom domain set baseUrl to '/'.
