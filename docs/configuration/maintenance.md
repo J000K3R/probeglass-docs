@@ -110,10 +110,9 @@ you want the probes to stop, [pause the sensor](/configuration/dashboard) instea
 
 ## In the configuration file
 
-The windows are made in the dashboard. A `maintenance:` section in
-`probeglass.yaml` is [on the roadmap](/development/roadmap) and not in 0.2.0 — an
-installation driven entirely from a file has to add them through the interface for
-now.
+The windows are made in the dashboard. `probeglass.yaml` has no `maintenance:`
+section — an installation driven entirely from a file has to add them through the
+interface or the API.
 
 ## See also
 

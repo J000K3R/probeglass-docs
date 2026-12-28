@@ -92,7 +92,7 @@ change to one screen is unlikely to break another.
 
 **The comments carry the reasoning.** This codebase is commented at length, and
 almost never about syntax. Why a breakpoint sits at 380 pixels and not at 400. Why
-the session cookie deliberately has no `Secure` flag. Why a navigation icon gives up
+the session cookie is only `Secure` over HTTPS. Why a navigation icon gives up
 its word before its icon does. If you want to know why something is the way it is,
 the comment above it usually says so — including when the answer is "this is a
 compromise".
@@ -124,7 +124,9 @@ rewritten.
 
 - **No telemetry, no phone-home, no analytics, no update check, no account.** There
   is no server to call. ProbeGlass makes outbound connections only to the targets
-  you configure and the alert channels you set up.
+  you configure, the alert channels you set up and, when you search for an icon or
+  scan your network, the online icon catalogue. The container-update sensor also
+  asks the registries your images come from.
 - **No hosted version and no paid tier.** The project exists as source code and as a
   container image, and there is no plan to sell anything.
 - **Not a replacement for a professional monitoring stack** in a place where money

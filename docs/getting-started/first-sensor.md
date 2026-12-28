@@ -12,7 +12,7 @@ one in the web UI or declare it in YAML.
 
 ## Create one in the UI
 
-Click **New sensor** in the top bar and fill in four fields:
+Click **New sensor** in the top bar, choose **Single sensor** and fill in four fields:
 
 <img
   src={require('@site/static/img/sensor-form.png').default}
@@ -25,7 +25,7 @@ field is for and one example value — no paragraph of prose sitting under the
 form.*
 
 The type is not a dropdown: the button opens a grouped, searchable list of
-thirteen checks, and the options under the form are chips, so a boolean or a
+seventeen checks, and the options under the form are chips, so a boolean or a
 method is one click and visible rather than a folded list of words.
 
 <img
@@ -53,7 +53,7 @@ right now:
 | Field | What to put there |
 |---|---|
 | Name | Anything you will recognise at 3 a.m. — `Router`, `Nextcloud`, `DNS` |
-| Type | One of thirteen checks, grouped as **Web** (`http`, `redirect`), **Network** (`tcp`, `udp`, `ping`, `hop`, `dns`), **Services** (`ssh`, `tls`, `smtp`, `imap`) and **Infrastructure** (`docker`, `snmp`) |
+| Type | One of seventeen checks, grouped as **Web** (`http`, `redirect`), **Network** (`tcp`, `udp`, `ping`, `hop`, `dns`), **Services** (`ssh`, `tls`, `smtp`, `imap`) and **Infrastructure** (`docker`, `docker_updates`, `snmp`, `nut`, `duplicati`, `syslog`) |
 | Target | A URL for `http`/`redirect`, `host:port` for `tcp`/`udp`, a host or IP for `ping`/`hop`/`dns` |
 | Interval | Seconds between probes. 60 is a good default; 30 for things you care about |
 
@@ -134,7 +134,7 @@ things, and the line alone would hide the difference.*
 
 ### Five ways to look at the same thing {#five-views}
 
-The switcher in the top bar changes how the dashboard is drawn. It is one setting
+The switcher above the sensors changes how the dashboard is drawn. It is one setting
 and it follows your account, so the wall display on the kitchen tablet can be a
 wall while your laptop stays on cards.
 
@@ -153,15 +153,17 @@ wall while your laptop stays on cards.
 The full description, including the map's tile source and what it sees, is in
 [Dashboard settings](/configuration/dashboard#views).
 
-## The other three tabs
+## The other four tabs
 
 - **Incidents** — every outage, newest first, with its duration and cause, with
   a filter for still-open ones. This is the tab you open the morning after
   something went bump in the night.
+- **Certificates** — every TLS certificate your sensors have seen, soonest to
+  expire first; see [Certificates](/operations/certificates).
 - **Alerts** — the notification channels. Nothing is sent until you add one and
   attach it to a sensor; see [Alerts](/concepts/alerts).
-- **Settings** — your appearance and language, the sample-data button, the user
-  list, your password and second factor, and the API key.
+- **Settings** — your appearance and language, the user list, your password and
+  second factor, the API key, the public status page and the backups.
 
 ## Add an HTTP sensor that actually verifies something
 

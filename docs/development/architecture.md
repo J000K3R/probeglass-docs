@@ -18,8 +18,8 @@ cmd/probeglass        flags, wiring, graceful shutdown
   ├── internal/store    one *sql.DB, schema, queries, rollups, retention
   ├── internal/doctor   read-only inspection, for `probeglass doctor`
   ├── internal/scheduler  one goroutine per enabled sensor
-  │     ├── internal/sensor   http | tcp | ping | dns
-  │     ├── internal/notify   telegram, discord, matrix, ntfy, slack, webhook
+  │     ├── internal/sensor   one file per sensor type: http, tcp, ping, dns, snmp, …
+  │     ├── internal/notify   one file per alert channel: email, telegram, ntfy, …
   │     └── internal/event   in-process pub/sub → SSE
   └── internal/api      HTTP handlers, auth, CSRF, SSE
         └── internal/web  embed.FS with index.html, app.js, i18n.js, style.css
@@ -184,9 +184,10 @@ group, and resets the interval to its default.
 Authentication supports two paths:
 
 - **Session cookie** — `probeglass_session`, value `"<expiry>.<hmac>"` signed with
-  a secret generated on first start, `HttpOnly`, `SameSite=Strict`, and deliberately
-  **without** `Secure`, because homelab installs are usually plain HTTP on the LAN.
-  The code comments say so; the test asserts it.
+  a secret generated on first start, `HttpOnly`, `SameSite=Strict`, and `Secure`
+  whenever the request arrived over HTTPS, directly or through a proxy that sends
+  `X-Forwarded-Proto: https`. Over plain HTTP the flag is left out, because a
+  browser would drop the cookie.
 - **API key** — a generated key sent as `X-API-Key` or `Authorization: Bearer`, for
   scripts, cron jobs, and Home Assistant.
 
@@ -195,8 +196,9 @@ to `Referer`) plus `SameSite=Strict`, which together stop a page on another site
 driving the API. Requests with no `Origin` at all — curl, scripts — pass, because
 they carry no ambient cookie and are already covered by the API key.
 
-Passwords are bcrypt at cost 12. Login attempts are limited to five per minute in
-memory. `/api/setup` runs once: a fresh database has no password, the dashboard shows
+Passwords are bcrypt at cost 12. Failed sign-ins are throttled in
+memory, per client address and per username, with lockouts that double up to an hour
+(see [Guessing is slowed down](/concepts/security#throttling)). `/api/setup` runs once: a fresh database has no password, the dashboard shows
 a setup screen, and after that the endpoint refuses. A password in
 `PROBEGLASS_ADMIN_PASSWORD` bootstraps the first one and is then ignored.
 
@@ -264,9 +266,9 @@ lands on an error panel with a Reload button. And `watchdog.js` — a separate m
 that imports nothing — replaces the boot spinner with an explanation if `app.js`
 itself failed to load, which is the one case no code inside `app.js` could report.
 
-`i18n.js` is a message catalogue with a language list. English is the only dictionary
-so far; adding a language means adding a dictionary and one entry, with no changes
-elsewhere, because the markup never contains user-facing strings.
+`i18n.js` is a message catalogue with a language list. English lives in
+it and German in `i18n.de.js`; adding a language means adding a dictionary and one
+entry, with no changes elsewhere, because the markup never contains user-facing strings.
 
 ## Packaging
 
@@ -283,7 +285,7 @@ unprivileged and cannot go back. See
 `HEALTHCHECK` runs the binary itself (`probeglass healthcheck`), which makes a
 `GET /healthz` and exits non-zero on failure.
 
-Multi-arch publishing and the release archives are driven from
+Multi-arch publishing is driven from
 `.github/workflows/release.yml`, with the version, commit, and build date stamped
 into `internal/model` via `-ldflags`, so `probeglass version` and `/api/version`
 report exactly which build is running.

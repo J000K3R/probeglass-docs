@@ -62,8 +62,8 @@ delete or disable themselves**.
 ### Passwords
 
 Hashed with bcrypt at cost 12. The plaintext is never stored, never logged, and
-never returned by any endpoint. Login attempts are limited to five per minute,
-counted in memory per process.
+never returned by any endpoint. Failed sign-ins are throttled, with lockouts that
+grow longer each time; see [Guessing is slowed down](#throttling).
 
 `POST /api/setup` runs exactly once, and only while there are no accounts at all.
 Once one exists the endpoint refuses — there is no "set the password again" path

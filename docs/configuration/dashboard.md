@@ -27,7 +27,7 @@ same time.
 | `ui.layout` | `grid`, `list`, `tree`, `wall`, `map` | `grid` |
 | `ui.language` | `en`, `de` | `en` |
 | `ui.live` | `on`, `off` | `on` |
-| `ui.widgets` | a comma-separated list of widget names | `status,uptime,latency,probes,since` |
+| `ui.widgets` | a comma-separated list of widget names | `status,uptime,latency,probes,rack` |
 
 - **Interface mode** — the one setting that is about the interface rather than
   its looks. See below.
@@ -55,7 +55,8 @@ same time.
 - **Typeface** — Instrument Sans by default, or Geist, Onest, IBM Plex Sans,
   Atkinson Hyperlegible (drawn for readers with low vision), or the operating
   system's own. They ship inside the binary, so nothing is fetched from a font
-  service. Headings are always set in Bricolage Grotesque.
+  service. With the default, headings are set in Bricolage Grotesque; any other choice
+  sets the whole interface, headings included.
 - **Layout** — which of the five views the dashboard is drawn in. See
   [Views](#views).
 - **Language** — every word the dashboard draws comes out of a message catalogue,
@@ -65,8 +66,8 @@ same time.
   because the reader who needs that entry is the one who cannot read the rest of
   the list. The choice covers the whole interface, not only its words: dates and
   numbers are written in it too. A word missing from a dictionary falls back to
-  English rather than to a blank. See the [roadmap](/development/roadmap) for the
-  next dictionaries.
+  English rather than to a blank. [Contributing](/development/contributing#adding-a-language)
+  says how to add one.
 - **Live** — whether the dashboard subscribes to the event stream at all. See
   [Live updates](#live).
 
@@ -91,12 +92,13 @@ fallback and shows everything.
 
 ## 📊 The top bar {#top-bar}
 
-Everything is one click away from the bar at the top of every view: the four tabs —
-**Dashboard**, **Incidents**, **Alerts**, **Settings** — the search field in the
-middle, and on the right the layout switcher, the header's **Customise** button,
-**New sensor**, the **Live** indicator and your account. On a window too narrow to
-hold all of that, those last four are behind a **⋮** beside them, and at its narrowest
-the search field stands in the row as a **magnifier**; see below.
+Everything is one click away from the bar at the top of every view: the five tabs —
+**Dashboard**, **Incidents**, **Certificates**, **Alerts**, **Settings** — the search
+field in the middle, and on the right **New sensor**, the **Live** indicator and your
+account. The layout switcher and the header's **Customise** button stand in a row of
+their own above the sensors. On a window too narrow to hold all of that, **New sensor**
+and **Live** are behind a **⋮** beside them, and at its narrowest the search field
+stands in the row as a **magnifier**; see below.
 
 It is three columns rather than one row of things, and the middle one is why: a
 field of fixed width only stays in the middle of the window if the columns beside it
@@ -105,14 +107,14 @@ take equal shares of what is left over. What the field does is
 
 <img
   src={require('@site/static/img/dashboard.png').default}
-  alt="The top bar of the dashboard: the ProbeGlass mark and the four tabs, each with an icon and a word, on the left; the search field centred; and on the right the layout switcher, the Customise button, New sensor, the Live indicator and the account chip."
+  alt="The top bar of the dashboard: the ProbeGlass mark and the five tabs, each with an icon and a word, on the left; the search field centred; and on the right New sensor, the Live indicator and the account chip. The layout switcher and the Customise button stand above the sensor cards."
   width="1600"
 />
 
 **When there is no room for the words, the words go.** Every tab and every button up
-there carries an icon *as well as* its word, and below roughly 1570 pixels the words
-are dropped and the icons stay. The bar keeps one line, and nothing in it changes
-meaning because it is drawn smaller.
+there carries an icon *as well as* its word. Below roughly 1730 pixels the buttons on
+the right drop their words, below roughly 1536 the tabs do too, and the icons stay.
+The bar keeps one line, and nothing in it changes meaning because it is drawn smaller.
 
 That is a deliberate choice against the obvious alternative. A bar that wraps pushes
 the whole page down and slides its controls sideways under the pointer that was
@@ -127,15 +129,14 @@ read out at all, so a tab drawn as an icon alone would be a tab a screen reader 
 not name and a tooltip could not explain. Each one keeps its label and answers to it.
 
 **When there is no room for the controls either, the controls go — not the line.**
-Below roughly 1130 pixels the four working controls on the right — the layout
-switcher, **Customise**, **New sensor** and **Live** — fold into a **⋮** that stands
-beside them, and the line they were on is the search field's: the field is at its
-widest in exactly this range, which is the opposite of what a bar does when it starts
+Below roughly 1130 pixels the working controls on the right — **New sensor** and
+**Live** — fold into a **⋮** that stands beside them, and the line they were on is the
+search field's: the field is at its widest in exactly this range, which is the opposite of what a bar does when it starts
 running out of room.
 
 They are not copies. They are the same elements laid out as rows of a panel, so every
 listener, every label and every scrap of state on them goes on working, and the words
-they gave up on the way down — "New sensor", "Live", the switcher's labels — come back
+they gave up on the way down — "New sensor", "Live" — come back
 with them, because a menu has no line to buy with them.
 
 **The search field does not go in there.** Below about 620 pixels even a panel row's
@@ -165,7 +166,7 @@ What it finds, and where each hit goes:
 |---|---|
 | a **sensor** | opens that sensor's detail window |
 | a **site** | goes to **Settings → Monitoring → Sites**, where the site is |
-| a **channel** | goes to the **Channels** tab |
+| a **channel** | goes to the **Alerts** tab |
 | an **incident** | opens the sensor it belongs to — the outage is shown in its own context, and the incident list has no anchor for a single row to hang on |
 | a **probe message** | the same: it opens the sensor the message came from |
 | a **setting** | goes to **Settings** and scrolls to the panel that holds it |
@@ -232,7 +233,7 @@ accessible than one that does not.
 Settings opens on an **overview**: one tile per category, each with its symbol
 and a line on what it holds, plus shortcuts to the things people come for most
 often. Choosing a tile opens that category; the **sidebar** on the left lists all
-six, and under the category you are in, a link to each of its sections, so a long
+seven, and under the category you are in, a link to each of its sections, so a long
 category is one click from any part of it. **Only the chosen category is on
 screen** — the others are not further down the page, they are not on it at all.
 
@@ -253,6 +254,7 @@ belong to, so a panel reads as its controls first.
 | ▦ **Widgets** | Header widgets, and how the clock is written |
 | ◉ **Monitoring** | Dashboard defaults, Sites, Groups, Tags, Metrics, Public status page, Maintenance windows, Example data |
 | ⚿ **Access** | Access, Users |
+| ⛨ **Security** | Security check, Audit log — administrators only |
 | ⛃ **Backup** | Backup and restore |
 | ⓘ **Help and maintenance** | Getting started, Diagnostics, About |
 
@@ -292,9 +294,9 @@ for is actually in front of you.
 
 ## 🧩 The header, as widgets {#widgets}
 
-The row at the top of the dashboard — the ring with the counts and the four
-figures beside it — is a **strip of widgets**. Which ones are on it, and in what
-order, is yours to decide, and the answer is stored on your account.
+The top of the dashboard — the sentence that says how things stand, the three
+figures beside it and the rack of lamps under them — is a **strip of widgets**. Which
+ones are on it, and in what order, is yours to decide, and the answer is stored on your account.
 
 <img
   src={require('@site/static/img/widgets.png').default}
@@ -310,7 +312,7 @@ every tile has a drawing: the probe count is the number of checks taken in an ho
 which is the same number every hour, so a curve under it would be a flat line
 pretending to be information.
 
-**Arranging it.** The **Customise** button in the top bar, beside the layout
+**Arranging it.** The **Customise** button above the sensors, beside the layout
 switcher, puts the header into editing. It is drawn as a segmented control with an
 icon and a word — the same shape as the switcher next to it, because it is the same
 kind of thing: a control about how this dashboard is put together.
@@ -319,10 +321,6 @@ While the header is being arranged the switcher stands down and an **add** butto
 takes its place in the same segment. That is a width, not a whim: the header only
 exists in the card view, so the control that leaves it is not one you can use while
 you are arranging it, and it is exactly the width of the button that replaces it.
-The top bar holds one line at every width the dashboard is read at — it drops its
-words, then folds its working controls into the **⋮**, before it would ever wrap, see
-[the top bar](#top-bar) — and a control that quietly costs
-it a second line is a worse trade than one that steps aside.
 
 In editing every tile carries a bar with its name and three buttons:
 
@@ -368,11 +366,12 @@ available before you start moving things about.
 
 | Widget | Shows |
 |---|---|
-| **Status** | the ring and the counts: how many sensors are up, down, Flaky, paused or unknown |
+| **Status** | the state of the homelab as a sentence, and the counts behind it |
 | **Uptime 24h** | the mean 24-hour uptime over all sensors |
 | **Latency** | the average latency across all sensors |
 | **Probes 24h** | the number of probes taken in the last 24 hours |
 | **Monitoring since** | the date and time the installation started monitoring |
+| **All sensors at a glance** | the rack: every sensor as one lamp, on the shelf of its group; a lamp opens its sensor |
 | **Clock** | the time, with the date under it — the viewer's clock, not the server's |
 | **Recent incidents** | the last few incidents with the sensor, how long ago and what was wrong; a click opens the sensor |
 | **Slowest sensors** | the five sensors with the highest average latency, worst first |
@@ -380,8 +379,8 @@ available before you start moving things about.
 | **Map** | a small map of your sites, coastlines, water and borders included; clicking a pin opens the sensor, and the layout switcher has the full map |
 | **Shortcuts** | buttons for the places you go often: incidents, alerts, Settings, live on and off — plus a new sensor, for an administrator |
 
-The five that a fresh account starts with are exactly the header the dashboard has
-always had, so **nothing changes until you change it**. Emptying the strip is
+A fresh account starts with **Status**, the three figures and **All sensors at a
+glance**. Emptying the strip is
 allowed, too, and says so rather than leaving a blank space.
 
 **Where it is kept.** In one account setting, `ui.widgets`, as the widget names in
@@ -403,8 +402,8 @@ beside it.
 ## 👀 Five views {#views}
 
 The dashboard can be drawn five ways. They are not five pages: they are one
-setting, they show the same sensors and the same numbers, and the switcher in the
-top bar sets it directly — every view is one click away, and each one is a
+setting, they show the same sensors and the same numbers, and the switcher above
+the sensors sets it directly — every view is one click away, and each one is a
 different answer to "what am I looking at right now".
 
 **Cards** (`grid`) and **list** (`list`) are the two there have always been. Cards
@@ -868,22 +867,10 @@ empty: a place you have since put a sensor of your own at is one you are using, 
 it stays. It cannot be undone, so the button asks first. Sensors you created
 yourself are never touched, however they are named.
 
-**And the same panel loads it back.** Once there is nothing left to remove, the
-panel offers to load the sample data instead, and the answer is the fuller
-dataset: more sensors than the setup writes, in their groups, with an invented
-week of history, so the charts and the uptime bars have something in them the
-moment the page reloads. That is deliberately more than the four sensors a fresh
-installation starts with — you pressed a button to see a populated dashboard, not an
-empty one.
-
-Loading is safe to do twice: a name that is already taken is left alone, so the
-second press creates nothing and invents nothing. On an installation whose sensors
-come from a configuration file, the panel only offers the count, because the file
-is the source of truth and the server refuses to write rows it does not declare.
-
-Either way the panel is never blank: it shows the count while there is sample data
-to remove, and the load button once there is not. The installation is entirely
-yours when the count is zero — and stays that way unless you ask for it back.
+**The panel goes away with the data.** Once there is nothing left to remove, it is
+no longer there, and the installation is entirely yours. The button that loaded the
+sample data back was removed in 0.6.0; `probeglass seed --demo` still fills an
+installation for a look around, see [Demo data](/getting-started/demo-data).
 
 ## 💾 Backup and restore {#backup}
 
@@ -918,8 +905,9 @@ Password hashes, TOTP secrets, recovery-code hashes, the API key and the
 credentials of every alert channel. This is the one place the masking does not
 apply — a backup with a masked bot token restores a channel that cannot send
 anything, and you would only find that out during an outage. The panel says this
-too, in the same words. Read [The backup file carries secrets in the
-clear](/concepts/security#backup-secrets) before you put one somewhere.
+too, in the same words. With a passphrase set, every backup is
+[encrypted](/operations/backup#encryption) instead. Read [The backup file carries
+secrets in the clear](/concepts/security#backup-secrets) before you put one somewhere.
 :::
 
 **Restoring** asks twice and says what is about to be replaced. Before anything is

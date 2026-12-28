@@ -71,20 +71,25 @@ alert text.
 
 ## Can I use it for a public status page?
 
-Not yet. A read-only public view on its own path and its own token is on the
-[roadmap](/development/roadmap). Today, the dashboard is authenticated, full
-stop.
+Yes, since 0.3.0. ProbeGlass serves a read-only page at `/status/<token>` with only
+the services you publish, never their targets or credentials. Turn it on under
+**Settings → Monitoring → Public status page**; the link can be replaced or
+switched off at any time. The dashboard itself stays behind the sign-in. See
+[The public status page](/operations/status-page), and
+[Running behind a reverse proxy](/operations/reverse-proxy) before you make
+anything reachable from outside your network.
 
 ## Can I scrape it from another monitoring stack?
 
-Not directly — there is no `/metrics` endpoint yet, and it is on the roadmap. In
-the meantime the JSON API is scrapeable with a small exporter, and the generic
-webhook can push every event into whatever you already run.
+Yes, since 0.3.0. `/metrics` serves sensor status, uptime, latency and open incidents
+in the Prometheus text format. It answers `404` until you generate a token under
+**Settings → Monitoring → Metrics**; that token is read-only and separate from the
+API key. See [Metrics for Prometheus](/operations/metrics).
 
 ## Multiple users?
 
 Yes, up to a point. A fresh install creates one administrator; under **Settings →
-Users** you add as many more as you like, as **operator** or **viewer**, and any of
+Access → Users** you add as many more as you like, as **operator** or **viewer**, and any of
 them can enrol a second factor. What they all share is the same set of sensors,
 the same history and the same incidents — ProbeGlass is one homelab, and
 **multi-tenancy** is explicitly [out of scope](/development/roadmap#out-of-scope).
@@ -94,7 +99,7 @@ What each role may do is in [Security](/concepts/security#roles).
 
 ## Can I import an existing monitoring configuration?
 
-Not with a tool, no. There is no importer yet — it is on the roadmap. The
+Not with a tool, no. There is no importer, and none is scheduled. The
 practical route today is to declare your sensors in a
 [YAML file](/configuration/file), which is a better place for them anyway, and
 which the file-wins rule will then keep in sync on every start.
@@ -131,8 +136,8 @@ request. See [Installation](/getting-started/install#first-run).
 
 Yes, and it is a small job. The dashboard has no user-facing strings in its markup
 — everything goes through a message catalogue — so a new language is one
-dictionary file and one entry in the picker list. German is the first planned
-addition. See [Contributing](/development/contributing).
+dictionary file and one entry in the picker list. English and German ship
+today. See [Contributing](/development/contributing).
 
 ## Is there a hosted version?
 
