@@ -298,8 +298,35 @@ channels:
       hmac_secret: a-long-random-string
 ```
 
-Every channel type additionally accepts `title_template` and `body_template` in
-its `config`. See [Message templates](/concepts/alerts#message-templates).
+Every channel type additionally accepts these in its `config`, all optional:
+
+| Key | |
+|---|---|
+| `language` | `en` or `de`. Empty follows the dashboard language of the first administrator; a webhook stays English |
+| `title_template_<event>`, `body_template_<event>` | The text of one message. The events are `down`, `up`, `reminder`, `escalation`, `test` and `report` |
+| `title_template`, `body_template` | The text of every alert without one of its own; not used for the weekly report |
+
+The variables are listed under
+[Message templates](/concepts/alerts#message-templates).
+
+The look of an `email` channel, all optional and normally set in its editor:
+
+| Field | |
+|---|---|
+| `mail_template` | `signal` (default), `paper`, `poster`, `compact`, `night` or `console` |
+| `mail_font` | `sans`, `serif`, `rounded` or `mono`. Empty is the template's own |
+| `mail_scheme` | `light` or `dark`. Empty follows the mail app |
+| `mail_logo` | `none`, or `upload:7` for a picture uploaded in the editor |
+| `mail_brand`, `mail_button`, `mail_footer` | The name beside the logo, the button's label and the last line |
+| `mail_brand_hide`, `mail_button_hide`, `mail_footer_hide` | `true` leaves that part out |
+| `mail_facts` | The table of details: `always` or `never`. Empty shows it with the built-in text only |
+| `mail_colour_down`, `mail_colour_up`, `mail_colour_info`, `mail_colour_button` | A colour as `#rrggbb` |
+| `headline_template_<event>`, `headline_template` | The large line in the mail |
+
+The text of an e-mail may use `**bold**`, `*italic*`, `# Heading`, `- list`, `---`,
+`[text](https://…)` and `![description](upload:7)` for a picture, or
+`![description|200](upload:7)` for one 200 pixels wide. What a variable contains is
+always shown as plain text.
 
 :::warning
 A configuration file is a file. If it holds a bot token or a webhook secret, it
