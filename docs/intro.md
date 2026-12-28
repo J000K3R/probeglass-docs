@@ -12,8 +12,8 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
 <Hero
   release="0.7.0: knows your network, guards itself — a scan that names devices, encrypted backups, an audit log and a security check"
   releaseTo="/development/roadmap"
-  title="Know when something in your homelab breaks."
-  lede="A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
+  title="Probe everything. Miss nothing."
+  lede="Know when something in your homelab breaks. A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
   <Button to="/getting-started/install" primary>Install it</Button>
   <Button to="https://j000k3r.github.io/probeglass-website/demo/">Try the demo</Button>
   <Button to="https://mos-official.net/de/apps.html?search=probeglass">Find it in the MOS Hub</Button>
