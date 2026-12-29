@@ -23,6 +23,9 @@ link to its section on this page.
                                ↳ Docs: https://docs.probeglass.dev/dev/operations/log-messages#alert-delivery
 ```
 
+Requests that only read and work are not listed, because an open dashboard sends them
+all day. Changes, refused requests and downloads of the configuration are.
+
 To see only the trouble:
 
 ```bash
@@ -36,7 +39,7 @@ Times are in the container's time zone, which is UTC unless `TZ` is set.
 | Variable | Values | |
 |---|---|---|
 | `PROBEGLASS_LOG_FORMAT` | `text`, `logfmt`, `json` | `text` is the format above. `logfmt` is one `level=INFO msg=…` line per event, which is what `text` was up to 0.7.0. `json` is for a log collector |
-| `PROBEGLASS_LOG_LEVEL` | `debug`, `info`, `warn`, `error` | `warn` leaves only warnings and errors. `debug` adds the health checks that passed |
+| `PROBEGLASS_LOG_LEVEL` | `debug`, `info`, `warn`, `error` | `warn` leaves only warnings and errors. `debug` adds every request that only reads: pages, the lists an open dashboard loads, health checks |
 | `PROBEGLASS_LOG_COLOUR` | `auto`, `always`, `never` | `auto` uses colours only on a terminal. With `docker logs` in a terminal, `always` works too |
 | `PROBEGLASS_LOG_LANGUAGE` | `auto`, `en`, `de` | The language of the advice. `auto` is the one the first administrator uses the dashboard in |
 | `PROBEGLASS_LOG_HINTS` | `true`, `false` | The two lines under a warning or an error |
@@ -157,6 +160,13 @@ account. See [First run](/getting-started/install.md#first-run).
 A request took more than ten seconds, usually because the disk was busy or
 sleeping. The hint in the line says where to look first. See
 [The database is locked, or a request hangs](/operations/troubleshooting.md#the-database-is-locked-or-a-request-hangs).
+
+### A device or service was slow to answer {#slow-answer}
+
+ProbeGlass waited more than ten seconds for something it asked: a UPS whose window was
+opened, a probe or a test message sent by hand, or an icon from the internet. It says
+nothing about the disk or the database. Check that the other side is switched on and
+reachable from the container. A speed test started by hand takes this long by nature.
 
 ### A request failed {#request-failed}
 
