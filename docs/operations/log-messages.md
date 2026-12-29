@@ -20,7 +20,7 @@ link to its section on this page.
 2026-12-29 01:00:11  🟢 OK     ProbeGlass is running. Nothing went wrong while starting.
 2026-12-29 01:04:52  🔴 ERROR  alert delivery failed: dial tcp: i/o timeout  channel=Mail type=email sensor=NAS event=down
                                ↳ What to do: This alert did not arrive. Check the channel's address …
-                               ↳ Docs: https://j000k3r.github.io/probeglass-docs/dev/operations/log-messages#alert-delivery
+                               ↳ Docs: https://docs.probeglass.dev/dev/operations/log-messages#alert-delivery
 ```
 
 To see only the trouble:

@@ -35,10 +35,10 @@ const config = {
   title: 'ProbeGlass',
   tagline: 'Probe everything. Miss nothing.',
 
-  // Used in the sitemap and in social cards. For a project page on GitHub Pages
-  // the baseUrl is the repository name; for a custom domain set baseUrl to '/'.
-  url: 'https://j000k3r.github.io',
-  baseUrl: '/probeglass-docs/',
+  // Used in the sitemap and in social cards. The domain itself is set in the
+  // repository's Settings > Pages; a CNAME file is ignored when Actions deploys.
+  url: 'https://docs.probeglass.dev',
+  baseUrl: '/',
 
   organizationName: 'j000k3r',
   projectName: 'probeglass-docs',
@@ -80,7 +80,7 @@ const config = {
         blog: false,
         // Search engines should find the released version. Not with noIndex, which
         // would also take these pages out of the site's own search.
-        sitemap: {ignorePatterns: ['/probeglass-docs/dev/**']},
+        sitemap: {ignorePatterns: ['/dev/**']},
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -138,7 +138,7 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://j000k3r.github.io/probeglass-website/',
+            href: 'https://probeglass.dev/',
             label: 'Website',
             position: 'right',
           },
@@ -192,10 +192,8 @@ const config = {
           },
         ],
         // The copyright line is a string rather than JSX, so it cannot use a
-        // `to` link: Docusaurus does not route an href written here, and the site
-        // is served from a subpath, so a root-absolute "/about" would leave the
-        // site. Absolute, for that reason only.
-        copyright: `ProbeGlass is a hobby project, written in dialogue with an AI coding agent. MIT licensed, no warranty, no liability. <a href="https://j000k3r.github.io/probeglass-docs/about">Read more</a>.`,
+        // `to` link: Docusaurus does not route an href written here.
+        copyright: `ProbeGlass is a hobby project, written in dialogue with an AI coding agent. MIT licensed, no warranty, no liability. <a href="https://docs.probeglass.dev/about">Read more</a>.`,
       },
       prism: {
         theme: prismThemes.github,

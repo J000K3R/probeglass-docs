@@ -14,7 +14,7 @@ The documentation site for [ProbeGlass](https://github.com/j000k3r/probeglass),
 a small self-hosted watchdog for your homelab. Built with
 [Docusaurus](https://docusaurus.io/), published to GitHub Pages.
 
-**Live site:** <https://j000k3r.github.io/probeglass-docs/>
+**Live site:** <https://docs.probeglass.dev/>
 
 ## Why a separate repository
 
@@ -161,8 +161,12 @@ so a mistake here is caught before it is published rather than after.
 
 `.github/workflows/deploy.yml` builds the site on every push to `main` and publishes
 it to GitHub Pages. It needs one repository setting: **Settings → Pages → Source:
-GitHub Actions**. Nothing else, and no secrets: the workflow uses the built-in
-`GITHUB_TOKEN`.
+GitHub Actions**, and no secrets: the workflow uses the built-in `GITHUB_TOKEN`.
+
+The domain `docs.probeglass.dev` is set on the same settings page under **Custom
+domain**, not by a `CNAME` file, which GitHub ignores when Actions deploys. The old
+address, `j000k3r.github.io/probeglass-docs/`, is redirected by GitHub for as long as
+that setting stays; released images link to it.
 
 The build half of that workflow is worth having even before Pages is on: it runs
 `npm ci` and `npm run build`, and the build fails on a dead internal link or an
