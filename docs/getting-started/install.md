@@ -232,7 +232,7 @@ The first request to a fresh database redirects the dashboard to a setup screen:
 4. You are signed in as the installation's first **administrator**. The dashboard
    starts empty, with a button for your first sensor — see
    [Your first sensor](/getting-started/first-sensor.md) — and a link to the
-   [live demo](https://probeglass.dev/demo/).
+   [live demo](https://demo.probeglass.dev).
 
 More accounts, their roles and their second factors are managed under
 **Settings → Access → Users**; [Security](/concepts/security.md#accounts) describes what each
