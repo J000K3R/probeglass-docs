@@ -20,7 +20,7 @@ channel never delays the others, and never suppresses them.
 
 | Channel | Required fields | Optional fields |
 |---|---|---|
-| E-mail | `host`, `from`, `to` | `port`, `security`, `username`, `password` |
+| E-mail | `host`, `from`, `to` | `from_name`, `port`, `security`, `username`, `password` |
 | Home Assistant | `server_url`, `token`, `service` | `open_dashboard` |
 | Telegram | `bot_token`, `chat_id` | `thread_id`, `silent` |
 | Discord | `webhook_url` | `username` |
@@ -66,7 +66,8 @@ because this page is what you have open when you are hunting for the token.
 2. Fill in user and password if the server wants a login. Gmail, Outlook and most
    other providers want an **app password** here, made in the account's security
    settings, not the password you sign in with.
-3. Enter the sender address and one or more recipients, separated by commas.
+3. Enter the sender address and one or more recipients, separated by commas. **Sender
+   name** is what the inbox shows instead of the address; left empty, it is ProbeGlass.
 4. Press **Test**. A temporary refusal (4xx) is retried like any other delivery; a
    permanent one (5xx) is not, and the server's answer is shown.
 
@@ -250,6 +251,7 @@ These variables are replaced when the message is sent:
 | `%STATUS_CODE%` | HTTP status code, if there is one |
 | `%DOWN_FOR%` | How long the outage has lasted |
 | `%DOWN_SINCE%` | When the outage began |
+| `%FACTS%` | The details as a table, or as lines outside an e-mail |
 | `%TIME%` | When this message was written |
 | `%URL%` | A link to the sensor, built from `base_url` |
 
@@ -262,6 +264,7 @@ The weekly report is about all sensors and has its own:
 | `%UPTIME%` | Availability in percent |
 | `%SENSORS%` `%OUTAGES%` | Number of sensors and of outages |
 | `%DOWNTIME%` | Length of all outages together |
+| `%HEADLINE%` `%SUMMARY%` | The headline of the report and its summary in one sentence |
 | `%TIME%` `%URL%` | When it was written, and a link to the dashboard |
 
 A line whose variables are all empty is left out, so `Group: %GROUP%` disappears for
@@ -270,21 +273,40 @@ a sensor without a group.
 ### ✉️ The mail editor {#mail-editor}
 
 An e-mail channel has an editor of its own: edit the channel and press **Open the
-editor**. The mail as it will arrive is always beside it, on a computer's or a
-phone's width, and changes while you type.
+editor**. The mail itself is the editor. Click into the subject, the headline, the
+text, the button or the line at the bottom, and write.
 
+<img
+  src={require('@site/static/img/mail-editor.png').default}
+  alt="The mail editor in German: a ribbon with formatting at the top, below it the mail with blue blocks for its variables, and beside it the list that explains each variable."
+  width="1600"
+/>
+
+- **Message.** Choose at the top which message you are writing: outage, recovery,
+  reminder, escalation, test message, weekly report, or the text for all other alerts.
+  **Back to the built-in text** undoes everything you wrote for it.
+- **Start.** Undo, kinds of paragraph, size, bold, italic, underlined, struck through,
+  text colour, highlight, alignment, lists and links. Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+K and
+  Ctrl+Z work as well (Cmd on a Mac).
+- **Insert.** Variables, pictures, links, emojis, a line and the table of details. A
+  picture can also be pasted or dropped into the text. It is made smaller if needed and
+  travels inside the mail, so the mail app does not have to load it. Click a picture to
+  change its width.
 - **Template.** Signal, Paper, Poster, Compact, Night and Console, each with a small
   preview in the language of your dashboard.
-- **Words.** Subject, headline and text for every message, with the variables above.
-  The buttons over the text add bold, italic, headings, lists, links and pictures;
-  emojis are in a list below it. A picture from the computer or phone is made smaller
-  if needed and travels inside the mail, so the mail app does not have to load it.
-- **Look.** Your own logo or none, the name beside it, the colours for an outage, a
-  recovery and the button, the font, always light or always dark, the button's label,
-  the table of details and the line at the bottom.
+- **Look.** Your own logo or none, the font, always light or always dark, and the
+  colours for an outage, a recovery and the button.
 
-**Apply** hands the result to the channel; **Save** there keeps it. Use **Test** to
-send yourself one, because mail apps differ in small ways from the preview.
+Variables are the blue blocks. **Insert variable** lists them with what each one means,
+and **Keep the list beside the mail** leaves that list open. Typing `%NAME%` makes a
+block too. Click a block to read what it stands for.
+
+The name beside the logo, the button and the line at the bottom are shared by all mails
+of the channel. Empty one and it disappears; **Look** brings it back.
+
+**Preview** shows the mail exactly as it is sent, and you can look at it on a phone's
+width, in light and in dark. **Apply** hands the result to the channel; **Save** there
+keeps it. Use **Test** to send yourself one, because mail apps differ in small ways.
 
 ### In the configuration file {#message-texts-in-the-file}
 
