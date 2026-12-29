@@ -230,11 +230,11 @@ administrator chose. **Language of the messages** in the channel's form sets ano
 one for that channel. A generic webhook stays English unless you change it there,
 because a program may be matching on the words.
 
-Every message can also say what you want it to. Open **Alerts**, edit a channel and
-unfold **Message texts**: pick a message, write a title and a text, and press
-**Preview** to read it with example values. An empty box uses the built-in text.
-There is one text for each of down, recovered, reminder, escalation, the test
-message and the weekly report, and one for all other alerts.
+Every message can also say what you want it to. Open **Alerts** and edit a channel: the
+form shows what an outage looks like there, as a chat message or as a notification on
+a phone. Press **Open the editor** and write right in the example. There is one text for
+each of down, recovered, reminder, escalation, the test message and the weekly report,
+and one for all other alerts.
 
 These variables are replaced when the message is sent:
 
@@ -270,10 +270,34 @@ The weekly report is about all sensors and has its own:
 A line whose variables are all empty is left out, so `Group: %GROUP%` disappears for
 a sensor without a group.
 
+### The message editor {#message-editor}
+
+<img
+  src={require('@site/static/img/message-editor.png').default}
+  alt="The message editor: buttons for formatting at the top, below them a Telegram message that is being written, with blue blocks for its variables, and beside it the list that explains each variable."
+  width="1600"
+/>
+
+Click into the title or the text and write. Variables are the blue blocks. **Insert
+variable** lists them with what each one means, and typing `%NAME%` makes a block too.
+Emptying a text, or **Back to the built-in text**, brings the built-in one back.
+**Preview** shows the message without the blocks, **Apply** hands the texts to the
+channel, and **Save** there keeps them.
+
+The editor offers what the service can show:
+
+| Service | In the text |
+|---|---|
+| Telegram, Discord, Matrix | bold, italic, underlined, struck through, fixed width, links |
+| Slack | the same without underlined |
+| ntfy, Gotify, Home Assistant, webhook | words only |
+
+Texts you wrote before there was an editor are sent as they were until you apply
+something in it. From then on they are kept in the notation below.
+
 ### The mail editor {#mail-editor}
 
-An e-mail channel has an editor of its own: edit the channel and press **Open the
-editor**. The mail itself is the editor. Click into the subject, the headline, the
+For an e-mail channel the same editor can do more. The mail itself is the editor. Click into the subject, the headline, the
 text, the button or the line at the bottom, and write.
 
 <img
@@ -328,6 +352,10 @@ channels:
         Group: %GROUP%
         %URL%
 ```
+
+Add `text_format: rich` to use formatting in a `body_template` of any channel but
+e-mail, which has it anyway: `**bold**`, `*italic*`, `[words](https://…)` and
+`[words]{underline strike code}`. Without it a text is sent as it is typed.
 
 For conditions, a text may also be a Go
 [`text/template`](https://pkg.go.dev/text/template) with `.Name`, `.Type`,
