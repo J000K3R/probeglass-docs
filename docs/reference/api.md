@@ -302,6 +302,8 @@ the way.
 | `GET` | `/api/channel-types` | Per channel type: its label, its field descriptions, and a numbered `setup` recipe for getting the credentials — this is what drives the editor dialog, and what the documentation's [per-type recipes](/concepts/alerts.md#getting-the-credentials) are written from | viewer |
 | `POST` | `/api/channels/test` | Send a test through a channel that is not saved yet | admin |
 | `POST` | `/api/channels/{id}/test` | Send a test through a stored channel | admin |
+| `POST` | `/api/channels/preview` | A message as the channel in the body would send it, with example values: a channel plus `event` (`down`, `up`, `reminder`, `escalation`, `test`, `report`). Answers `title` and `body`, and `html` for an e-mail | admin |
+| `GET` | `/api/message-texts` | The built-in text of every message in every language, its [variables](/concepts/alerts.md#message-templates), and the mail templates and fonts | viewer |
 | `GET` | `/api/report` | The [weekly report](/concepts/alerts.md#weekly-report)'s schedule, channels, last run and next one | admin |
 | `PUT` | `/api/report` | `{"enabled":true,"weekday":1,"hour":8,"channel_ids":[1,2]}` | admin |
 | `GET` | `/api/report/preview` | The report as it would go out now, as `{"title":"…","body":"…"}` | admin |
