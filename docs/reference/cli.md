@@ -51,7 +51,7 @@ probeglass 0.2.1 (4a1c2e7) built 2026-11-02T09:14:03Z
 The commit and build date are stamped in by the release workflow. A local
 `go build` prints the version alone.
 
-## 💓 `healthcheck` {#healthcheck}
+## `healthcheck` {#healthcheck}
 
 Queries the local `/healthz` endpoint and exits non-zero if it does not answer.
 This is what the image's `HEALTHCHECK` runs, which is why `docker ps` shows the
@@ -72,7 +72,7 @@ When the configured listen address is `:8080` or `0.0.0.0:8080`, the sensor
 substitutes `127.0.0.1` — dialling a wildcard address is not a thing, and the
 difference is easy to get wrong once and then debug for an hour.
 
-## 🌱 `seed` {#seed}
+## `seed` {#seed}
 
 Fills a database with demo sensors and a synthetic history, so the dashboard can be
 looked at without waiting a week for data to accumulate.
@@ -93,7 +93,7 @@ into a database it did not create.
 
 See [Try it with demo data](/getting-started/demo-data.md).
 
-## 🩺 `doctor` {#doctor}
+## `doctor` {#doctor}
 
 Reports what is wrong with this installation, and changes nothing.
 

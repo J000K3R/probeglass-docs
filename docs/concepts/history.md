@@ -25,7 +25,7 @@ For a homelab-sized install this is a few MB per year per sensor. A week of raw
 samples for forty sensors at one-minute intervals is roughly 400 000 rows; the
 daily rollups that replace them after a year are 14 600.
 
-## 🔢 Three resolutions, one answer {#three-resolutions-one-answer}
+## Three resolutions, one answer {#three-resolutions-one-answer}
 
 A range query reads from **exactly one** tier:
 
@@ -39,7 +39,7 @@ and uptime would drift quietly above 100%. The test suite pins this down with a
 test that probes exactly this case, because the failure mode is a plausible-looking
 number rather than an error.
 
-## 🕳️ Gaps stay gaps {#gaps-stay-gaps}
+## Gaps stay gaps {#gaps-stay-gaps}
 
 A bucket with no samples is returned as empty, not as a zero. On a chart it is
 drawn as a gap; in the uptime calculation it is excluded from the denominator.
@@ -52,7 +52,7 @@ for a week and start it again, you see a one-week gap, not a week of downtime.
 The same applies to the current hour and the current day: they are never rolled
 up half-finished. Only complete buckets are summarised.
 
-## ♻️ Rollups are idempotent and re-runnable {#rollups-are-idempotent-and-re-runnable}
+## Rollups are idempotent and re-runnable {#rollups-are-idempotent-and-re-runnable}
 
 The rollup statements are `INSERT ... ON CONFLICT DO UPDATE SET ...`, so running
 a rollup pass twice rewrites the same bucket rather than accumulating it. The
@@ -66,7 +66,7 @@ Raw pruning deletes whole UTC days below the raw window, so a row stays up to a 
 longer than `retention.raw` says, and a bucket is never replaced by one with fewer
 probes. The rollups those rows fed stay.
 
-## 🕰️ Timestamps {#timestamps}
+## Timestamps {#timestamps}
 
 Every timestamp is a fixed-width UTC string, written as
 `2006-01-02T15:04:05.000000000Z`. Since every range query is a lexicographic
@@ -91,7 +91,7 @@ plain SQL.
 
 </details>
 
-## 🔌 Reading it from outside {#reading-it-from-outside}
+## Reading it from outside {#reading-it-from-outside}
 
 Three endpoints cover history:
 

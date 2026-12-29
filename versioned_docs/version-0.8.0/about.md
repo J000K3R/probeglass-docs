@@ -5,7 +5,7 @@ sidebar_label: About this project
 description: ProbeGlass is a hobby project, written in dialogue with an AI coding agent. No warranty, no liability, no support contract, nobody to call.
 ---
 
-# ⚖️ Who makes this, and how {#who-makes-this}
+# Who makes this, and how {#who-makes-this}
 
 :::warning Read this before you rely on ProbeGlass for anything
 **ProbeGlass is a hobby project by somebody who is not a professional software

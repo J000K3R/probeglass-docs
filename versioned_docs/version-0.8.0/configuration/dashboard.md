@@ -89,7 +89,7 @@ up by a script that only posted a username and password to `/api/setup` — read
 fallback and shows everything.
 :::
 
-## 📊 The top bar {#top-bar}
+## The top bar {#top-bar}
 
 Everything is one click away from the bar at the top of every view: the five tabs —
 **Dashboard**, **Incidents**, **Certificates**, **Alerts**, **Settings** — the search
@@ -153,7 +153,7 @@ only by a device that has no pointer.
 The result is a bar that holds one line from 2400 pixels down to 320 — the same line,
 with less on it.
 
-## 🔍 The search box {#search}
+## The search box {#search}
 
 One field, in the middle of the top bar, and it looks through **everything the
 installation holds** — not just the sensors. Type two characters and it starts
@@ -188,7 +188,7 @@ Two things worth saying plainly:
   results. Both happen at once on the dashboard, which is the useful reading of
   "find a thing" when you are already looking at the list.
 
-## 🟢 Live updates {#live}
+## Live updates {#live}
 
 The dashboard does not sit still between reloads. Every probe the daemon runs
 arrives over the [event stream](/reference/api.md#server-sent-events), and the card it
@@ -227,7 +227,7 @@ If the operating system asks for reduced motion, the values still arrive — the
 arrive without the highlight, because a reading that flickers is not more
 accessible than one that does not.
 
-## 🗂️ How the settings page is laid out {#arrangement}
+## How the settings page is laid out {#arrangement}
 
 Settings opens on an **overview**: one tile per category, each with its symbol
 and a line on what it holds, plus shortcuts to the things people come for most
@@ -291,7 +291,7 @@ Each panel is still a **target for the search box** above: searching for "backup
 and choosing a hit **switches to that panel's category** so the thing you searched
 for is actually in front of you.
 
-## 🧩 The header, as widgets {#widgets}
+## The header, as widgets {#widgets}
 
 The top of the dashboard — the sentence that says how things stand, the three
 figures beside it and the rack of lamps under them — is a **strip of widgets**. Which
@@ -398,7 +398,7 @@ draws the names. 150 pixels of map in a strip of widgets has no room for a place
 name, and a word there would sit on top of the marker it is naming rather than
 beside it.
 
-## 👀 Five views {#views}
+## Five views {#views}
 
 The dashboard can be drawn five ways. They are not five pages: they are one
 setting, they show the same sensors and the same numbers, and the switcher above
@@ -479,7 +479,7 @@ water and the
 borders are still drawn underneath them. That is a deliberate trade: a dashboard that lies about
 where things are would be worse than one that admits it has no tiles.
 
-## 📍 Sites {#sites}
+## Sites {#sites}
 
 A **site** is a place your sensors are: the rack in the cellar, the VPS at a
 hoster. It is what the tree folds by and what the map draws, and it is a small list
@@ -528,7 +528,7 @@ dashboard, for the same reason a sensor from the file cannot. The list says so
 instead of hiding the buttons, and a change sent past the dashboard is refused
 rather than accepted and quietly undone by the next start.
 
-## 🧰 Maintenance windows {#maintenance}
+## Maintenance windows {#maintenance}
 
 The other thing on the Monitoring tab is the list of periods in which a sensor is
 expected to be down. A window opens no incident and sends no alert for the checks
@@ -545,7 +545,7 @@ next to it, in the sensor editor, is **Depends on**: a sensor that sits behind a
 one is [excused](/configuration/dependencies.md) while that parent is down — the same
 silence, for a reason that happened rather than one you arranged.
 
-## 🗺️ The map {#map-tiles}
+## The map {#map-tiles}
 
 The map draws itself, out of the binary, and **fetches nothing by default**. Twelve
 data sets are baked into the program at build time and decoded in the browser — ten of
@@ -819,7 +819,7 @@ Nothing is fetched at run time, and the daemon has no route out for any of it.
 See [Security](/concepts/security.md#map-tiles) for how the tile origin reaches the
 dashboard's content security policy.
 
-## ✂️ Simple and advanced {#simple-and-advanced}
+## Simple and advanced {#simple-and-advanced}
 
 The same program, with the parts you do not need taken out of the way. **Simple**
 hides whole areas and folds the rest: the per-type options, the channel
@@ -834,7 +834,7 @@ Switching back shows all of it again, unchanged.
 Since the mode is a per-account setting, one person can run the dashboard in
 simple mode on the kitchen tablet while another keeps the full one open.
 
-## 🧪 Sample data {#sample-data}
+## Sample data {#sample-data}
 
 A new installation starts empty. `probeglass seed --demo` fills one with invented
 sensors — one of every type, with a week of invented history, at three invented
@@ -871,7 +871,7 @@ no longer there, and the installation is entirely yours. The button that loaded 
 sample data back was removed in 0.6.0; `probeglass seed --demo` still fills an
 installation for a look around, see [Demo data](/getting-started/demo-data.md).
 
-## 💾 Backup and restore {#backup}
+## Backup and restore {#backup}
 
 The panel under the **Backup** category of Settings writes the installation out as one
 JSON file and reads one back in. It is the portable half of
@@ -916,7 +916,7 @@ from a newer version, is refused and nothing changes — and it writes a byte-ex
 leaves the incidents and the rollups exactly where they are, so a configuration
 rollback does not wipe your history.
 
-## 👥 Users {#users}
+## Users {#users}
 
 Administrators get a list of the accounts on this installation, with each one's
 role, whether a second factor is enrolled, when it was last used and how many
@@ -938,7 +938,7 @@ cannot be removed or demoted, and nobody can remove themselves — are enforced 
 the server, not by hiding the button. See
 [Security](/concepts/security.md#accounts) for what each role may do.
 
-## 🔐 Your own account {#your-own-account}
+## Your own account {#your-own-account}
 
 Under the **Access** category you change your own password and set up a second factor. Nothing
 here is an administrator's business but your own, which is why the password form
@@ -948,7 +948,7 @@ Two-factor authentication is described in full in
 [Security](/concepts/security.md#two-factor-authentication); it is set up from this
 panel and the API key below it is the administrator's.
 
-## 🩺 The self-check {#the-self-check}
+## The self-check {#the-self-check}
 
 The **Diagnostics** panel at the bottom of Settings runs the same checks
 `probeglass doctor` runs on the command line — the database, the schema, the

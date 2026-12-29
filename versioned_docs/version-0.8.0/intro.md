@@ -14,8 +14,8 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
   releaseTo="/development/roadmap"
   title="Probe everything. Miss nothing."
   lede="Know when something in your homelab breaks. A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
-  <Button to="/getting-started/install" primary>Install it</Button>
-  <Button to="https://demo.probeglass.dev">Try the demo</Button>
+  <Button to="/getting-started/install" primary>Get started</Button>
+  <Button to="https://demo.probeglass.dev">Live demo</Button>
   <Button to="https://mos-official.net/de/apps.html?search=probeglass">Find it in the MOS Hub</Button>
 </Hero>
 
@@ -124,7 +124,7 @@ make it your only line of defence. **[How it came about, and how it is written t
 →](/about.md)**
 :::
 
-## ⚖️ Why another monitor? {#why-another-monitor}
+## Why another monitor? {#why-another-monitor}
 
 There are other monitoring tools, and this is not an argument against any of
 them. There is also no shortage of them. It is simply that most of them are a lot
@@ -143,7 +143,7 @@ The whole program is a Go binary with the dashboard baked in via `embed.FS`.
 There is no build step between editing a `.js` file and reloading the page, and
 building the image needs nothing but the Go toolchain.
 
-## 🧭 What it does {#what-it-does}
+## What it does {#what-it-does}
 
 - **[Sensors](/concepts/sensors.md)** — HTTP(S), TCP (with optional TLS and
   send/expect), TLS certificate expiry, ICMP ping, DNS, Docker containers and their
@@ -177,7 +177,7 @@ building the image needs nothing but the Go toolchain.
 - **Config as code** — sensors, sites and channels can be declared in a YAML file,
   so a rebuild from zero takes seconds.
 
-## 🚀 Where to go next {#where-to-go-next}
+## Where to go next {#where-to-go-next}
 
 - New here? Start with **[Installation](/getting-started/install.md)**.
 - Want to see it with data in it before deciding? **[Demo data](/getting-started/demo-data.md)**
@@ -185,7 +185,7 @@ building the image needs nothing but the Go toolchain.
 - Running it already and something looks wrong? **[Troubleshooting](/operations/troubleshooting.md)**.
 - Writing a script against it? **[HTTP API](/reference/api.md)**.
 
-## 📌 Project status {#project-status}
+## Project status {#project-status}
 
 Version @VERSION@ — the foundation is in place and works; the feature set is still
 growing. The dashboard ships in English and German. The UI is built on a message

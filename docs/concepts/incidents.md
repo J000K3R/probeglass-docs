@@ -20,7 +20,7 @@ question that matters a week later.
   width="1600"
 />
 
-## 🔎 Narrowing the list {#filtering}
+## Narrowing the list {#filtering}
 
 Four controls across the top, and they combine:
 
@@ -40,7 +40,7 @@ says which one it is rather than leaving you to work it out.
 The same four filters are on `GET /api/incidents` as `state`, `sensor`, `range` (or
 `since`) and `q` — see the [API reference](/reference/api.md#history).
 
-## 🔁 The state machine {#the-state-machine}
+## The state machine {#the-state-machine}
 
 Every sensor runs one small state machine:
 
@@ -83,7 +83,7 @@ start time *before* the sensor's status timestamp is moved on to the recovery
 time — a detail that is easy to get wrong, and which produces the memorable
 "was down for 0s" message when you do. There is a regression test for it.
 
-## 💤 Pausing, and acknowledging {#pausing-and-acknowledging}
+## Pausing, and acknowledging {#pausing-and-acknowledging}
 
 These are two different things, and keeping them apart is the point.
 

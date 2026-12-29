@@ -16,7 +16,7 @@ channel never delays the others, and never suppresses them.
   width="1600"
 />
 
-## 📮 Supported channels {#supported-channels}
+## Supported channels {#supported-channels}
 
 | Channel | Required fields | Optional fields |
 |---|---|---|
@@ -44,7 +44,7 @@ returned by the API. The UI receives a marker instead, and sending that marker
 back preserves the stored value rather than overwriting it with the literal
 text. A channel can therefore be edited without retyping its credentials.
 
-## 🔑 Getting the credentials {#getting-the-credentials}
+## Getting the credentials {#getting-the-credentials}
 
 Every one of these needs something that is issued by somebody else — a bot token,
 a webhook URL, a chat ID — and none of it is guessable. The dialog shows the
@@ -182,7 +182,7 @@ send somewhere else; the `#` is added for you.
 4. Press **Test** before you rely on it: the test event goes through the same
    sender, the same signing and the same retries as a real outage.
 
-## 🔔 When alerts fire {#when-alerts-fire}
+## When alerts fire {#when-alerts-fire}
 
 | Event | When |
 |---|---|
@@ -196,7 +196,7 @@ Nothing is sent for the individual failed probes below the retry threshold, for
 **Run now** probes, or for a sensor that was already down when ProbeGlass
 started — a container restart neither loses an outage nor re-announces one.
 
-## 📊 Weekly report {#weekly-report}
+## Weekly report {#weekly-report}
 
 At the bottom of **Alert channels**, a summary of the last seven days can go out
 once a week, on the day and at the hour you choose, through the channels you tick:
@@ -211,7 +211,7 @@ once a week, on the day and at the hour you choose, through the channels you tic
 A ProbeGlass that was off at the hour sends the missed report shortly after it
 starts. The panel shows when the last one went out and, if it failed, why.
 
-## ⏫ Escalation {#escalation}
+## Escalation {#escalation}
 
 A sensor can carry a second list of channels and a delay. The ordinary
 `channels` hear about the outage first; if it is still open and nobody has
@@ -223,7 +223,7 @@ the dispatcher's own three attempts.
 Both are set in the sensor form, under **Escalation**, and in a configuration
 file as `escalate_after` and `escalate_channels`.
 
-## ✏️ Message templates {#message-templates}
+## Message templates {#message-templates}
 
 Messages are written in the language of the dashboard: the one the first
 administrator chose. **Language of the messages** in the channel's form sets another
@@ -270,7 +270,7 @@ The weekly report is about all sensors and has its own:
 A line whose variables are all empty is left out, so `Group: %GROUP%` disappears for
 a sensor without a group.
 
-### ✉️ The mail editor {#mail-editor}
+### The mail editor {#mail-editor}
 
 An e-mail channel has an editor of its own: edit the channel and press **Open the
 editor**. The mail itself is the editor. Click into the subject, the headline, the
@@ -337,7 +337,7 @@ For conditions, a text may also be a Go
 A text that fails to parse, or that comes out empty, falls back to the built-in
 wording for that event rather than losing the alert.
 
-## 🪝 Generic webhooks {#generic-webhooks}
+## Generic webhooks {#generic-webhooks}
 
 A webhook channel sends JSON. The payload shape is part of the public API, so
 additions to it stay backwards compatible:
@@ -404,7 +404,7 @@ def hook():
 `method` defaults to `POST`, and must be `POST`, `PUT`, or `PATCH`. It changes the
 verb but not the body.
 
-## 🔁 Delivery and retries {#delivery-and-retries}
+## Delivery and retries {#delivery-and-retries}
 
 Delivery runs off the scheduler goroutine: a slow chat webhook must never delay
 the next probe. Each channel gets up to three attempts with a linear backoff,
@@ -418,7 +418,7 @@ and:
 A channel that keeps failing has its error recorded and surfaced in the UI. It
 does not block its siblings: the fan-out is one goroutine per channel.
 
-## 🔒 A note on secrets in logs {#a-note-on-secrets-in-logs}
+## A note on secrets in logs {#a-note-on-secrets-in-logs}
 
 The Telegram sender strips the bot token out of error messages before they reach
 a log line or the UI. That matters more than it sounds: the Telegram API puts the
