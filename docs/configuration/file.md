@@ -76,7 +76,10 @@ notice the next time something broke.
 | `db_path` | string | `<data_dir>/probeglass.db` | Path to the SQLite file |
 | `base_url` | string | — | Public URL; used to build links inside alerts |
 | `log_level` | string | `info` | `debug`, `info`, `warn`, `error` |
-| `log_format` | string | `text` | `text` or `json` |
+| `log_format` | string | `text` | `text`, `logfmt` or `json`; see [Log messages](/operations/log-messages.md#format) |
+| `log_colour` | string | `auto` | Colours in the `text` log: `auto`, `always` or `never` |
+| `log_language` | string | `auto` | Language of the advice in the `text` log: `auto`, `en` or `de` |
+| `log_hints` | bool | `true` | Advice and a link under warnings and errors in the `text` log |
 | `trust_proxy` | bool | `false` | Honour `X-Forwarded-*`; only behind a proxy you control |
 
 ## Retention

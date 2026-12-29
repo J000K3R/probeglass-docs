@@ -46,7 +46,7 @@ start rather than silently running on defaults.
 | `db_path` | `<data_dir>/probeglass.db` | Path to the SQLite file, if you want it elsewhere |
 | `base_url` | — | Public URL, used in links inside alerts |
 | `log_level` | `info` | `debug`, `info`, `warn`, or `error` |
-| `log_format` | `text` | `text` or `json` |
+| `log_format` | `text` | `text`, `logfmt` or `json`; see [Log messages](/operations/log-messages.md#format) |
 | `trust_proxy` | `false` | Honour `X-Forwarded-*` headers from a reverse proxy |
 | `syslog_listen` | — | Address to receive syslog on, such as `:5514`; see [syslog sensors](/concepts/sensors.md#syslog) |
 

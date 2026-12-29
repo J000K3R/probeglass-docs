@@ -65,6 +65,7 @@ const sidebars = {
         'operations/home-assistant',
         'operations/network-scan',
         'operations/troubleshooting',
+        'operations/log-messages',
       ],
     },
     {
