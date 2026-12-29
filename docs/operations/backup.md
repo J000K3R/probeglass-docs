@@ -27,7 +27,7 @@ history behind on purpose.
 | Good for | moving a configuration, a copy you can read, trimming history | a real restore, a migration, a snapshot before an upgrade |
 
 Whichever one you take, the file is the installation. Guard it as such — see
-[the backup file](/concepts/security#backup-secrets).
+[the backup file](/concepts/security.md#backup-secrets).
 
 ## 💾 From the dashboard {#from-the-dashboard}
 
@@ -69,9 +69,9 @@ catches up a few minutes after it starts, and a run that failed says so in the
 panel.
 
 The files are readable by ProbeGlass only (mode 0600) and hold the same secrets as
-a downloaded backup — [read why](/concepts/security#backup-secrets). Because they
+a downloaded backup — [read why](/concepts/security.md#backup-secrets). Because they
 live in the data directory, a backup tool that already saves it takes them along;
-a [Duplicati](/concepts/sensors#duplicati) job pointed at `<data>/backups` takes
+a [Duplicati](/concepts/sensors.md#duplicati) job pointed at `<data>/backups` takes
 them off the machine.
 
 ### The configuration file {#configuration-file}
@@ -90,7 +90,7 @@ text, as they are in the backup.
   "format": "probeglass-backup",
   "format_version": 1,
   "schema_version": 3,
-  "app_version": "0.7.0",
+  "app_version": "@VERSION@",
   "created_at": "2026-10-09T21:00:00Z",
   "scope": "history",
   "days": 30,
@@ -132,7 +132,7 @@ recovery-code hashes, the API key, and the credentials of every alert channel. T
 is deliberate: a backup with masked credentials would restore a channel that cannot
 send anything, and you would not find out until the first outage. The panel says so
 in as many words. Read [The backup file carries secrets in the
-clear](/concepts/security#backup-secrets) before you email one to yourself.
+clear](/concepts/security.md#backup-secrets) before you email one to yourself.
 :::
 
 ### Encryption {#encryption}
@@ -227,7 +227,7 @@ The reply says what moved and where the safety copy went:
 ```
 
 Both routes are administrator-only, like every other route that can rewrite the
-installation. The full parameter list is in the [API reference](/reference/api).
+installation. The full parameter list is in the [API reference](/reference/api.md).
 
 ## 🗄️ The database file {#the-database-file}
 
@@ -354,5 +354,5 @@ docker run --rm -v probeglass-data:/data alpine ls -lh /data
 
 ## Next steps
 
-- [Upgrading](/operations/upgrading)
-- [Troubleshooting](/operations/troubleshooting)
+- [Upgrading](/operations/upgrading.md)
+- [Troubleshooting](/operations/troubleshooting.md)

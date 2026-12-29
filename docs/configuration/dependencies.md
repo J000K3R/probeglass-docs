@@ -18,7 +18,7 @@ sensor is **excused**:
 - **it is still checked, and the result is still recorded.**
 
 The last point is the same bargain as a [maintenance
-window](/configuration/maintenance): a machine that comes back before its parent still
+window](/configuration/maintenance.md): a machine that comes back before its parent still
 shows up in its chart as having come back. What is suppressed is the claim that somebody
 needs to do something.
 
@@ -104,8 +104,8 @@ would lose the distinction this feature exists to draw.
 
 ## See also
 
-- [Maintenance windows](/configuration/maintenance) — the same silence, for downtime
+- [Maintenance windows](/configuration/maintenance.md) — the same silence, for downtime
   you planned
-- [Incidents](/concepts/incidents) — what opens an incident and what does not
-- [History and uptime](/concepts/history) — what the figures mean once an excused
+- [Incidents](/concepts/incidents.md) — what opens an incident and what does not
+- [History and uptime](/concepts/history.md) — what the figures mean once an excused
   period has been taken out of them

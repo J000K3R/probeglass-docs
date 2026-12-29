@@ -37,7 +37,7 @@ probeglass serve --listen :9000 --data /srv/probeglass --log-level debug
 
 Every flag has a `PROBEGLASS_*` environment equivalent, and the environment
 wins over the configuration file. See
-[Environment variables](/configuration/environment).
+[Environment variables](/configuration/environment.md).
 
 Flags use Go's `flag` package, so `-listen` and `--listen` are the same thing.
 
@@ -91,7 +91,7 @@ probeglass seed --demo --days 7 --data /tmp/probeglass-demo
 Without `--demo` the command refuses to run. It will not guess what to insert
 into a database it did not create.
 
-See [Try it with demo data](/getting-started/demo-data).
+See [Try it with demo data](/getting-started/demo-data.md).
 
 ## 🩺 `doctor` {#doctor}
 
@@ -108,7 +108,7 @@ running this is the one thing you can do when the dashboard will not load, a sen
 never turns green, or no alert ever arrives. The same report is also available
 from **Settings → Help and maintenance → Diagnostics** in the dashboard, which prints this command for
 you to copy; see
-[Dashboard settings](/configuration/dashboard#the-self-check).
+[Dashboard settings](/configuration/dashboard.md#the-self-check).
 
 What it reports, in the order it prints it:
 

@@ -82,7 +82,7 @@ because this page is what you have open when you are hunting for the token.
    reaches ProbeGlass at.
 
 This is the other direction from the [Home Assistant
-integration](/operations/home-assistant), which shows
+integration](/operations/home-assistant.md), which shows
 ProbeGlass's sensors as entities in Home Assistant.
 
 ### Telegram
@@ -348,4 +348,4 @@ a log line or the UI. That matters more than it sounds: the Telegram API puts th
 token in the URL of every request, so a naive `%v` on a failed request would print
 it — and log lines end up in bug reports and pasted into chat.
 
-See [Security](/concepts/security) for the rest of the model.
+See [Security](/concepts/security.md) for the rest of the model.

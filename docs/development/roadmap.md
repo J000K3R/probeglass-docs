@@ -8,7 +8,9 @@ description: What exists, what is next, and what is deliberately out of scope.
 
 Dates are not promises; the ordering is what the design already supports cheaply.
 The repository's [docs/ROADMAP.md](https://github.com/j000k3r/probeglass/blob/main/docs/ROADMAP.md)
-is the source of truth — this page mirrors it.
+is the source of truth — this page mirrors it. What people ask for and how many want
+it is on the [live roadmap](https://j000k3r.github.io/probeglass-website/roadmap.html#vote),
+where a 👍 on an issue is a vote.
 
 ## Done — through 0.2.x
 
@@ -97,12 +99,12 @@ is the source of truth — this page mirrors it.
   retention window, the settings panels and — for administrators — the accounts, and
   takes you to whichever you picked. It matches literally, so a `%` is a percent sign,
   and it never looks at a credential. See [The search
-  box](/configuration/dashboard#search).
+  box](/configuration/dashboard.md#search).
 - **A dashboard that moves when a probe lands.** A result redraws the one card it
   belongs to rather than the whole board, so an open tree branch stays open and the
   focus stays where you left it. A **Live** indicator in the top bar shows whether the
   event stream is connected, and turns it off (`ui.live`) if you would rather it did
-  not. See [Live updates](/configuration/dashboard#live).
+  not. See [Live updates](/configuration/dashboard.md#live).
 - **A top bar that holds one line at every width.** The words go first and the icons
   stay; when even those do not fit, the four working controls — layout switcher,
   Customise, New sensor, Live — fold into a `⋮` beside them and give their line to
@@ -113,24 +115,24 @@ is the source of truth — this page mirrors it.
   2400, with less on it.
 - **Settings in named tabs** with icons, one category on screen at a time instead of
   ten identical panels in a column. See
-  [How the settings page is laid out](/configuration/dashboard#arrangement).
+  [How the settings page is laid out](/configuration/dashboard.md#arrangement).
 - **A header made of widgets.** The strip at the top of the dashboard — the status
   ring and the four figures — can be rearranged, added to and emptied: a clock, the
   recent incidents, the slowest sensors, a small map, shortcuts. Arranged by dragging
   the tiles or from Settings, stored per account. See
-  [The header, as widgets](/configuration/dashboard#widgets).
+  [The header, as widgets](/configuration/dashboard.md#widgets).
 - **A filter line on the incidents screen** — by state, by sensor, by period and by a
   word from the message, with a reset that puts the whole list back.
 - **Backup and restore from the dashboard.** The configuration, or that plus the
   incidents and the rollups of the last 7, 30 or 90 days, written out as one JSON
   document and read back in after a format check and a byte-exact safety copy. The
   file carries secrets in clear text, which is stated rather than hidden — see
-  [Backup and restore](/operations/backup).
+  [Backup and restore](/operations/backup.md).
 - **A setup recipe in the channel editor.** Each channel type explains how to get its
   credentials — `@BotFather` for Telegram, the webhook path for Discord, the homeserver
   and access token for Matrix — under the fields, in the dialog where the question is
   actually asked. See [Getting the
-  credentials](/concepts/alerts#getting-the-credentials).
+  credentials](/concepts/alerts.md#getting-the-credentials).
 
 - **A second interface language.** German joins English — since the 0.1.0 tag, so it
   ships with 0.2.0. The dictionary is a file
@@ -138,7 +140,7 @@ is the source of truth — this page mirrors it.
   test — and one entry in the two lists that say what the interface offers, so the
   next language is no code at all. The switch is in Settings and in the account menu,
   and it covers dates and numbers as well as words. Three surfaces stay English on
-  purpose: the [watchdog page](/operations/troubleshooting#the-dashboard-will-not-load),
+  purpose: the [watchdog page](/operations/troubleshooting.md#the-dashboard-will-not-load),
   `doctor`, and the channel types and recipes the server sends as its own text.
 
 - **Maintenance windows.** Silence a sensor or a group for a defined period —
@@ -162,11 +164,11 @@ is the source of truth — this page mirrors it.
   roadmap line of its own. Uploaded images are bytes in the one SQLite file rather than
   files beside it, so copying that file is still the whole backup, and an image
   something still points at cannot be deleted without saying so. See
-  [Symbols](/configuration/icons).
+  [Symbols](/configuration/icons.md).
 - **Six more sensor types.** An SSH banner, SMTP and IMAP greetings, a UDP port, an
   ICMP TTL/hop probe and an HTTP redirect chain that reports where it ends. Each is
   the smallest exchange that answers its question; see
-  [Sensors](/concepts/sensors).
+  [Sensors](/concepts/sensors.md).
 - **A sensor editor that chooses.** The type is a grouped, searchable chooser;
   group, place, tag and dependency fields use the same picker; the per-type
   options are chips, with the default as a visible choice. Tags have settings of
@@ -179,7 +181,7 @@ is the source of truth — this page mirrors it.
   in the editor remains as the keyboard path. (The
   comparison view this item once promised is the **tree**, the **wall** and the
   **map**, and pinning a sensor to the top is the
-  [header you build out of widgets](/configuration/dashboard#widgets).)
+  [header you build out of widgets](/configuration/dashboard.md#widgets).)
 
 - **Escalation.** A second list of channels and a delay on the sensor: an incident
   that is still open and unacknowledged after that long is told to the second list
@@ -199,14 +201,14 @@ is the source of truth — this page mirrors it.
   text format, behind a read-only token of their own: a scraper is a second program
   on the network and has no business holding an administrator's API key. Turning
   the token off answers `404`, so an installation that does not use Prometheus does
-  not advertise the endpoint. See [Metrics](/operations/metrics).
+  not advertise the endpoint. See [Metrics](/operations/metrics.md).
 - **SNMP v3 and device templates.** The sensor speaks v1 and v2c already; v3 adds a
   user, authentication and, with `authPriv`, encryption, and its passphrases are
   masked like a community string. The type field becomes a searchable catalogue of
   every sensor, and beside the individual ones are QNAP, Synology, UniFi, APC UPS and
   generic HOST-RESOURCES templates. A template creates its ticked checks as ordinary
   sensors in one group, in one transaction; they remain editable because vendor OIDs
-  move between firmware versions. See [Sensors](/concepts/sensors#device-templates).
+  move between firmware versions. See [Sensors](/concepts/sensors.md#device-templates).
 - **Application templates and deeper MOS discovery.** A template check can carry
   HTTP/TCP/ping target patterns and an API token, and HTTP checks can read a JSON
   value with an optional list match. The MOS NAS OS template uses that to read CPU
@@ -216,16 +218,16 @@ is the source of truth — this page mirrors it.
 - **Network scan.** A private IPv4 range of at most 256 addresses, the fixed port
   list the templates already use, optional SNMP identification, and ping, HTTP, TLS
   and SNMP checks offered for what answered. See
-  [Scanning a network](/operations/network-scan).
+  [Scanning a network](/operations/network-scan.md).
 - **Certificate inventory.** Every certificate an HTTPS, TLS-enabled TCP or TLS
   sensor has seen, on one page and sorted by expiry, with the sensor and service it
   belongs to. One row per sensor, replaced on renewal. See
-  [The certificate inventory](/operations/certificates).
+  [The certificate inventory](/operations/certificates.md).
 - **Public status page.** A read-only, server-rendered page at `/status/<token>`
   for the people a homelab serves: the published sensors with their 24-hour,
   7-day and 30-day uptime and the incidents of the last thirty days. The link is
   revocable and separate from the selection; no target or probe detail is drawn.
-  See [The public status page](/operations/status-page).
+  See [The public status page](/operations/status-page.md).
 
 ## Done — 0.4.0, the redesign
 
@@ -282,9 +284,9 @@ is the source of truth — this page mirrors it.
 
 ## Next — 0.8.0
 
-- [ ] **A MOS sensor.** Array, disks, temperatures and SMART from the MOS API,
+- [x] **A MOS sensor.** Disks, pools, temperatures and SMART from the MOS API,
   with charts like the UPS.
-- [ ] **A speed test sensor.** Download, upload and ping over time.
+- [x] **A speed test sensor.** Download, upload and ping over time.
 
 ## Later
 
@@ -335,5 +337,5 @@ exists:
 
 ## Next steps
 
-- [Architecture](/development/architecture)
-- [Contributing](/development/contributing)
+- [Architecture](/development/architecture.md)
+- [Contributing](/development/contributing.md)

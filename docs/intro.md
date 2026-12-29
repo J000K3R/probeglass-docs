@@ -10,7 +10,7 @@ description: A small, self-hosted watchdog for your homelab — one binary, one 
 import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
 
 <Hero
-  release="0.7.0: knows your network, guards itself — a scan that names devices, encrypted backups, an audit log and a security check"
+  release="@VERSION@: a sensor for MOS NASes, speed tests over time, and e-mails in the ProbeGlass look"
   releaseTo="/development/roadmap"
   title="Probe everything. Miss nothing."
   lede="Know when something in your homelab breaks. A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
@@ -80,12 +80,12 @@ group.*
 ]} />
 
 Mist, Graphite and Plum complete the set, or Auto follows your system. See
-[Dashboard settings](/configuration/dashboard).
+[Dashboard settings](/configuration/dashboard.md).
 
 ```bash
 docker run -d --name probeglass --restart unless-stopped \
   -p 8080:8080 -v probeglass-data:/data --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 Open [http://localhost:8080](http://localhost:8080), create the administrator
@@ -118,7 +118,7 @@ else is looking for something similar — in dialogue with an AI coding agent. I
 licensed and comes "as is", without warranty of any kind — including for the case it
 exists to catch, a service that was down while the dashboard said it was fine. Do not
 make it your only line of defence. **[How it came about, and how it is written today
-→](/about)**
+→](/about.md)**
 :::
 
 ## ⚖️ Why another monitor? {#why-another-monitor}
@@ -142,49 +142,49 @@ building the image needs nothing but the Go toolchain.
 
 ## 🧭 What it does {#what-it-does}
 
-- **[Sensors](/concepts/sensors)** — HTTP(S), TCP (with optional TLS and
+- **[Sensors](/concepts/sensors.md)** — HTTP(S), TCP (with optional TLS and
   send/expect), TLS certificate expiry, ICMP ping, DNS, Docker containers and their
-  image updates, single-OID SNMP, a UPS over NUT, Duplicati backups, syslog and more:
-  seventeen types, with device and application templates. Configured in the web UI or
+  image updates, single-OID SNMP, a UPS over NUT, Duplicati backups, syslog, a MOS NAS, speed tests and more:
+  nineteen types, with device and application templates. Configured in the web UI or
   declared in YAML.
-- **[Dashboard](/getting-started/first-sensor)** — live status as cards, a dense
+- **[Dashboard](/getting-started/first-sensor.md)** — live status as cards, a dense
   list, a foldable **tree** by site and group, a **wall** of tiles with the recent
   checks on each one, or on a **map** of your sites. Per-sensor response-time
   charts, uptime bars, an incident timeline. Updates over Server-Sent Events, so
   there is no polling and no page reload.
-- **[Sites](/configuration/dashboard#sites)** — the places your sensors are: the
+- **[Sites](/configuration/dashboard.md#sites)** — the places your sensors are: the
   rack in the cellar, the VPS at a hoster. They group the dashboard and, with
   coordinates, they are drawn on the map. Optional throughout: a sensor without a
   site works exactly as it always did.
-- **[History](/concepts/history)** — raw samples for 7 days, hourly rollups for
+- **[History](/concepts/history.md)** — raw samples for 7 days, hourly rollups for
   90 days, daily rollups forever. Uptime percentages stay correct at every zoom
   level.
-- **[Incidents](/concepts/incidents)** — a sensor that starts failing opens an
+- **[Incidents](/concepts/incidents.md)** — a sensor that starts failing opens an
   incident, a recovery closes it. You see what is broken *now* and what broke
   last Tuesday.
-- **[Alerts](/concepts/alerts)** — e-mail, Home Assistant, Telegram, Discord, Matrix,
+- **[Alerts](/concepts/alerts.md)** — e-mail, Home Assistant, Telegram, Discord, Matrix,
   ntfy, Gotify, Slack, and generic webhooks with an HMAC signature. Per-sensor channel selection, per-sensor
   reminder intervals, custom message templates.
-- **[Auth](/concepts/security)** — first-run setup with a username and a password,
+- **[Auth](/concepts/security.md)** — first-run setup with a username and a password,
   bcrypt hashing, session cookies, **accounts with three roles**, an optional
   **second factor** with one-time recovery codes, and an API key for scripts, and
   read-only keys for Home Assistant or a wall display.
-- **[Home Assistant](/operations/home-assistant)** — the integration, listed in
+- **[Home Assistant](/operations/home-assistant.md)** — the integration, listed in
   HACS, shows every sensor as an entity.
 - **Config as code** — sensors, sites and channels can be declared in a YAML file,
   so a rebuild from zero takes seconds.
 
 ## 🚀 Where to go next {#where-to-go-next}
 
-- New here? Start with **[Installation](/getting-started/install)**.
-- Want to see it with data in it before deciding? **[Demo data](/getting-started/demo-data)**
+- New here? Start with **[Installation](/getting-started/install.md)**.
+- Want to see it with data in it before deciding? **[Demo data](/getting-started/demo-data.md)**
   fills a database with a synthetic week in one command.
-- Running it already and something looks wrong? **[Troubleshooting](/operations/troubleshooting)**.
-- Writing a script against it? **[HTTP API](/reference/api)**.
+- Running it already and something looks wrong? **[Troubleshooting](/operations/troubleshooting.md)**.
+- Writing a script against it? **[HTTP API](/reference/api.md)**.
 
 ## 📌 Project status {#project-status}
 
-Version 0.7.0 — the foundation is in place and works; the feature set is still
+Version @VERSION@ — the foundation is in place and works; the feature set is still
 growing. The dashboard ships in English and German. The UI is built on a message
 catalogue, so an additional language is a dictionary file and one picker entry, and
 translated documentation is a locale directory in this repository.

@@ -60,18 +60,18 @@ fresh start, which is why the data file comes first.
    will show the issuer as `ProbeGlass` from the next enrolment onwards; an entry
    added earlier keeps showing the old name, and keeps working.
 
-Every release is published under three tags: `0.7.0`, which is the exact version
-and never changes under you; `0.7`, which follows the 0.7.x patch releases; and
+Every release is published under three tags: `@VERSION@`, which is the exact version
+and never changes under you; `@MINOR@`, which follows the @MINOR@.x patch releases; and
 `latest`, which follows the newest release of all. Pin the one you mean and move
 it when you choose to:
 
 ```bash
-docker pull ghcr.io/j000k3r/probeglass:0.7.0
+docker pull ghcr.io/j000k3r/probeglass:@TAG@
 
 docker stop probeglass && docker rm probeglass
 docker run -d --name probeglass --restart unless-stopped \
   -p 8080:8080 -v probeglass-data:/data --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 With Compose, change the tag in `docker-compose.yml` and `docker compose up -d`.
@@ -101,7 +101,7 @@ same page. It reads the schema version before it writes anything, so a file from
 newer build is refused rather than half-applied. It is the gentler of the two and it
 is enough for an upgrade; the file copy above is the one to reach for when you want
 the whole database, byte for byte. Both are described in
-[Backup and restore](/operations/backup).
+[Backup and restore](/operations/backup.md).
 
 ## What survives an upgrade
 
@@ -165,5 +165,5 @@ changes and security fixes are called out there and in the GitHub release notes.
 
 ## Next steps
 
-- [Backup and restore](/operations/backup)
-- [Troubleshooting](/operations/troubleshooting)
+- [Backup and restore](/operations/backup.md)
+- [Troubleshooting](/operations/troubleshooting.md)

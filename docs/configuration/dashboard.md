@@ -66,7 +66,7 @@ same time.
   because the reader who needs that entry is the one who cannot read the rest of
   the list. The choice covers the whole interface, not only its words: dates and
   numbers are written in it too. A word missing from a dictionary falls back to
-  English rather than to a blank. [Contributing](/development/contributing#adding-a-language)
+  English rather than to a blank. [Contributing](/development/contributing.md#adding-a-language)
   says how to add one.
 - **Live** — whether the dashboard subscribes to the event stream at all. See
   [Live updates](#live).
@@ -175,7 +175,7 @@ What it finds, and where each hit goes:
 Sensors, sites, channels, accounts and the settings are answered out of what the
 page already holds, so those appear as you type. Incidents and the individual probe
 messages of the last days live on the server, so they arrive a moment later from
-`/api/search` — see the [API reference](/reference/api#search). Arrow keys move
+`/api/search` — see the [API reference](/reference/api.md#search). Arrow keys move
 through the list, <kbd>Enter</kbd> opens the highlighted hit, <kbd>Esc</kbd> closes it.
 
 Two things worth saying plainly:
@@ -192,7 +192,7 @@ Two things worth saying plainly:
 ## 🟢 Live updates {#live}
 
 The dashboard does not sit still between reloads. Every probe the daemon runs
-arrives over the [event stream](/reference/api#server-sent-events), and the card it
+arrives over the [event stream](/reference/api.md#server-sent-events), and the card it
 belongs to is **updated in place**: a fresh latency figure, the status dot, the
 sparkline and the heartbeat move, and nothing else on the page is touched.
 
@@ -523,7 +523,7 @@ Coordinates are all-or-nothing: both or neither. A site with a latitude and no
 longitude has no position — `0, 0` is a real place in the Gulf of Guinea and is
 never allowed to mean "unknown".
 
-A site declared in the [configuration file](/configuration/file#sites) is the
+A site declared in the [configuration file](/configuration/file.md#sites) is the
 file's to own: its name, kind and coordinates cannot be changed or removed in the
 dashboard, for the same reason a sensor from the file cannot. The list says so
 instead of hiding the buttons, and a change sent past the dashboard is refused
@@ -541,9 +541,9 @@ It is worth keeping apart from **pausing** a sensor, which is the switch on the
 card. Pausing stops the checks: the sensor reads *paused* and nothing is measured.
 A window lets them run and only silences what they would have said.
 
-It has [a page of its own](/configuration/maintenance). The other thing on that tab
+It has [a page of its own](/configuration/maintenance.md). The other thing on that tab
 next to it, in the sensor editor, is **Depends on**: a sensor that sits behind another
-one is [excused](/configuration/dependencies) while that parent is down — the same
+one is [excused](/configuration/dependencies.md) while that parent is down — the same
 silence, for a reason that happened rather than one you arranged.
 
 ## 🗺️ The map {#map-tiles}
@@ -817,7 +817,7 @@ together, and
 the twelve outputs are 3.9 MB, which is the whole of what shipping the map costs.
 Nothing is fetched at run time, and the daemon has no route out for any of it.
 
-See [Security](/concepts/security#map-tiles) for how the tile origin reaches the
+See [Security](/concepts/security.md#map-tiles) for how the tile origin reaches the
 dashboard's content security policy.
 
 ## ✂️ Simple and advanced {#simple-and-advanced}
@@ -870,13 +870,13 @@ yourself are never touched, however they are named.
 **The panel goes away with the data.** Once there is nothing left to remove, it is
 no longer there, and the installation is entirely yours. The button that loaded the
 sample data back was removed in 0.6.0; `probeglass seed --demo` still fills an
-installation for a look around, see [Demo data](/getting-started/demo-data).
+installation for a look around, see [Demo data](/getting-started/demo-data.md).
 
 ## 💾 Backup and restore {#backup}
 
 The panel under the **Backup** category of Settings writes the installation out as one
 JSON file and reads one back in. It is the portable half of
-[Backup and restore](/operations/backup), which is the page to read before you use
+[Backup and restore](/operations/backup.md), which is the page to read before you use
 it; what belongs here is how it behaves.
 
 <img
@@ -906,8 +906,8 @@ credentials of every alert channel. This is the one place the masking does not
 apply — a backup with a masked bot token restores a channel that cannot send
 anything, and you would only find that out during an outage. The panel says this
 too, in the same words. With a passphrase set, every backup is
-[encrypted](/operations/backup#encryption) instead. Read [The backup file carries
-secrets in the clear](/concepts/security#backup-secrets) before you put one somewhere.
+[encrypted](/operations/backup.md#encryption) instead. Read [The backup file carries
+secrets in the clear](/concepts/security.md#backup-secrets) before you put one somewhere.
 :::
 
 **Restoring** asks twice and says what is about to be replaced. Before anything is
@@ -937,7 +937,7 @@ it at all.
 The rules that keep an installation reachable — the last active administrator
 cannot be removed or demoted, and nobody can remove themselves — are enforced by
 the server, not by hiding the button. See
-[Security](/concepts/security#accounts) for what each role may do.
+[Security](/concepts/security.md#accounts) for what each role may do.
 
 ## 🔐 Your own account {#your-own-account}
 
@@ -946,7 +946,7 @@ here is an administrator's business but your own, which is why the password form
 asks for the current password even for an administrator.
 
 Two-factor authentication is described in full in
-[Security](/concepts/security#two-factor-authentication); it is set up from this
+[Security](/concepts/security.md#two-factor-authentication); it is set up from this
 panel and the API key below it is the administrator's.
 
 ## 🩺 The self-check {#the-self-check}
@@ -1013,4 +1013,4 @@ can disagree about the layout without either of them being wrong.
 Two people on one installation still see the same **sensors, history and
 incidents**, and will always see the same ones: ProbeGlass is one homelab, not a
 multi-tenant service. Isolating two organisations from each other is explicitly
-[out of scope](/development/roadmap#out-of-scope).
+[out of scope](/development/roadmap.md#out-of-scope).
