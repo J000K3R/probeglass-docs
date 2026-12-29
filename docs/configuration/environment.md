@@ -19,7 +19,10 @@ and override one value per deployment in a compose file.
 | `PROBEGLASS_DB` | `db_path` | `/data/probeglass.db` |
 | `PROBEGLASS_BASE_URL` | `base_url` | `https://probeglass.lan` |
 | `PROBEGLASS_LOG_LEVEL` | `log_level` | `debug` |
-| `PROBEGLASS_LOG_FORMAT` | `log_format` | `json` |
+| `PROBEGLASS_LOG_FORMAT` | `log_format` | `json` — see [Log messages](/operations/log-messages.md#format) |
+| `PROBEGLASS_LOG_COLOUR` | `log_colour` | `always` |
+| `PROBEGLASS_LOG_LANGUAGE` | `log_language` | `de` |
+| `PROBEGLASS_LOG_HINTS` | `log_hints` | `false` |
 | `PROBEGLASS_TRUST_PROXY` | `trust_proxy` | `true` |
 | `PROBEGLASS_RETENTION_RAW` | `retention.raw` | `7d` |
 | `PROBEGLASS_RETENTION_HOURLY` | `retention.hourly` | `90d` |

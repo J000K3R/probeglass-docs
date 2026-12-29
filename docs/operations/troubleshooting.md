@@ -34,8 +34,9 @@ curl -s http://localhost:8080/healthz
 At `info` level a healthy start looks like this:
 
 ```
-level=INFO msg="starting probeglass" version=0.2.1 listen=:8080 data_dir=/data config="" database=/data/probeglass.db uid=500 gid=500
-level=INFO msg="dashboard listening" url=http://localhost:8080
+2026-12-29 01:00:11     INFO   starting probeglass  version=@VERSION@ listen=:8080 data_dir=/data config="" database=/data/probeglass.db uid=500 gid=500
+2026-12-29 01:00:11     INFO   dashboard listening  url=http://localhost:8080
+2026-12-29 01:00:11  🟢 OK     ProbeGlass is running. Nothing went wrong while starting.
 ```
 
 The `uid` and `gid` on the first line are read from the running process, not from what was
@@ -68,6 +69,8 @@ whenever both follow the same push. **release** came from a `v*` tag, **dev** is
 of the branch under development published as `:dev`, and **local** was built from a
 working tree. It is written into the image at build time, by whichever workflow made it.
 
+What each warning and error means is under [Log messages](/operations/log-messages.md).
+
 ## 🛑 The container starts and stops again {#the-container-starts-and-stops-again}
 
 `docker ps -a` shows it as `Exited (1)`, and with `--restart unless-stopped` it
@@ -80,8 +83,8 @@ listening. The log is the whole story:
 docker logs probeglass --tail 20
 ```
 
-The line that matters is the one without a timestamp, because it goes straight to
-stderr rather than through the logger:
+The line that matters is the last one marked 🔴. The text after `probeglass:` is the
+reason, and the examples below show only that part:
 
 ```
 probeglass: ping database /data/probeglass.db: unable to open database file (14)
@@ -219,9 +222,9 @@ dashboard is not hanging — it is working, and something is wrong with what the
 browser does with the answer:
 
 ```
-level=INFO msg="http request" method=GET path=/             status=200
-level=INFO msg="http request" method=GET path=/api/session  status=200
-level=INFO msg="http request" method=GET path=/api/summary  status=200
+2026-12-29 01:00:11     INFO   GET / → 200 (1 ms)
+2026-12-29 01:00:11     INFO   GET /api/session → 200 (1 ms)
+2026-12-29 01:00:11     INFO   GET /api/summary → 200 (4 ms)
 ```
 
 `/api/summary` is only ever requested by the shell, after the session is known.
@@ -230,16 +233,15 @@ arrived: whatever you are looking at is a rendering or styling problem, not a
 connection one. If it is *not* in the log, the JavaScript never ran, and the
 list further down applies.
 
-A request that failed on the server looks different — same fields, at `ERROR`,
-under a different message, with the reason attached:
+A request that failed on the server is marked as an error, with the reason
+attached:
 
 ```
-level=ERROR msg="http request failed" method=GET path=/api/summary status=500 duration_ms=4
-      message="could not load summary" error="sql: database is closed"
+2026-12-29 01:00:11  🔴 ERROR  GET /api/summary → 500 (4 ms): sql: database is closed  message="could not load summary"
 ```
 
-`message` is what the browser was told; `error` is what actually went wrong, and
-it never reaches the browser. There is exactly one request line per request —
+`message` is what the browser was told; the part after the colon is what actually
+went wrong, and it never reaches the browser. There is exactly one request line per request —
 either this one or the `info` one above, never both — so a 500 is never silent.
 
 This distinction matters because the two failures look identical on screen and
@@ -335,8 +337,7 @@ so on a current version this means something else stopped the write. The
 server log names it:
 
 ```
-level=ERROR msg="http request failed" method=POST path=/api/setup status=500
-      message="could not create the account" error="…"
+2026-12-29 01:00:11  🔴 ERROR  POST /api/setup → 500 (6 ms): …  message="could not create the account"
 ```
 
 A failed write on a database that is otherwise fine usually means the data
@@ -405,7 +406,7 @@ other request — so a hang is a symptom with one cause.
 A request that takes more than ten seconds logs a warning that says so:
 
 ```
-level=WARN msg="slow request" method=GET path=/api/summary status=200 duration_ms=14203 hint="the database may be locked or on a stalled disk"
+2026-12-29 01:00:11  🟡 WARN   slow request  method=GET path=/api/summary status=200 duration_ms=14203 hint="the database may be locked or on a stalled disk"
 ```
 
 If you see that line, look for:
