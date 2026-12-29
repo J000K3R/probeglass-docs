@@ -278,7 +278,7 @@ text, the button or the line at the bottom, and write.
 
 <img
   src={require('@site/static/img/mail-editor.png').default}
-  alt="The mail editor in German: a ribbon with formatting at the top, below it the mail with blue blocks for its variables, and beside it the list that explains each variable."
+  alt="The mail editor: a ribbon with formatting at the top, below it the mail with blue blocks for its variables, and beside it the list that explains each variable."
   width="1600"
 />
 

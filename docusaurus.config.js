@@ -138,7 +138,7 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://probeglass.dev/demo/',
+            href: 'https://demo.probeglass.dev',
             label: 'Live demo',
             position: 'right',
           },
@@ -171,7 +171,7 @@ const config = {
             items: [
               {
                 label: 'Live demo',
-                href: 'https://probeglass.dev/demo/',
+                href: 'https://demo.probeglass.dev',
               },
               {
                 label: 'YouTube',

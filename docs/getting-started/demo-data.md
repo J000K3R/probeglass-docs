@@ -27,7 +27,7 @@ it and nothing stored.
 :::tip It will not fit on a phone
 The dashboard is a wall-display interface; below about 900px of width it is
 cramped. If the frame above is too narrow, [open the demo in its own
-tab](https://probeglass.dev/demo/) instead.
+tab](https://demo.probeglass.dev) instead.
 :::
 
 ## 🌱 Or grow a real one locally {#or-grow-a-real-one-locally}
