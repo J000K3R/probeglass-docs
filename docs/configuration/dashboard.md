@@ -72,14 +72,13 @@ same time.
   [Live updates](#live).
 
 Theme, density and language are also on the account menu in the top right corner,
-next to the name of whoever is signed in — that menu holds **Settings** and **Sign
-out** as well, so leaving the dashboard no longer means scrolling to the bottom of
-another page. Everything in it is the same setting as in the table above; the menu
-is a short way to the two or three you change often, not a second set.
+next to the name of whoever is signed in, with **Sign out** below them. They are the
+same settings as in the table above; the menu is a short way to the two or three you
+change often, not a second set. Everything else is behind the **Settings** tab.
 
 <img
-  src={require('@site/static/img/user-menu.png').default}
-  alt="The account menu open in the top right corner: the name jane with the role Administrator, dropdowns for theme and density, then Settings and Sign out."
+  src={require('@site/static/img/account-menu.png').default}
+  alt="The account menu open in the top right corner: the name admin with the role Administrator, dropdowns for theme, density and language, then Sign out."
   width="1600"
 />
 
