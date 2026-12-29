@@ -318,6 +318,22 @@ A socket that is missing or unreadable fails the probe with a message that says
 which it is, rather than failing to save the sensor: the socket belongs to the
 host, and it may well not be there while you are writing the sensor.
 
+Mounting the socket is all it takes:
+
+```yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+```
+
+The socket belongs to root and to a group whose number differs from host to host.
+ProbeGlass looks that group up at the start and keeps it, so `PGID` stays as it is.
+There are two exceptions:
+
+- **The container was started with `--user` or `user:`.** Then ProbeGlass is not root
+  at the start and cannot take a group. Pass it yourself with `--group-add` or
+  `group_add:`; `stat -c '%g' /var/run/docker.sock` on the host prints the number.
+- **The socket is mounted at another path.** Set `PGID` to that number.
+
 :::warning
 Mounting the Docker socket gives the container root on the host. Read
 [The Docker socket is root on the host](/concepts/security.md#docker-socket) before
