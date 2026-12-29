@@ -301,6 +301,8 @@ the way.
 | `DELETE` | `/api/channels/{id}` | Delete | admin |
 | `GET` | `/api/channel-types` | Per channel type: its label, its field descriptions, and a numbered `setup` recipe for getting the credentials — this is what drives the editor dialog, and what the documentation's [per-type recipes](/concepts/alerts.md#getting-the-credentials) are written from | viewer |
 | `POST` | `/api/channels/test` | Send a test through a channel that is not saved yet | admin |
+| `POST` | `/api/channels/telegram/connect` | Whose `bot_token` this is: the bot, a `code`, and the links and QR code that open the bot with it. With `?id=` the marker stands for that channel's stored token | admin |
+| `POST` | `/api/channels/telegram/chats` | The chats that wrote to the bot of `bot_token` in the last 24 hours; `matched` marks the one opened with `code` | admin |
 | `POST` | `/api/channels/{id}/test` | Send a test through a stored channel | admin |
 | `POST` | `/api/channels/preview` | A message as the channel in the body would send it, with example values: a channel plus `event` (`down`, `up`, `reminder`, `escalation`, `test`, `report`). Answers `title` and `body`, and `html` for an e-mail | admin |
 | `GET` | `/api/message-texts` | The built-in text of every message in every language, its [variables](/concepts/alerts.md#message-templates), and the mail templates and fonts | viewer |
