@@ -109,6 +109,9 @@ The practical consequences:
 - **`PUID=0` and `PGID=0` mean "stay root"**, for the whole run. It is supported and it is
   logged at startup, and it is not recommended: it gives up the property that everything a
   sensor or a request can reach runs unprivileged.
+- **`PGID` does not have to be the docker group.** When the Docker socket is mounted,
+  ProbeGlass keeps the socket's group in addition to `PGID`. See the
+  [`docker` sensor](/concepts/sensors.md#docker).
 - **Quote `UMASK`**: `UMASK: "022"`, not `UMASK: 022`. YAML reads an unquoted `022` as the
   number 18, and 0018 is not a mask anybody typed — so the daemon refuses it instead of
   running with it. `022`, `0022` and `22` all mean the same thing when they arrive as text.

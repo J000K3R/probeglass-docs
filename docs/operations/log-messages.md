@@ -76,6 +76,15 @@ quotes in a compose file. If the log says that they are ignored, the container w
 started with `--user` or `user:`; remove that. See
 [Privileges](/concepts/security.md#privileges).
 
+### The Docker socket cannot be used {#docker-socket}
+
+The Docker socket is mounted, but ProbeGlass may not open it, so Docker sensors will
+fail. ProbeGlass keeps the socket's group on its own; that does not help when the
+group has no write access to the socket, or when the container runs in a user
+namespace that does not know the group. On the host, `ls -ln /var/run/docker.sock`
+should start with `srw-rw----`. If no sensor watches containers, remove the mount. See
+[The Docker socket is root on the host](/concepts/security.md#docker-socket).
+
 ## Database and disk
 
 ### The database cannot be opened or written {#database-access}

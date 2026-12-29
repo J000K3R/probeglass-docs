@@ -370,6 +370,11 @@ itself is careful with it:
   no code path that picks the HTTP method.
 - A missing or unreadable socket is a probe failure with a message that says which
   of the two it is. There is no fallback.
+- It keeps the socket's group when it gives up root, because the socket is closed to
+  it otherwise. That happens only when `/var/run/docker.sock` was itself mounted into
+  the container, and the log names the group. On a host without a docker group that is
+  group 0; ProbeGlass still runs as `PUID` and holds none of root's capabilities. To
+  take the access back, remove the mount.
 
 What that does not buy you:
 
