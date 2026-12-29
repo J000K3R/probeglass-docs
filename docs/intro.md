@@ -21,10 +21,13 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
 
 <div className="cta-cards">
 
-[![Open the live demo: the real dashboard in your browser, no install](/img/live-demo.svg)](https://probeglass.dev/demo.html)
+[![Open the live demo: the real dashboard in your browser, no install](/img/live-demo.svg)](https://probeglass.dev/demo/)
 [![Install it from the MOS Hub: one click on MOS, nothing to prepare by hand](/img/mos-hub-card.svg)](https://mos-official.net/de/apps.html?search=probeglass)
 
 </div>
+
+**New here?** Watch [What is ProbeGlass?](https://youtu.be/onl3qld-LlU) on YouTube,
+in under two minutes, or click through the [live demo](https://probeglass.dev/demo/).
 
 <Tiles>
   <Tile to="/getting-started/install" icon="start" hue="blue" title="Getting started" chips={['Install', 'First sensor', 'Demo data']}>
@@ -91,7 +94,7 @@ docker run -d --name probeglass --restart unless-stopped \
 Open [http://localhost:8080](http://localhost:8080), create the administrator
 account, then choose whether you want the simple or the advanced interface. The
 dashboard starts empty, with a button for your first sensor and a link to the
-[live demo](https://probeglass.dev/demo.html), which shows one
+[live demo](https://probeglass.dev/demo/), which shows one
 sensor of every type with a week of history behind it. Once your first sensor is in,
 a guided tour offers to walk you through it.
 
