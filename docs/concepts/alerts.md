@@ -52,8 +52,8 @@ recipe for the type you picked, under the fields, in full. It is repeated here
 because this page is what you have open when you are hunting for the token.
 
 <img
-  src={require('@site/static/img/channel-setup.png').default}
-  alt="The New channel dialog on Telegram: the four fields, and beneath them a numbered list headed Setting up Telegram that says where the token and the chat ID come from."
+  src={require('@site/static/img/channel-telegram.png').default}
+  alt="The New channel dialog on Telegram: the bot token with the Connect to Telegram button beneath it, the other fields, and a numbered list headed Setting up Telegram that says what to do in which order."
   width="1600"
 />
 
@@ -90,17 +90,29 @@ ProbeGlass's sensors as entities in Home Assistant.
 
 1. Open [@BotFather](https://t.me/BotFather) in Telegram and send it `/newbot`. It
    asks for a name and answers with a token.
-2. Paste that token into **Bot token**.
-3. Add the bot to the group the alerts belong in, or open a direct chat with it,
-   and send it any message.
-4. Open `https://api.telegram.org/bot<token>/getUpdates` in a browser, with your
-   own token in place of `<token>`, and read the number in `chat.id`. A group's
-   ID starts with a minus, like `-1001234567890`; a person's does not.
-5. **That address contains the token.** It belongs in no chat, no issue and no
-   ticket — anyone who has it controls the bot. ProbeGlass strips it out of
-   error messages for the same reason.
+2. Paste that token into **Bot token** and press **Connect to Telegram**.
+3. Open your bot with **Open bot**, or scan the QR code with your phone, and tap
+   **Start**. For a group, press **Add to a group** and pick the group.
+4. Your chat appears below the token, marked as just connected by you. Press
+   **Use this chat**: ProbeGlass fills in the chat ID and sends a test message.
+5. When the message has arrived, press **Save**.
 
-`thread_id` is for forum groups only, and is the topic's own ID, not the group's.
+Anybody who finds a bot can write to it. That is why nothing is taken over until
+you confirm it, and why the chat you opened with the link is marked. The list
+holds the chats of the last 24 hours, which is as long as Telegram keeps them.
+
+**A bot that another program uses as well** cannot be connected this way if that
+program collects the bot's messages, because Telegram hands them to one reader
+only. Make a bot of its own for ProbeGlass, or type the chat ID into **Chat ID**
+yourself. A group's ID starts with a minus, like `-1001234567890`; a person's does
+not. Sending works either way.
+
+**The token belongs in no chat, no issue and no ticket**: anyone who has it
+controls the bot. ProbeGlass strips it out of error messages for the same reason.
+
+`thread_id` is for groups with topics only, and is the topic's own ID, not the
+group's. It is filled in when somebody wrote in that topic and you pick it from the
+list.
 `silent` delivers without a notification sound.
 
 ### Discord
