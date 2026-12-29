@@ -44,7 +44,8 @@ menus and two buttons:
 
 - **Without history** — the sensors, the sites, the groups and tags with their
   icons and colours, uploaded images, the public status page with its background
-  photograph, the alert channels, the accounts and the settings. This is the file to keep in version control or to carry to a new
+  photograph, the alert channels, the [maintenance
+  windows](/configuration/maintenance.md), the accounts and the settings. This is the file to keep in version control or to carry to a new
   machine, because nothing in it changes from one hour to the next. Outages and probe
   results are left out, and a restore leaves the ones already on the machine
   untouched.
@@ -98,6 +99,7 @@ text, as they are in the backup.
   "sites": [ … ],
   "channels": [ … ],
   "sensors": [ … ],
+  "maintenance_windows": [ … ],
   "users": [ … ],
   "incidents": [ … ],
   "results_hourly": [ … ],
@@ -110,6 +112,10 @@ meaning on a different installation — which is the point of it. A sensor whose
 was 7 here is not the sensor whose id is 7 there, and a file that said `"sensor": 7`
 would restore somebody else's sensor under your name.
 
+Sensors and channels do carry the `id` they had, for one purpose: the public status
+page and the weekly report store their selection as ids, and a restore uses these to
+[point both at the right rows](#selections) again.
+
 ### What is *not* in the file {#what-is-not-in-the-file}
 
 **The raw probe results.** Seven days at one-minute intervals across forty sensors
@@ -117,8 +123,13 @@ is around 400 000 rows, and as JSON that is several times the size of the databa
 it came from — for a slice of history that the hourly and daily rollups already
 summarise. The rollups *are* in it, and they are what every uptime figure and every
 chart beyond the raw window is computed from, so the numbers are right after a
-restore. What is missing is stated plainly: the individual probe messages of the
+restore. That includes the probes that do not count, because they fell into a
+maintenance window or happened while a parent sensor was down. What is missing is stated plainly: the individual probe messages of the
 days you left behind are no longer findable with the search.
+
+**The audit log and open invitations.** The audit log is a record of one
+installation, not part of its configuration. An invitation that nobody has used
+yet has to be made again.
 
 **The size of the background.** Uploaded images and the status page's photograph
 travel as base64, which adds about a third to their size. A 4K photograph of a few
@@ -178,7 +189,9 @@ replaced rather than merged: restoring means putting back, not blending.
 Afterwards the running scheduler is brought back in line with the restored sensors,
 so probes resume against what the file describes rather than against what was there
 before. The response also carries a `token_epoch_notice` flag when the restored
-accounts carry session epochs that invalidate, or re-validate, sign-ins.
+accounts carry session epochs that invalidate, or re-validate, sign-ins, and a
+`selection_notice` flag when the [selections](#selections) of the status page or the
+weekly report were cleared.
 
 :::note
 Restoring a backup from a **different** installation overwrites the sensors, sites
@@ -187,6 +200,22 @@ mean exactly that. And because the session epoch travels in the file, restoring 
 *older* backup brings back sessions that were signed out in the meantime — "sign out
 everywhere" is not a defence against a file somebody else holds.
 :::
+
+### Files from before 0.8.0 {#selections}
+
+Older files still restore, with three differences, because they do not hold the
+information:
+
+- **The status page and the weekly report lose their selection.** Such a file does
+  not say which sensor or channel an id stood for, and a wrong guess could publish a
+  sensor that was never meant to be public. The page keeps its headings and its look,
+  and the dashboard asks you to choose its sensors and the report's channels again.
+- **Maintenance windows stay as they are**, since the file does not mention them. On
+  a new installation there are none.
+- **Probes from a maintenance window count as ordinary ones** in the restored
+  history, so uptime for that time can read lower than it was.
+
+Take a new backup after upgrading to 0.8.0, and none of this applies to it.
 
 ## ⌨️ From the command line {#from-the-command-line}
 
@@ -222,7 +251,8 @@ The reply says what moved and where the safety copy went:
 {
   "counts": { "sensors": 12, "channels": 2, "users": 1, "incidents": 84 },
   "safety_copy": "probeglass-pre-restore-20261009T211500Z.db",
-  "token_epoch_notice": false
+  "token_epoch_notice": false,
+  "selection_notice": false
 }
 ```
 

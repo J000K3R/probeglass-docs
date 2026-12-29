@@ -450,7 +450,8 @@ curl -X POST -H "X-API-Key: $PG_KEY" -H 'Content-Type: application/json' \
 {
   "counts": {"sensors": 12, "channels": 2, "users": 1},
   "safety_copy": "probeglass-pre-restore-20261009T211500Z.db",
-  "token_epoch_notice": false
+  "token_epoch_notice": false,
+  "selection_notice": false
 }
 ```
 
@@ -464,6 +465,9 @@ are matched **by name**, because a name is what a sensor is in this program, and
 the running scheduler is reconciled afterwards so probes resume against the
 restored sensors instead of the ones that were there before. `token_epoch_notice`
 is true when the restored accounts carry session epochs that re-validate sign-ins.
+`selection_notice` is true when a file from before 0.8.0 left the status page without
+sensors or the weekly report without channels, see [Files from before
+0.8.0](/operations/backup.md#selections).
 
 The whole procedure, both directions, and what the two scopes are for, is in
 [Backup and restore](/operations/backup.md).

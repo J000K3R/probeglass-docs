@@ -888,7 +888,7 @@ it; what belongs here is how it behaves.
 Two menus decide what the file is:
 
 - **What to include** — **Without history** is the sensors, the sites, the alert
-  channels, the accounts and the settings. **With history** adds the outages and the
+  channels, the maintenance windows, the accounts and the settings. **With history** adds the outages and the
   hourly and daily figures.
 - **History of the last** — how far back those figures go: 7, 30 or 90 days, or
   everything kept.
