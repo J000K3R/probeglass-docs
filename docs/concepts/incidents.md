@@ -38,7 +38,7 @@ news, and "no incidents" under a filter that matches nothing is a setting. The p
 says which one it is rather than leaving you to work it out.
 
 The same four filters are on `GET /api/incidents` as `state`, `sensor`, `range` (or
-`since`) and `q` — see the [API reference](/reference/api#history).
+`since`) and `q` — see the [API reference](/reference/api.md#history).
 
 ## 🔁 The state machine {#the-state-machine}
 
@@ -125,13 +125,13 @@ nothing is down, rather than quietly doing nothing.
 :::info Maintenance windows are a different feature
 Acknowledging is per-outage and manual: somebody decides, each time, that this
 particular outage does not need chasing. A [maintenance
-window](/configuration/maintenance) is decided in advance and applies to every
+window](/configuration/maintenance.md) is decided in advance and applies to every
 outage that falls inside it — no incident is opened and no alert is sent at all.
 :::
 
 :::tip An outage that something else caused
 A sensor that sits behind another one — the NAS behind the router — is
-[excused](/configuration/dependencies) while that parent is down: no incident of its
+[excused](/configuration/dependencies.md) while that parent is down: no incident of its
 own, no alert. One power cut is one outage and not thirty.
 :::
 

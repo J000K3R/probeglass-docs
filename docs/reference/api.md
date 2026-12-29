@@ -88,7 +88,7 @@ cookie.
 
 Every request re-reads the account row, so a role change, a disabled account or a
 deleted account takes effect on the next request rather than on the next sign-in.
-What each role may do is in [Security](/concepts/security#roles).
+What each role may do is in [Security](/concepts/security.md#roles).
 
 Errors are `{"error": "…"}` with a 4xx or 5xx status. The message is written for a
 human and is shown verbatim in the UI, so it is worth reading rather than
@@ -107,8 +107,8 @@ pattern-matching on the status code.
 | `POST` | `/api/login/totp` | `{"challenge":"…","code":"…"}` → `{"ok":true}` |
 | `POST` | `/api/logout` | Clears the cookie |
 | `POST` | `/api/setup` | First-run only; refuses once an account exists. `{"username":"…","password":"…","mode":"simple"\|"advanced"}` |
-| `GET` | `/metrics` | Prometheus text format, guarded by the read-only [metrics token](/operations/metrics) rather than the API key. `404` until a token is generated |
-| `GET` | `/status/{token}` | The [public status page](/operations/status-page) as `text/html`; `404` for a wrong or rotated token |
+| `GET` | `/metrics` | Prometheus text format, guarded by the read-only [metrics token](/operations/metrics.md) rather than the API key. `404` until a token is generated |
+| `GET` | `/status/{token}` | The [public status page](/operations/status-page.md) as `text/html`; `404` for a wrong or rotated token |
 | `GET` | `/status/{token}/icon/{id}` | An uploaded symbol of a published sensor, served as its own media type; `404` for an unpublished one |
 | `GET` | `/status/{token}/background` | The page's uploaded background photograph, served as its own media type with an ETag |
 
@@ -128,7 +128,7 @@ different credentials on purpose. A missing or wrong token is `401` with a
 `WWW-Authenticate: Bearer` header; no token configured at all is `404`, so an
 instance that does not use Prometheus does not advertise the endpoint.
 
-The series are listed in [Metrics](/operations/metrics#what-is-exposed).
+The series are listed in [Metrics](/operations/metrics.md#what-is-exposed).
 
 ### Public status page
 
@@ -170,9 +170,10 @@ route as `/status/…`, not the token.
 | `POST` | `/api/sensors/validate` | Validate a draft without saving; add `"probe": true` to run it once | operator |
 | `POST` | `/api/sensors/{id}/probe` | Run now: store a result, no incident, no alert | operator |
 | `POST` | `/api/sensors/{id}/ack` | Acknowledge, suppressing reminders until it recovers | operator |
-| `GET` | `/api/sensors/{id}/duplicati?runs=60` | A [Duplicati](/concepts/sensors#duplicati) sensor's jobs and their recent runs | viewer |
-| `GET` | `/api/sensors/{id}/ups` | Every variable a [UPS](/concepts/sensors#nut) sensor's UPS reports, read live (NUT, or an SNMP sensor with `profile: apc-ups`) | viewer |
-| `GET` | `/api/sensors/{id}/containers` | A [container-update](/concepts/sensors#docker-updates) sensor's last report: `{"checked":…,"containers":[{"name","image","status":"update\|current\|skipped","current","available","current_digest","available_digest","note"}]}` | viewer |
+| `GET` | `/api/sensors/{id}/duplicati?runs=60` | A [Duplicati](/concepts/sensors.md#duplicati) sensor's jobs and their recent runs | viewer |
+| `GET` | `/api/sensors/{id}/ups` | Every variable a [UPS](/concepts/sensors.md#nut) sensor's UPS reports, read live (NUT, or an SNMP sensor with `profile: apc-ups`) | viewer |
+| `GET` | `/api/sensors/{id}/containers` | A [container-update](/concepts/sensors.md#docker-updates) sensor's last report: `{"checked":…,"containers":[{"name","image","status":"update\|current\|skipped","current","available","current_digest","available_digest","note"}]}` | viewer |
+| `GET` | `/api/sensors/{id}/mos` | The disks and pools a [MOS](/concepts/sensors.md#mos) sensor read on its last probe: `{"checked":…,"disks":[{"name","model","kind","size","state":"active\|sleeping\|unknown","smart":"ok\|warning\|failed","temperature","errors","power_on_hours"}],"pools":[{"name","kind","raid","mounted","total","used","data","parity"}]}`. A list is `null` when the sensor does not watch that area | viewer |
 | `GET` | `/api/sensors/{id}/metrics?range=24h` | The numbers a sensor stores besides its latency (a UPS's charge, load, voltages; an SNMP or JSON value as `value`), averaged into buckets as `{"points":[{"ts":…,"values":{…}}]}` | viewer |
 | `PUT` | `/api/sensor-order` | `{"ids":[3,1,2]}` — dashboard order | admin |
 
@@ -298,12 +299,12 @@ the way.
 | `POST` | `/api/channels` | Create | admin |
 | `PUT` | `/api/channels/{id}` | Update | admin |
 | `DELETE` | `/api/channels/{id}` | Delete | admin |
-| `GET` | `/api/channel-types` | Per channel type: its label, its field descriptions, and a numbered `setup` recipe for getting the credentials — this is what drives the editor dialog, and what the documentation's [per-type recipes](/concepts/alerts#getting-the-credentials) are written from | viewer |
+| `GET` | `/api/channel-types` | Per channel type: its label, its field descriptions, and a numbered `setup` recipe for getting the credentials — this is what drives the editor dialog, and what the documentation's [per-type recipes](/concepts/alerts.md#getting-the-credentials) are written from | viewer |
 | `POST` | `/api/channels/test` | Send a test through a channel that is not saved yet | admin |
 | `POST` | `/api/channels/{id}/test` | Send a test through a stored channel | admin |
 | `POST` | `/api/channels/preview` | A message as the channel in the body would send it, with example values: a channel plus `event` (`down`, `up`, `reminder`, `escalation`, `test`, `report`). Answers `title` and `body`, and `html` for an e-mail | admin |
-| `GET` | `/api/message-texts` | The built-in text of every message in every language, its [variables](/concepts/alerts#message-templates), and the mail templates and fonts | viewer |
-| `GET` | `/api/report` | The [weekly report](/concepts/alerts#weekly-report)'s schedule, channels, last run and next one | admin |
+| `GET` | `/api/message-texts` | The built-in text of every message in every language, its [variables](/concepts/alerts.md#message-templates), and the mail templates and fonts | viewer |
+| `GET` | `/api/report` | The [weekly report](/concepts/alerts.md#weekly-report)'s schedule, channels, last run and next one | admin |
 | `PUT` | `/api/report` | `{"enabled":true,"weekday":1,"hour":8,"channel_ids":[1,2]}` | admin |
 | `GET` | `/api/report/preview` | The report as it would go out now, as `{"title":"…","body":"…"}` | admin |
 | `POST` | `/api/report/send` | Send it now; `{"channel_ids":[…]}` optionally picks other channels | admin |
@@ -386,13 +387,13 @@ disable themselves. Both answer `409`.
 | `GET` | `/api/backup?scope=config\|history&days=7\|30\|90\|all` | Write the installation out as one JSON document | admin |
 | `POST` | `/api/restore` | Read one back in. The file **is** the request body | admin |
 | `GET` | `/api/config/export?examples=1` | Write the sites, channels and sensors as a `probeglass.yaml` | admin |
-| `GET` | `/api/backups` | The [scheduled backups](/operations/backup#scheduled-backups): the schedule, the last run, and every saved file | admin |
+| `GET` | `/api/backups` | The [scheduled backups](/operations/backup.md#scheduled-backups): the schedule, the last run, and every saved file | admin |
 | `PUT` | `/api/backups/schedule` | `{"schedule":"daily","hour":3,"scope":"history","days":30,"keep":14}` — `schedule` is `off`, `daily` or `weekly` (with `weekday`, 0 = Sunday) | admin |
 | `POST` | `/api/backups` | Write a backup now, kept until deleted | admin |
 | `GET` | `/api/backups/{name}` | Download a saved backup | admin |
 | `DELETE` | `/api/backups/{name}` | Delete it | admin |
 | `POST` | `/api/backups/{name}/restore` | Restore from it | admin |
-| `PUT` | `/api/backups/passphrase` | `{"passphrase":"…"}` (12 characters at least): [encrypt](/operations/backup#encryption) every backup from now on | admin |
+| `PUT` | `/api/backups/passphrase` | `{"passphrase":"…"}` (12 characters at least): [encrypt](/operations/backup.md#encryption) every backup from now on | admin |
 | `DELETE` | `/api/backups/passphrase` | Stop encrypting; files already sealed stay sealed | admin |
 
 A sealed file is restored with the passphrase in the `X-Backup-Passphrase`
@@ -403,8 +404,8 @@ passphrase is answered with `422` and `"passphrase_required": true`.
 
 | Method | Path | Purpose | Role |
 |---|---|---|---|
-| `GET` | `/api/security-check` | The [security check](/concepts/security#security-check): `{"findings":[{"id","level","n","items"}],"summary","ran_at"}`, worst first; `level` is `fail`, `warn`, `info` or `ok` | admin |
-| `GET` | `/api/audit?q=&outcome=ok\|failed\|denied&before=&limit=` | The [audit log](/concepts/security#audit-log), newest first; `before` is the id of the oldest entry already shown | admin |
+| `GET` | `/api/security-check` | The [security check](/concepts/security.md#security-check): `{"findings":[{"id","level","n","items"}],"summary","ran_at"}`, worst first; `level` is `fail`, `warn`, `info` or `ok` | admin |
+| `GET` | `/api/audit?q=&outcome=ok\|failed\|denied&before=&limit=` | The [audit log](/concepts/security.md#audit-log), newest first; `before` is the id of the oldest entry already shown | admin |
 
 `scope=config` (the default) writes the settings, the sites, the sensors, the
 channels and the accounts. `scope=history` writes all of that **plus** the
@@ -433,7 +434,7 @@ Password hashes, TOTP secrets, recovery-code hashes, the API key and every alert
 channel's credentials — the one place in the product where a stored secret is
 written out unmasked. That is what makes it restorable, and it is the reason the
 file deserves the same care as the database itself. See [The backup file carries
-secrets in the clear](/concepts/security#backup-secrets).
+secrets in the clear](/concepts/security.md#backup-secrets).
 :::
 
 A restore takes the document as the request body. There is no multipart form
@@ -465,7 +466,7 @@ restored sensors instead of the ones that were there before. `token_epoch_notice
 is true when the restored accounts carry session epochs that re-validate sign-ins.
 
 The whole procedure, both directions, and what the two scopes are for, is in
-[Backup and restore](/operations/backup).
+[Backup and restore](/operations/backup.md).
 
 ### Sample data
 
@@ -512,7 +513,7 @@ drawn on the map. `0` is a real coordinate, so it is never read as "unknown".
 
 The **name is the identity**. Sensors point at a site by its name rather than by an
 id, which is what lets a configuration file — which can only name things, never
-know a database id — describe a site with [one line](/configuration/file#sites).
+know a database id — describe a site with [one line](/configuration/file.md#sites).
 The cost is that renaming is a change of identity: the `PUT` moves every sensor
 with it, and a site declared in the configuration file cannot be renamed or deleted
 through the API at all, because the next apply would put the old name back.
@@ -537,7 +538,7 @@ nothing. There is no default tile URL to fall back to. `PUT /api/map` is
 writes the calling account's own preferences. Saving a tile URL takes effect
 without a restart — the origin is folded into the content security policy at once,
 which is what lets the browser actually fetch the tiles; clearing the field takes it
-back out. See [Security](/concepts/security#map-tiles).
+back out. See [Security](/concepts/security.md#map-tiles).
 
 `borders` is `"on"` (the default) or `"off"` and decides whether the map draws the
 country and province borders and their names, or only the coastlines. Anything else
@@ -696,5 +697,5 @@ curl -X POST -H "X-API-Key: $PG_KEY" -H 'Content-Type: application/json' \
 ```
 
 Creating the same sensor twice creates two sensors. There is no name uniqueness
-constraint — declaring sensors in a [YAML file](/configuration/file) is the
+constraint — declaring sensors in a [YAML file](/configuration/file.md) is the
 idempotent route.

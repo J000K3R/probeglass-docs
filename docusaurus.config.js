@@ -5,12 +5,35 @@
 // The docs themselves live in docs/ and are ordered by sidebars.js; nothing in
 // this file has to change when a page is added.
 
+import {readFileSync} from 'node:fs';
 import {themes as prismThemes} from 'prism-react-renderer';
+
+// docs/ describes the version under development, versioned_docs/ the released
+// ones. The number docs/ will be released as is in dev-version.json; see
+// "Versions" in the README, and scripts/release-docs.mjs for what a release does.
+const devVersion = JSON.parse(readFileSync(new URL('./dev-version.json', import.meta.url), 'utf8')).version;
+
+// Fills in the version placeholders, so that a page never has to be edited for a
+// release: @VERSION@ is 0.8.0, @MINOR@ is 0.8, and @TAG@ is the image tag to pull,
+// which for the version under development is dev. It also refuses a link without
+// .md, because that one would lead out of the version the reader has chosen.
+function fillInVersion({filePath, fileContent}) {
+  const released = filePath.match(/versioned_docs[\\/]version-([^\\/]+)/)?.[1];
+  const version = released ?? devVersion;
+  const link = fileContent.match(/\]\(\/(?!img\/)(?![^)]*\.md[#)])[^)]*\)/);
+  if (link) {
+    throw new Error(`${filePath}: write ${link[0]} with the file's name, as in (/concepts/sensors.md#ping), so that it stays in the reader's version.`);
+  }
+  return fileContent
+    .replaceAll('@VERSION@', version)
+    .replaceAll('@MINOR@', version.split('.').slice(0, 2).join('.'))
+    .replaceAll('@TAG@', released ?? 'dev');
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'ProbeGlass',
-  tagline: 'A small, self-hosted watchdog for your homelab.',
+  tagline: 'Probe everything. Miss nothing.',
 
   // Used in the sitemap and in social cards. For a project page on GitHub Pages
   // the baseUrl is the repository name; for a custom domain set baseUrl to '/'.
@@ -27,6 +50,8 @@ const config = {
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
 
+  markdown: {preprocessor: fillInVersion},
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -41,9 +66,21 @@ const config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/j000k3r/probeglass-docs/tree/main/',
+          // The newest release has the plain addresses, so every link to these
+          // pages leads there; docs/ is under /dev/ and older ones under /0.7.0/.
+          versions: {
+            current: {
+              label: `${devVersion} (dev)`,
+              path: 'dev',
+              banner: 'unreleased',
+            },
+          },
         },
         // No blog: release notes live in the repository's CHANGELOG.
         blog: false,
+        // Search engines should find the released version. Not with noIndex, which
+        // would also take these pages out of the site's own search.
+        sitemap: {ignorePatterns: ['/probeglass-docs/dev/**']},
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -95,6 +132,10 @@ const config = {
             sidebarId: 'docs',
             position: 'left',
             label: 'Documentation',
+          },
+          {
+            type: 'docsVersionDropdown',
+            position: 'left',
           },
           {
             href: 'https://j000k3r.github.io/probeglass-website/',

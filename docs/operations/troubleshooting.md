@@ -16,7 +16,7 @@ That is the fastest answer, and inside a container it is the only one — the im
 is distroless, so there is no shell and no `curl` to fall back on. `doctor` reports
 what is wrong with the installation and changes nothing, which is why it is safe
 to run against a database you are worried about. See
-[Command line](/reference/cli#doctor) for what each line means.
+[Command line](/reference/cli.md#doctor) for what each line means.
 
 The `-u 500:500` is worth the extra word: the image starts as root and becomes
 `PUID:PGID` a moment later, but `docker exec` starts a *new* process as the image's user,
@@ -101,7 +101,7 @@ yourself: chown -R 500:500 <host folder>
 ```
 
 If your line carries no such hint, the cause is one of the others — check the free
-space on the volume, and see [Backup](/operations/backup) for what else the
+space on the volume, and see [Backup](/operations/backup.md) for what else the
 container expects to be able to write.
 
 ### "not writable by uid …" — the container never became root
@@ -199,7 +199,7 @@ docker run -d --name probeglass \
   -v probeglass-data:/data \
   --cap-add NET_RAW \
   --restart unless-stopped \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 Nothing inside the container needs a particular host path — the whole state is one
@@ -341,7 +341,7 @@ level=ERROR msg="http request failed" method=POST path=/api/setup status=500
 
 A failed write on a database that is otherwise fine usually means the data
 directory is not writable. See
-[Backup](/operations/backup) for what the container expects to be able to write,
+[Backup](/operations/backup.md) for what the container expects to be able to write,
 and check the volume's permissions.
 
 ## 🟡 A sensor never turns green {#a-sensor-never-turns-green}
@@ -416,12 +416,12 @@ If you see that line, look for:
 - **A stalled disk.** NFS, a sleeping USB drive, or a failing SSD. `dmesg` and the
   disk's own health sensor are where to look.
 - **A long-running query on a huge database.** Retention settings that keep far
-  more raw data than intended. See [History and uptime](/concepts/history) for the
+  more raw data than intended. See [History and uptime](/concepts/history.md) for the
   sizing, and lower `retention.raw`.
 
 The database itself uses WAL, a five-second busy timeout, and `synchronous=NORMAL`.
 A crash cannot corrupt it, and a copy taken while it is running is fine as long as
-you take the `-wal` file too — see [Backup](/operations/backup).
+you take the `-wal` file too — see [Backup](/operations/backup.md).
 
 ## 🚧 Port already in use {#port-already-in-use}
 

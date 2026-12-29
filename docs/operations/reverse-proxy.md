@@ -8,7 +8,7 @@ description: nginx, Caddy, and Traefik configurations, with the two settings tha
 
 :::danger Do not expose this to the internet yet
 
-ProbeGlass is at version 0.7.0 and is not ready to be reachable from outside
+ProbeGlass is at version @VERSION@ and is not ready to be reachable from outside
 your own network. A reverse proxy is for TLS, a hostname and an IP allowlist
 **inside a LAN**. It is not a way to make this safe to publish.
 
@@ -21,13 +21,13 @@ What is missing, concretely:
   the last one who loses theirs has to go into the database.
 - **The API key carries full administrative rights** and is a single string
   with no expiry and no scopes. Anyone who reads it owns the installation. See
-  [Security](/concepts/security#authentication).
+  [Security](/concepts/security.md#authentication).
 - **The session cookie is only `Secure` when the proxy says so.** Without
   `X-Forwarded-Proto: https` from the proxy, the cookie is set without the flag
   and is willing to travel in clear text.
 - **The alert channels hold credentials** — a bot token, a webhook URL — and
   the backup file contains them unmasked on purpose, unless you
-  [encrypt it](/operations/backup#encryption).
+  [encrypt it](/operations/backup.md#encryption).
 
 An IP allowlist narrows who can reach it. It does not fix any of the above, and
 it is one misconfigured rule away from being no protection at all. When the
@@ -134,7 +134,7 @@ not replace one.
 ```yaml
 services:
   probeglass:
-    image: ghcr.io/j000k3r/probeglass:0.7.0
+    image: ghcr.io/j000k3r/probeglass:@TAG@
     labels:
       traefik.enable: "true"
       traefik.http.routers.probeglass.rule: "Host(`probeglass.lan`)"
@@ -155,7 +155,7 @@ LAN, where a browser silently drops a `Secure` cookie — which presents as "the
 password works but nothing happens".
 
 The practical consequence is that on a plain-HTTP LAN the cookie travels in clear
-text. See [Security](/concepts/security#transport-security-honestly) for the
+text. See [Security](/concepts/security.md#transport-security-honestly) for the
 reasoning and what to do if it matters to you.
 
 ## Verifying it works
@@ -185,5 +185,5 @@ a proxy rewriting the `Set-Cookie` header.
 
 ## Next steps
 
-- [Troubleshooting](/operations/troubleshooting)
-- [Security](/concepts/security)
+- [Troubleshooting](/operations/troubleshooting.md)
+- [Security](/concepts/security.md)

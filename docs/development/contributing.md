@@ -8,7 +8,7 @@ description: How to build, test, and send a patch — including how to add a pro
 
 ProbeGlass stays small on purpose. Every contribution — a bug report, a docs fix,
 a new probe engine — helps, and the constraints in the
-[roadmap](/development/roadmap#guiding-constraints) are what keep it small.
+[roadmap](/development/roadmap.md#guiding-constraints) are what keep it small.
 
 The authoritative version of this page lives in the repository as
 [CONTRIBUTING.md](https://github.com/j000k3r/probeglass/blob/main/CONTRIBUTING.md).

@@ -42,11 +42,11 @@ database you can poke at, in a volume you can throw away:
 docker volume create probeglass-demo
 
 docker run --rm -v probeglass-demo:/data \
-  ghcr.io/j000k3r/probeglass:0.7.0 seed --demo --days 7
+  ghcr.io/j000k3r/probeglass:@TAG@ seed --demo --days 7
 
 docker run -d --name probeglass-demo -p 8080:8080 \
   -v probeglass-demo:/data --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 Open [http://localhost:8080](http://localhost:8080) and create the administrator
@@ -56,7 +56,7 @@ is exercised too.
 ## What the demo set contains
 
 One sensor of every type, plus a group of device and application templates —
-32 sensors in six groups and at three places:
+34 sensors in six groups and at three places:
 
 | Sensor | Type | Place | What it exercises |
 |---|---|---|---|
@@ -78,6 +78,8 @@ One sensor of every type, plus a group of device and application templates —
 | Switch: syslog | `syslog` | Homelab | Paused — messages a device sends in |
 | Mail: SMTP, Mail: IMAP | `smtp`, `imap` | Homelab | Paused — a mail server's two doors |
 | UPS | `nut` | Homelab | Paused — charge, runtime, load and a power cut, with the full UPS window |
+| NAS 2: disks | `mos` | Homelab | Paused — four disks, one of them asleep, and two pools |
+| Internet: speed test | `speedtest` | Homelab | Paused — download, upload and ping of a home connection |
 | Backups | `duplicati` | Homelab | Paused — three backup jobs and their runs, one of them failing |
 | Container updates | `docker_updates` | Homelab | Paused — images with a newer version waiting |
 | Synology, APC UPS, Proxmox | `snmp` templates | Homelab | Paused — device templates |
@@ -204,4 +206,4 @@ Their history goes with them, and the button asks before it does anything. Senso
 you created yourself are never touched, whatever they are called — only the ones
 that came from `seed --demo` (or from the setup of a version before 0.6.0) are
 marked. The panel is only there while such sensors are. See
-[Sample data](/configuration/dashboard#sample-data).
+[Sample data](/configuration/dashboard.md#sample-data).

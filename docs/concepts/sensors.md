@@ -8,7 +8,7 @@ description: Every sensor type, every option each one accepts, and how validatio
 
 A sensor is a name, a type, a target, an interval, and a handful of options that
 depend on the type. Everything is editable in the web UI, and the same objects
-can be declared in [YAML](/configuration/file).
+can be declared in [YAML](/configuration/file.md).
 
 | Type | Target | What it does |
 |---|---|---|
@@ -29,6 +29,8 @@ can be declared in [YAML](/configuration/file).
 | `syslog` | a sender's IP or host name | The syslog messages a device sent: errors, a pattern, or silence |
 | `duplicati` | a Duplicati address | Every backup job on a Duplicati server: overdue, failed or never run |
 | `nut` | `ups@host` or a host | A UPS through Network UPS Tools: mains or battery, charge, runtime, load |
+| `mos` | a NAS's address | The storage of a NAS running MOS: disks, SMART, pools, temperatures and power |
+| `speedtest` | `cloudflare` or a LibreSpeed address | Download, upload and ping of a connection, with a limit for each |
 
 In the dashboard the types are grouped as **Web**, **Network**, **Services** and
 **Infrastructure**, in a chooser with a search field rather than a long
@@ -51,7 +53,7 @@ These apply to every type.
 | `tags` | — | | Labels for filtering and search; their symbol, colour and order are set under Settings → Monitoring → Tags |
 | `reminder_every` | 0 | ≥ 0 | Seconds between repeat alerts while a sensor stays down; 0 disables them |
 | `enabled` | true | | A disabled sensor is not probed and shows as Paused |
-| `channels` | — | | Which [alert channels](/concepts/alerts) this sensor notifies |
+| `channels` | — | | Which [alert channels](/concepts/alerts.md) this sensor notifies |
 
 Values outside those bounds are clamped on save rather than rejected, so a
 generated configuration file with `interval: 1` produces a sensor that runs every
@@ -318,7 +320,7 @@ host, and it may well not be there while you are writing the sensor.
 
 :::warning
 Mounting the Docker socket gives the container root on the host. Read
-[The Docker socket is root on the host](/concepts/security#docker-socket) before
+[The Docker socket is root on the host](/concepts/security.md#docker-socket) before
 you do, and check that it is what you want.
 :::
 
@@ -442,7 +444,7 @@ than as punctuation soup, and uptime is shown as `1h 11m` as well as raw.
 SNMP v2c is unauthenticated and the community string travels in clear text. Use it
 on a trusted network only, and prefer v3 with `authPriv` where the device supports
 it — see [SNMP v2c sends the community in clear
-text](/concepts/security#snmp-v2c).
+text](/concepts/security.md#snmp-v2c).
 :::
 
 ### Device templates
@@ -502,7 +504,7 @@ in the API like every other secret.
 **MOS NAS OS** goes further than a fixed list. It uses the MOS API under
 `/api/v1`, authenticated with a Bearer token:
 
-1. Create an admin token in MOS — **Settings → API tokens**, or
+1. Create an admin token in MOS — **Settings → Token → MOS Admin API Token**, or
    `POST /api/v1/auth/admin-tokens` — and copy it.
 2. Apply the **MOS NAS OS** template, enter the NAS address (with `:998` if the API
    is on its own port) and paste the token.
@@ -520,6 +522,9 @@ The MOS checks are ordinary HTTP sensors with a JSON value: `json_path` names th
 field (`cpu.load`, `temperature.0.value`), `json_match_key`/`json_match_value`
 select one item from a list (`name` = `sda`), and `json_expect`, `json_min` or
 `json_max` judge the result. The same options work on any JSON API, not only MOS.
+
+To watch the storage as a whole with one sensor, rather than one per disk and
+pool, use the [`mos`](#mos) type instead.
 
 The homelab applications in the catalogue use the same template shape: Home
 Assistant, Pi-hole, AdGuard Home, Grafana, Portainer, Jellyfin, Uptime Kuma,
@@ -642,7 +647,7 @@ use":
 Target: the sender — its IP address, or the host name its messages carry.
 
 A syslog sensor does not send anything. ProbeGlass listens for syslog when
-[`PROBEGLASS_SYSLOG_LISTEN`](/configuration/environment) is set, for example to
+[`PROBEGLASS_SYSLOG_LISTEN`](/configuration/environment.md) is set, for example to
 `:5514`, over UDP and TCP, in both common formats (RFC 3164 and RFC 5424), and keeps
 the last 200 messages of each sender in memory. Map the port the devices send to,
 usually 514, onto it:
@@ -700,7 +705,7 @@ job's log and kept for 400 runs. On the dashboard a Duplicati sensor draws one l
 per job with its last 20 runs.
 
 Pointing a Duplicati job at ProbeGlass's own [scheduled
-backups](/operations/backup#scheduled-backups) in `<data>/backups` takes them off
+backups](/operations/backup.md#scheduled-backups) in `<data>/backups` takes them off
 the machine.
 
 ## 🔋 `nut` {#nut}
@@ -728,7 +733,7 @@ The sensor's window is an overview of the UPS rather than a latency chart: its
 state, charge, runtime and load; panels for power and for the device, with model,
 serial, rated power and the last self-test; every variable it reports; and charts
 of charge and load, runtime, power and voltage, with power cuts shaded. The charts
-reach back as far as the [raw probes are kept](/concepts/history). On the
+reach back as far as the [raw probes are kept](/concepts/history.md). On the
 dashboard the card shows charge and load as bars.
 
 The UPS itself usually hangs on USB from one machine, which runs NUT. Some UPSes,
@@ -741,6 +746,155 @@ such as the UniFi UPS models, run a NUT server of their own.
   interval: 60s
   options:
     min_runtime: 10
+```
+
+## 🗄️ `mos` {#mos}
+
+Target: the address of a NAS running [MOS](https://mos-official.net/) — a host,
+`host:port`, or either with `http://` or `https://` in front. The sensor reads the
+storage from the NAS's own API under `/api/v1` and says what it found in one
+sentence: `4 disks · hottest 41 °C · SMART ok · system 35 °C · 38 W · 2/2 pools
+mounted (sdb sleeping)`.
+
+Create the token in MOS first, under **Settings → Token → MOS Admin API Token**.
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `token` | secret | — | The admin API token; required |
+| `disks` | bool | `true` | The disks' live temperatures |
+| `smart` | bool | `true` | Each disk's SMART status, reported errors and power-on hours |
+| `temperature` | bool | `false` | The temperature sensors mapped in MOS; the highest one is reported |
+| `power` | bool | `false` | The power sensors mapped in MOS, added up |
+| `pools` | bool | `false` | Whether every pool is mounted |
+
+At least one of the five areas has to stay on.
+
+**A sleeping disk is never woken.** It is named in the message and has no readings
+until it is awake again. A hard disk in a USB case or a hot-swap bay is watched like
+any other; sticks and cards, the boot stick among them, are left out.
+
+What brings the sensor down:
+
+- a disk whose SMART status is failed or carries a warning
+- a pool that is not mounted
+- a disk list or a pool list that cannot be read
+- a token MOS refuses; the message says so
+- mapped sensors that cannot be read, when they are all the sensor watches
+
+Reported disk errors, a disk without SMART data and mapped sensors that are missing
+are only noted in the message. No temperature is a failure on its own: there is no
+limit to set.
+
+:::warning The token travels in the clear over HTTP
+Without a scheme the sensor speaks plain HTTP, which sends the admin token
+unencrypted, so keep that to a network you trust. With `https://` the certificate
+has to be one the container trusts; this type has no option to accept a self-signed
+one.
+:::
+
+<img
+  src={require('@site/static/img/sensor-mos.png').default}
+  alt="The window of a MOS sensor: four disks and two mounted pools at the top, then a table of the disks with state, temperature, SMART, errors and power-on hours, one of them asleep, and a table of the pools with their usage."
+  width="1600"
+/>
+
+*The window lists every disk and pool, the sleeping ones included, and charts
+temperatures, power draw and reported errors below them.*
+
+```yaml
+- name: NAS storage
+  type: mos
+  target: nas.local
+  interval: 5m
+  timeout: 30s
+  options:
+    token: "..."
+    temperature: true
+    power: true
+    pools: true
+```
+
+The dashboard suggests this interval and timeout. A sensor in the file that leaves
+them out gets the usual 60 and 10 seconds.
+
+<details>
+<summary>The numbers each probe stores</summary>
+
+They are what the charts are drawn from, and
+[`GET /api/sensors/{id}/metrics`](/reference/api.md) returns them.
+
+| Metric | Meaning |
+|---|---|
+| `temp` | Hottest disk, °C |
+| `sys_temp` | Hottest mapped temperature sensor, °C |
+| `power` | Sum of the mapped power sensors |
+| `errors` | Sum of the errors the disks report |
+| `power_on_hours` | Hours of the longest-running disk |
+| `smart_failed`, `smart_warning` | `1` when a disk failed or warned, else `0` |
+| `pool_problem` | `1` when a pool is not mounted, else `0` |
+
+</details>
+
+## 🚀 `speedtest` {#speedtest}
+
+Target: `cloudflare` for Cloudflare's public speed test, or the address of a
+[LibreSpeed](https://github.com/librespeed/speedtest) server such as
+`http://speedtest.lan`. A server at home measures the network up to it; one outside
+measures the internet connection.
+
+| Option | Type | Default | Meaning |
+|---|---|---|---|
+| `min_download` | number | — | A slower download is a problem, in Mbit/s |
+| `min_upload` | number | — | A slower upload is a problem, in Mbit/s |
+| `max_ping` | number | — | A higher ping is a problem, in milliseconds |
+| `download_mb` | number | `25` | The most one test downloads, up to 1000; `0` leaves the download out |
+| `upload_mb` | number | `10` | The most one test uploads, up to 1000; `0` leaves the upload out |
+| `insecure_skip_verify` | bool | `false` | Accept a self-signed certificate, for a LibreSpeed server |
+
+:::warning A speed test moves real data
+With the defaults one test costs up to 35 MB. At the six hours the dashboard
+suggests that is about 140 MB a day and 4 GB a month; the sensor's window shows the
+figure for your settings.
+:::
+
+What keeps the cost down:
+
+- The shortest interval is 15 minutes. In a configuration file, set `interval`
+  yourself: the general default of a minute is refused.
+- Each direction stops after ten seconds, so a slow line uses less than the budget.
+- Only one speed test runs at a time; a second one waits for it.
+- A restart, or an edit of the sensor, does not repeat a test that is younger than
+  the interval. **Run now** and the editor's **Test** button do run one.
+
+A line faster than about 500 Mbit/s is through 25 MB before it has settled; give it
+`download_mb: 100` or more. The ping is the round trip of a small HTTP request on an
+open connection, so it reads a little higher than ICMP. With `retries` above 1 the
+alert waits for that many further tests, each a whole interval later.
+
+<img
+  src={require('@site/static/img/sensor-speedtest.png').default}
+  alt="The window of a speed test sensor: the limits that raise an alarm, a chart of download and upload over a day, a chart of ping and jitter, and the availability."
+  width="1600"
+/>
+
+*Download, upload, ping and jitter over time. These readings are kept for as long as
+[`retention.hourly`](/configuration/index.md#retention), 90 days unless you change
+it, not only for the seven days of other sensors' readings.*
+
+Cloudflare sees your public address with every test, as it does when you open its
+speed test page, and may limit how often it answers. A LibreSpeed server of your own
+has no such limit.
+
+```yaml
+- name: Internet
+  type: speedtest
+  target: cloudflare
+  interval: 6h
+  timeout: 60s
+  options:
+    min_download: 80
+    min_upload: 30
+    max_ping: 50
 ```
 
 ## ✅ Validation {#validation}
@@ -768,4 +922,4 @@ A sensor declared in the YAML configuration is marked **managed** in the UI: its
 edit, pause, reorder, and delete buttons are disabled, because the file wins.
 It is re-applied on every start, so a rebuild from zero restores the whole
 monitoring setup in seconds. See
-[Declarative sensors and channels](/configuration/file#declarative-sensors-and-channels).
+[Declarative sensors and channels](/configuration/file.md#declarative-sensors-and-channels).

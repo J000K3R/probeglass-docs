@@ -62,8 +62,9 @@ maintenance pass runs every five minutes and on every start, which means:
 - A crash during a rollup cannot double-count, because the next pass overwrites.
 - Nothing has to be scheduled at exactly the top of the hour.
 
-Raw pruning deletes rows older than the raw window. The rollups those rows fed
-stay.
+Raw pruning deletes whole UTC days below the raw window, so a row stays up to a day
+longer than `retention.raw` says, and a bucket is never replaced by one with fewer
+probes. The rollups those rows fed stay.
 
 ## 🕰️ Timestamps {#timestamps}
 
@@ -102,4 +103,4 @@ Three endpoints cover history:
 
 Valid ranges are `1h`, `24h`, `7d`, `30d`, `90d`, `1y`, and `all`. The chart
 selector in the UI offers the first five; the API accepts all of them, which is
-how you get a year of uptime into a script. See the [HTTP API](/reference/api).
+how you get a year of uptime into a script. See the [HTTP API](/reference/api.md).

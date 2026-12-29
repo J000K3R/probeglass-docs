@@ -2,7 +2,16 @@
 // verdict headline with its rack of lamps, and the overview tiles that Settings
 // opens on. Plain markup and CSS classes from custom.css; no images needed.
 import React from 'react';
-import Link from '@docusaurus/Link';
+import DocusaurusLink from '@docusaurus/Link';
+import {useActiveVersion} from '@docusaurus/plugin-content-docs/client';
+
+// A link to a page of this site, written as /concepts/sensors, that stays in the
+// version being read: under /dev/ it leads to /dev/concepts/sensors.
+function Link({to, ...props}) {
+  const version = useActiveVersion();
+  const inside = to.startsWith('/') && version;
+  return <DocusaurusLink to={inside ? version.path.replace(/\/$/, '') + to : to} {...props} />;
+}
 
 const LAMPS = ['ok', 'ok', 'ok', 'warn', 'ok', 'maint', 'ok', 'ok', 'crit', 'ok', 'ok', 'paused', 'ok', 'ok'];
 

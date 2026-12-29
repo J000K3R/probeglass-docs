@@ -86,7 +86,9 @@ Rollups are idempotent. The insert is an
 the same bucket rather than accumulating it. Only *complete* hours and days are
 rolled up — the boundary is the start of the current hour or day — which is why the
 hour you are currently in is never summarised half-finished. Raw pruning deletes
-rows below the raw window; the rollups they fed stay.
+whole UTC days below the raw window, so a bucket that is rebuilt always has all of its
+rows, and a bucket is never replaced by one with fewer samples; the rollups they fed
+stay.
 
 Charts therefore render a gap as a gap. A bucket with no samples is returned as
 empty rather than as a zero, because "we did not probe" and "the probe failed" are
@@ -198,7 +200,7 @@ they carry no ambient cookie and are already covered by the API key.
 
 Passwords are bcrypt at cost 12. Failed sign-ins are throttled in
 memory, per client address and per username, with lockouts that double up to an hour
-(see [Guessing is slowed down](/concepts/security#throttling)). `/api/setup` runs once: a fresh database has no password, the dashboard shows
+(see [Guessing is slowed down](/concepts/security.md#throttling)). `/api/setup` runs once: a fresh database has no password, the dashboard shows
 a setup screen, and after that the endpoint refuses. A password in
 `PROBEGLASS_ADMIN_PASSWORD` bootstraps the first one and is then ignored.
 
@@ -281,7 +283,7 @@ package manager. It starts as root for exactly as long as it takes to hand the d
 directory to `PUID:PGID` and become that user (`internal/privdrop`), because that
 directory is a bind mount whose owner only root can change; after that it is
 unprivileged and cannot go back. See
-[Privileges](/concepts/security#privileges). Because there is no shell, the image's
+[Privileges](/concepts/security.md#privileges). Because there is no shell, the image's
 `HEALTHCHECK` runs the binary itself (`probeglass healthcheck`), which makes a
 `GET /healthz` and exits non-zero on failure.
 
@@ -310,5 +312,5 @@ read after the status timestamp had been overwritten.
 
 ## Next steps
 
-- [Contributing](/development/contributing)
-- [Roadmap](/development/roadmap)
+- [Contributing](/development/contributing.md)
+- [Roadmap](/development/roadmap.md)
