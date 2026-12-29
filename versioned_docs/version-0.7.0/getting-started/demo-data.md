@@ -18,7 +18,7 @@ the outage. It is the same interface the container serves, with no server behind
 it and nothing stored.
 
 <iframe
-  src="https://j000k3r.github.io/probeglass-website/demo/"
+  src="https://probeglass.dev/demo/"
   title="The ProbeGlass dashboard, running on demo data"
   loading="lazy"
   style={{width: '100%', height: '640px', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px'}}
@@ -27,7 +27,7 @@ it and nothing stored.
 :::tip It will not fit on a phone
 The dashboard is a wall-display interface; below about 900px of width it is
 cramped. If the frame above is too narrow, [open the demo in its own
-tab](https://j000k3r.github.io/probeglass-website/demo/) instead.
+tab](https://probeglass.dev/demo/) instead.
 :::
 
 ## 🌱 Or grow a real one locally {#or-grow-a-real-one-locally}

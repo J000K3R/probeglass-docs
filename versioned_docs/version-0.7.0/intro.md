@@ -15,13 +15,13 @@ import {Hero, Button, Tiles, Tile, Themes} from '@site/src/components/AppLook';
   title="Probe everything. Miss nothing."
   lede="Know when something in your homelab breaks. A small, self-hosted watchdog: one container, one SQLite file, a few megabytes of memory.">
   <Button to="/getting-started/install" primary>Install it</Button>
-  <Button to="https://j000k3r.github.io/probeglass-website/demo/">Try the demo</Button>
+  <Button to="https://probeglass.dev/demo/">Try the demo</Button>
   <Button to="https://mos-official.net/de/apps.html?search=probeglass">Find it in the MOS Hub</Button>
 </Hero>
 
 <div className="cta-cards">
 
-[![Open the live demo: the real dashboard in your browser, no install](/img/live-demo.svg)](https://j000k3r.github.io/probeglass-website/demo.html)
+[![Open the live demo: the real dashboard in your browser, no install](/img/live-demo.svg)](https://probeglass.dev/demo.html)
 [![Install it from the MOS Hub: one click on MOS, nothing to prepare by hand](/img/mos-hub-card.svg)](https://mos-official.net/de/apps.html?search=probeglass)
 
 </div>
@@ -91,7 +91,7 @@ docker run -d --name probeglass --restart unless-stopped \
 Open [http://localhost:8080](http://localhost:8080), create the administrator
 account, then choose whether you want the simple or the advanced interface. The
 dashboard starts empty, with a button for your first sensor and a link to the
-[live demo](https://j000k3r.github.io/probeglass-website/demo.html), which shows one
+[live demo](https://probeglass.dev/demo.html), which shows one
 sensor of every type with a week of history behind it. Once your first sensor is in,
 a guided tour offers to walk you through it.
 
@@ -104,7 +104,7 @@ a guided tour offers to walk you through it.
 *The tour names the parts of a sensor card, one at a time.*
 
 :::tip Try it before you install it
-There is a [clickable demo](https://j000k3r.github.io/probeglass-website/demo/)
+There is a [clickable demo](https://probeglass.dev/demo/)
 of the whole dashboard running in your browser on invented data — no container,
 no account, nothing stored. It is not a copy of the interface: it is the same
 files this container serves, answering from a set of recorded replies, which is

@@ -9,7 +9,7 @@ description: What exists, what is next, and what is deliberately out of scope.
 Dates are not promises; the ordering is what the design already supports cheaply.
 The repository's [docs/ROADMAP.md](https://github.com/j000k3r/probeglass/blob/main/docs/ROADMAP.md)
 is the source of truth — this page mirrors it. What people ask for and how many want
-it is on the [live roadmap](https://j000k3r.github.io/probeglass-website/roadmap.html#vote),
+it is on the [live roadmap](https://probeglass.dev/roadmap.html#vote),
 where a 👍 on an issue is a vote.
 
 ## Done — through 0.2.x
