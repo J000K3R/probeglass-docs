@@ -40,14 +40,18 @@ signed in.
 
 ### Roles
 
-Three roles, and the difference between them is what they may *change*, never
-what they may *read*:
+Three roles, and the difference between them is what they may *change*. What they
+may *read* is the same, except for anything that can be a key:
 
 | Role | May |
 |---|---|
 | **Viewer** | read everything: the dashboard, history, incidents, channels, settings — and change its own appearance, language and password |
 | **Operator** | and acknowledge and un-acknowledge incidents, run a check on demand, pause and resume a sensor, run the doctor |
 | **Admin** | and create, edit and delete sensors and channels, rotate the API key, manage accounts, and remove the sample data |
+
+Stored credentials are masked for everybody. The values of a sensor's own request
+headers, a password inside an address (`http://user:password@host`) and the address
+of a webhook are shown to administrators only, because only they edit them.
 
 Every request re-reads the account row, so a role change, a disabled account or a
 deleted account takes effect on the **next request** — not on the next sign-in.
