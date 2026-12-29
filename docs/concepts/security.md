@@ -70,7 +70,7 @@ Once one exists the endpoint refuses — there is no "set the password again" pa
 over HTTP, because that would be a way in for anyone who can reach the port.
 
 There is no password recovery. If you lose it, see the note in
-[Installation](/getting-started/install#first-run).
+[Installation](/getting-started/install.md#first-run).
 
 Changing your own password signs out your other sessions and leaves everyone
 else's alone: it is your account, not the installation's.
@@ -126,7 +126,7 @@ Behind a TLS proxy, send `X-Forwarded-Proto: https` so the cookie is marked
 `Secure`; without the header it still works, but the cookie is then allowed over
 plain HTTP as well. Either way, keep the dashboard on a trusted VLAN if the LAN
 itself is not trusted, and reach it only over HTTPS when it is not local. See
-[Running behind a reverse proxy](/operations/reverse-proxy).
+[Running behind a reverse proxy](/operations/reverse-proxy.md).
 :::
 
 **API key.** A generated key sent as `X-API-Key: …` or
@@ -148,13 +148,13 @@ store, not in a shell history, and rotated when anyone who had it leaves.
 included. They are for a wall display, Home Assistant or a script that only looks,
 so none of them has to hold the administrator's key. Each is shown once, stored
 only as a SHA-256 digest, and revoked on its own under **Settings → Access →
-Read-only keys**. See [Read-only keys](/reference/api#read-only-keys).
+Read-only keys**. See [Read-only keys](/reference/api.md#read-only-keys).
 
 **Metrics token.** A second generated credential, and a much smaller one: it can
 read `GET /metrics` and nothing else. A Prometheus scraper is another program
 reading the installation on a schedule, and handing it the API key would also hand
 it every write route. Generate, rotate and remove it under **Settings →
-Monitoring → Metrics**. It opens no `/api/` route; see [Metrics](/operations/metrics).
+Monitoring → Metrics**. It opens no `/api/` route; see [Metrics](/operations/metrics.md).
 
 ### Guessing is slowed down {#throttling}
 
@@ -175,7 +175,7 @@ own:
 - **Changing address does not help** against one account: the username has a
   count of its own. The price is that somebody guessing at your name can lock
   you out for up to an hour; it is logged with the address it came from.
-- **Behind a reverse proxy,** set [`trust_proxy`](/operations/reverse-proxy) so
+- **Behind a reverse proxy,** set [`trust_proxy`](/operations/reverse-proxy.md) so
   the real client address is counted rather than the proxy's.
 - With a lockout the answer is `429 Too Many Requests` and a `Retry-After`
   header. Every lockout is a warning in the log.
@@ -278,7 +278,7 @@ forbids *gaining* privileges, not giving them away.
 :::tip Encrypt it
 With a passphrase under **Settings → Backup → Encryption** every backup is
 sealed with AES-256-GCM (key from scrypt) and none of what follows is readable
-without it. See [Encryption](/operations/backup#encryption).
+without it. See [Encryption](/operations/backup.md#encryption).
 :::
 
 **Settings → Backup** writes the installation into one JSON document: the
@@ -528,10 +528,10 @@ be one.
 ## ⚠️ What is not protected {#what-is-not-protected}
 
 :::danger This is not ready for the internet
-Everything below is a boundary of a version 0.7.0 installation, and taken together
+Everything below is a boundary of a version @VERSION@ installation, and taken together
 they mean ProbeGlass must not be reachable from outside your own network yet. A
 reverse proxy with TLS and an allowlist is for a LAN; it is not a way to publish
-this. See [Running behind a reverse proxy](/operations/reverse-proxy) for the
+this. See [Running behind a reverse proxy](/operations/reverse-proxy.md) for the
 detail and for what has to change first.
 :::
 
@@ -559,7 +559,7 @@ To be clear about the boundaries:
 If any of those are wrong for your deployment, the first step is a reverse proxy
 with TLS and an IP allowlist, which is two lines of nginx configuration — and the
 second step, before anything is reachable from outside, is waiting for a version
-that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy).
+that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
 
 ## 🩺 The security check and the audit log {#security-check}
 
@@ -620,13 +620,13 @@ that an image was built by this repository, from which commit and by which
 workflow:
 
 ```sh
-gh attestation verify oci://ghcr.io/j000k3r/probeglass:0.7.0 -R J000K3R/probeglass
+gh attestation verify oci://ghcr.io/j000k3r/probeglass:@TAG@ -R J000K3R/probeglass
 ```
 
 The list of everything inside the image, without pulling it:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/j000k3r/probeglass:0.7.0 --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/j000k3r/probeglass:@TAG@ --format '{{ json .SBOM }}'
 ```
 
 ## 🐛 Reporting a vulnerability {#reporting-a-vulnerability}

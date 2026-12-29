@@ -42,7 +42,7 @@ or wrong token answers `401`; the token is compared in constant time and never
 appears in a log line.
 
 If ProbeGlass sits behind a reverse proxy, the proxy has to pass the
-`Authorization` header through. The [reverse proxy page](/operations/reverse-proxy)
+`Authorization` header through. The [reverse proxy page](/operations/reverse-proxy.md)
 has the general shape.
 
 ## What is exposed

@@ -119,15 +119,15 @@ are simple and worth reading twice:
 | Key | Type | Notes |
 |---|---|---|
 | `name` | string | Required, and the identity used to match an existing sensor |
-| `type` | string | `http`, `redirect`, `tcp`, `ssh`, `smtp`, `imap`, `udp`, `hop`, `tls`, `ping`, `dns`, `docker` or `snmp` |
-| `target` | string | See [Sensors](/concepts/sensors) for the shape each type expects |
+| `type` | string | `http`, `redirect`, `tcp`, `ssh`, `smtp`, `imap`, `udp`, `hop`, `tls`, `ping`, `dns`, `docker`, `docker_updates`, `snmp`, `syslog`, `duplicati`, `nut`, `mos` or `speedtest` |
+| `target` | string | See [Sensors](/concepts/sensors.md) for the shape each type expects |
 | `interval` | duration | Seconds between probes; also accepts `60s`, `5m` |
 | `timeout` | duration | Seconds before the probe is abandoned |
 | `retries` | int | Consecutive failures before an incident opens |
 | `enabled` | bool | Default true |
 | `group` | string | Free-text label |
 | `site` | string | The **name** of a site, grouping the dashboard by place |
-| `icon` | string | A symbol beside the name: `builtin:router`, or `upload:7` for an image uploaded here. See [Symbols](/configuration/icons) |
+| `icon` | string | A symbol beside the name: `builtin:router`, or `upload:7` for an image uploaded here. See [Symbols](/configuration/icons.md) |
 | `tags` | list of strings | |
 | `reminder_every` | duration | Repeat alerts while down; 0 disables |
 | `escalate_after` | duration | How long an incident may stay open and unacknowledged before the second list is told once; 0 disables |
@@ -196,7 +196,7 @@ have the effect of erasing one.
 Sites you would rather not version-control can simply be created by hand under
 **Settings → Monitoring → Sites**.
 
-See [Dashboard settings](/configuration/dashboard#sites) for what sites do.
+See [Dashboard settings](/configuration/dashboard.md#sites) for what sites do.
 
 ### Type-specific options
 
@@ -242,7 +242,7 @@ options:
   expect_all: false
 ```
 
-The full list with defaults and meaning is in [Sensors](/concepts/sensors).
+The full list with defaults and meaning is in [Sensors](/concepts/sensors.md).
 
 ### Channel fields
 
@@ -299,7 +299,7 @@ channels:
 ```
 
 Every channel type additionally accepts `title_template` and `body_template` in
-its `config`. See [Message templates](/concepts/alerts#message-templates).
+its `config`. See [Message templates](/concepts/alerts.md#message-templates).
 
 :::warning
 A configuration file is a file. If it holds a bot token or a webhook secret, it
@@ -325,4 +325,4 @@ yet, which is the state between editing the file and restarting the daemon.
 
 Starting the process remains a valid check too: a configuration problem is a
 startup error with the offending key in the message, not a warning buried in a
-running log. See [`doctor`](/reference/cli#doctor).
+running log. See [`doctor`](/reference/cli.md#doctor).

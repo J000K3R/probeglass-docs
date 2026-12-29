@@ -12,7 +12,7 @@ automations on them, put them on a dashboard, or have Home Assistant tell you
 when the NAS goes quiet. It is listed in the HACS default catalog.
 
 The integration only reads. It signs in with a [read-only
-key](/concepts/security), so nothing in Home Assistant can change a sensor, a
+key](/concepts/security.md), so nothing in Home Assistant can change a sensor, a
 channel or a setting.
 
 ## Installing
@@ -42,4 +42,4 @@ The full list of entities, an example automation and the source are in the
 
 The integration shows ProbeGlass in Home Assistant. To have ProbeGlass send its
 alerts *through* Home Assistant, to the companion app for example, use the
-[Home Assistant channel](/concepts/alerts#home-assistant).
+[Home Assistant channel](/concepts/alerts.md#home-assistant).

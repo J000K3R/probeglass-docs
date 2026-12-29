@@ -21,7 +21,7 @@ the three routes below matches how you run the rest of your homelab.
 
 ProbeGlass speaks plain HTTP on port 8080. It expects to sit behind your
 existing reverse proxy if you need TLS — see
-[Running behind a reverse proxy](/operations/reverse-proxy). That page also
+[Running behind a reverse proxy](/operations/reverse-proxy.md). That page also
 explains why this must **not** be reachable from outside your network yet.
 
 ## Install
@@ -34,10 +34,11 @@ The image lives on the GitHub Container Registry as
 `ghcr.io/j000k3r/probeglass`. It is public, so pulling it needs no account and
 no `docker login`.
 
-Every release carries three tags. **`0.7.0`** is the exact version and never
-changes under you; `0.7` follows the 0.7.x patch releases; `latest` follows the
-newest release of all. The commands below pull `0.7.0`, so the version changes
-when you edit that line rather than when a container restarts. Each image also
+Every release carries three tags. **`@VERSION@`** is the exact version and never
+changes under you; `@MINOR@` follows the @MINOR@.x patch releases; `latest` follows the
+newest release of all. The commands on these pages pull `@TAG@`. With an exact
+version, what runs changes when you edit that line rather than when a container
+restarts. Each image also
 carries the commit it was built from (`sha-4a1c2e7`), which is the tag to pin if
 you want one exact build.
 :::
@@ -54,9 +55,9 @@ cd probeglass
 docker compose up -d
 ```
 
-The compose file pins `ghcr.io/j000k3r/probeglass:0.7.0`. Change that line to
-`0.7` or `latest` if you would rather it followed the patch releases or the
-newest release; the deployment stays reproducible either way.
+The compose file pins the exact version of a release. Change the tag on that line to
+`@MINOR@` or `latest` if you would rather it followed the patch releases or the
+newest release, or to `dev` for [the newest build](#dev).
 
 </TabItem>
 <TabItem value="docker" label="docker run">
@@ -68,17 +69,17 @@ docker run -d \
   -p 8080:8080 \
   -v probeglass-data:/data \
   --cap-add NET_RAW \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 Notes on the flags:
 
 - `-v probeglass-data:/data` — the whole state is one SQLite file in here.
-  Backing up this volume backs up everything; see [Backup](/operations/backup).
+  Backing up this volume backs up everything; see [Backup](/operations/backup.md).
   A bind mount instead of a named volume is fine too: the container starts as root,
   takes the folder over and drops to `PUID:PGID`, so a host folder that root created is
   made writable before the database is opened. See
-  [Troubleshooting](/operations/troubleshooting#the-container-starts-and-stops-again).
+  [Troubleshooting](/operations/troubleshooting.md#the-container-starts-and-stops-again).
 - `--cap-add NET_RAW` — needed for ICMP ping. Without it, ping sensors fall back
   to an unprivileged UDP ping, and if that is unavailable too the sensor result
   says so explicitly rather than silently reporting a failure.
@@ -157,7 +158,7 @@ hand it to somebody else. So the daemon `lchown`s `/data` to `PUID:PGID` and bec
 user, which is what makes a first install work without a `chown`. The default is
 500:500, the identity every other image on those hosts uses; the three knobs are
 `PUID`, `PGID` and `UMASK`, and
-[Security](/concepts/security#privileges) sets out what the root moment costs and why
+[Security](/concepts/security.md#privileges) sets out what the root moment costs and why
 it is spent that way.
 
 That drop is also why the `HEALTHCHECK` invokes the binary itself
@@ -226,15 +227,15 @@ The first request to a fresh database redirects the dashboard to a setup screen:
    characters; it is hashed with bcrypt at cost 12 and never stored or logged in
    plain text.
 3. Answer the one question about how much interface to show — this is the
-   [simple or advanced mode](/configuration/dashboard#simple-and-advanced), and
+   [simple or advanced mode](/configuration/dashboard.md#simple-and-advanced), and
    it can be changed later.
 4. You are signed in as the installation's first **administrator**. The dashboard
    starts empty, with a button for your first sensor — see
-   [Your first sensor](/getting-started/first-sensor) — and a link to the
+   [Your first sensor](/getting-started/first-sensor.md) — and a link to the
    [live demo](https://j000k3r.github.io/probeglass-website/demo.html).
 
 More accounts, their roles and their second factors are managed under
-**Settings → Access → Users**; [Security](/concepts/security#accounts) describes what each
+**Settings → Access → Users**; [Security](/concepts/security.md#accounts) describes what each
 role may do.
 
 To skip the interactive step in an automated deployment, set
@@ -244,7 +245,7 @@ To skip the interactive step in an automated deployment, set
 docker run -d --name probeglass -p 8080:8080 \
   -v probeglass-data:/data \
   -e PROBEGLASS_ADMIN_PASSWORD='correct horse battery staple' \
-  ghcr.io/j000k3r/probeglass:0.7.0
+  ghcr.io/j000k3r/probeglass:@TAG@
 ```
 
 This creates an account called **`admin`** with that password. It is read **only
@@ -262,6 +263,6 @@ care about, to start from a fresh volume, which brings the setup screen back.
 
 ## Next steps
 
-- [Your first sensor](/getting-started/first-sensor)
-- [Try it with demo data](/getting-started/demo-data)
-- [Configuration](/configuration/)
+- [Your first sensor](/getting-started/first-sensor.md)
+- [Try it with demo data](/getting-started/demo-data.md)
+- [Configuration](/configuration/index.md)

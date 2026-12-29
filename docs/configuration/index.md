@@ -48,7 +48,7 @@ start rather than silently running on defaults.
 | `log_level` | `info` | `debug`, `info`, `warn`, or `error` |
 | `log_format` | `text` | `text` or `json` |
 | `trust_proxy` | `false` | Honour `X-Forwarded-*` headers from a reverse proxy |
-| `syslog_listen` | — | Address to receive syslog on, such as `:5514`; see [syslog sensors](/concepts/sensors#syslog) |
+| `syslog_listen` | — | Address to receive syslog on, such as `:5514`; see [syslog sensors](/concepts/sensors.md#syslog) |
 
 `PROBEGLASS_ADMIN_PASSWORD` is the one setting with no file equivalent:
 putting a password in a file that gets committed is how it ends up in a
@@ -81,8 +81,8 @@ dashboard turns "something is wrong" into a two-second check.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `retention.raw` | `7d` | How long individual probe results are kept |
-| `retention.hourly` | `90d` | How long hourly rollups are kept; daily rollups are kept forever |
+| `retention.raw` | `7d` | How long individual probe results are kept. They leave by the whole UTC day, so up to a day later |
+| `retention.hourly` | `90d` | How long hourly rollups are kept; daily rollups are kept forever. The readings of a [speed test](/concepts/sensors.md#speedtest) stay this long too |
 
 Durations accept Go syntax (`30s`, `5m`, `2h`) plus the day and week suffixes
 these settings are naturally written in (`7d`, `90d`, `2w`), or a bare number of
@@ -91,12 +91,12 @@ seconds. `1.5d` works too.
 These are the two settings that decide how much disk the database uses. Roughly:
 a week of raw samples for forty sensors at one-minute intervals is about 400 000
 rows and a few tens of MB, and the daily rollups that outlive them are a rounding
-error. See [History and uptime](/concepts/history).
+error. See [History and uptime](/concepts/history.md).
 
 ## Where to go next
 
-- [Configuration file](/configuration/file) — the full YAML reference,
+- [Configuration file](/configuration/file.md) — the full YAML reference,
   including declarative sensors and alert channels
-- [Environment variables](/configuration/environment) — the complete list
-- [Dashboard settings](/configuration/dashboard) — theme, accent, density,
+- [Environment variables](/configuration/environment.md) — the complete list
+- [Dashboard settings](/configuration/dashboard.md) — theme, accent, density,
   layout, language

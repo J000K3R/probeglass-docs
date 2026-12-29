@@ -49,7 +49,7 @@ browser updates.
 ## Layout
 
 ```
-docs/                     the documentation, one file per page
+docs/                     the version under development, one file per page
   intro.md                the landing page (slug: /)
   getting-started/        install, first sensor, demo data
   concepts/               sensors, alerts, history, incidents, security
@@ -57,6 +57,9 @@ docs/                     the documentation, one file per page
   operations/             backup, upgrading, reverse proxy, troubleshooting
   reference/              HTTP API, command line, FAQ
   development/            architecture, contributing, roadmap
+versioned_docs/           the released versions, one folder each
+versioned_sidebars/       their reading order
+dev-version.json          the version number docs/ will be released as
 sidebars.js               the reading order — hand-written, not generated
 docusaurus.config.js      site metadata, url/baseUrl, navbar, footer
 src/css/custom.css        theme overrides
@@ -65,6 +68,44 @@ static/img/               logo, favicon, social card, and the screenshots
 
 `routeBasePath` is `/`, so `intro.md` with `slug: /` is the site root and every
 other page is at its own path without a `/docs` prefix.
+
+## Versions
+
+The menu in the navigation bar switches between version numbers.
+
+| Folder | Version | Address |
+|---|---|---|
+| `versioned_docs/version-<newest>/` | the newest release, and the default | `/concepts/sensors` |
+| `docs/` | the version under development, with a banner | `/dev/concepts/sensors` |
+| older folders in `versioned_docs/` | older releases, with a banner | `/0.7.0/concepts/sensors` |
+
+The newest release always has the plain addresses, so links from outside keep
+working. `/dev/` never changes either, whatever number it carries.
+
+**Writing.** Something new in the `dev` image goes into `docs/`. A correction that
+also concerns the released version goes into both folders.
+
+**Releasing.** When 0.8.0 is out and 0.9.0 is next:
+
+```bash
+npm run release -- 0.8.0 0.9.0
+```
+
+That copies `docs/` to `versioned_docs/version-0.8.0/`, which makes it the default,
+and labels `docs/` as 0.9.0 (dev). 0.7.0 stays in the menu. Then update the
+`release` line in `docs/intro.md` and the roadmap page for what comes next, and open
+a pull request. After a patch release, `npm run release -- 0.8.1` renames 0.8.0 to
+0.8.1.
+
+**Placeholders.** Pages say `@VERSION@` (0.8.0), `@MINOR@` (0.8) and `@TAG@` (the
+image tag: the version number, or `dev` in `docs/`) instead of a number, so no page
+has to be edited for a release.
+
+**Links.** Link to another page by its file name, `/concepts/sensors.md#ping`. Without
+the `.md` the link would leave the version being read, and the build refuses it.
+
+**Pictures** in `static/img/` are shared by all versions. If a new screenshot shows
+something the released version does not have, give it a new file name.
 
 ### The screenshots
 

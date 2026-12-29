@@ -1,0 +1,18 @@
+{
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "This is {siteTitle} {versionLabel}, which is not released yet. It describes the image with the tag dev, and it may still change.",
+    "description": "The banner above every page of the version under development"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "This is {siteTitle} {versionLabel}, an older version.",
+    "description": "The banner above every page of a version that has a successor"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "For the released version, see {latestVersionLink} ({versionLabel}).",
+    "description": "The second half of both banners"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "the current documentation",
+    "description": "The link in the second half of both banners"
+  }
+}

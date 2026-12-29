@@ -42,7 +42,7 @@ somebody arranged to be quiet are the ones in violet.
 
 **Settings → Monitoring → Maintenance windows**, then **New window**. Anything the
 installation shows you is read-only if a [configuration
-file](/configuration/file) owns it.
+file](/configuration/file.md) owns it.
 
 | Field | What it is |
 |---|---|
@@ -106,7 +106,7 @@ statement about the future, and it is honest about being one.
 
 **It is not a pause.** Pausing a sensor stops the checks altogether and the sensor
 reads *paused*; a window lets them run and only silences what they would have said. If
-you want the probes to stop, [pause the sensor](/configuration/dashboard) instead.
+you want the probes to stop, [pause the sensor](/configuration/dashboard.md) instead.
 
 ## In the configuration file
 
@@ -116,9 +116,9 @@ interface or the API.
 
 ## See also
 
-- [Incidents](/concepts/incidents) — what a window is not, and how acknowledging one
+- [Incidents](/concepts/incidents.md) — what a window is not, and how acknowledging one
   differs
-- [History and uptime](/concepts/history) — what the figures mean once the window's
+- [History and uptime](/concepts/history.md) — what the figures mean once the window's
   checks have been taken out of them
-- [The dashboard](/configuration/dashboard) — pausing a sensor, which is the other
+- [The dashboard](/configuration/dashboard.md) — pausing a sensor, which is the other
   thing people reach for

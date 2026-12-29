@@ -6,7 +6,7 @@ description: Every PROBEGLASS_* variable, what it maps to, and how it interacts 
 
 # Environment variables
 
-Every setting in the [configuration file](/configuration/file) has an environment
+Every setting in the [configuration file](/configuration/file.md) has an environment
 equivalent. The environment wins over the file, and the command-line flags win
 over the environment — which makes it easy to keep a base configuration in a file
 and override one value per deployment in a compose file.
@@ -23,7 +23,7 @@ and override one value per deployment in a compose file.
 | `PROBEGLASS_TRUST_PROXY` | `trust_proxy` | `true` |
 | `PROBEGLASS_RETENTION_RAW` | `retention.raw` | `7d` |
 | `PROBEGLASS_RETENTION_HOURLY` | `retention.hourly` | `90d` |
-| `PROBEGLASS_SYSLOG_LISTEN` | `syslog_listen` | `:5514` — see [syslog sensors](/concepts/sensors#syslog) |
+| `PROBEGLASS_SYSLOG_LISTEN` | `syslog_listen` | `:5514` — see [syslog sensors](/concepts/sensors.md#syslog) |
 | `PROBEGLASS_ADMIN_PASSWORD` | — | see below |
 
 `PROBEGLASS_CONFIG` is special: it names the configuration file rather than
@@ -52,7 +52,7 @@ This is the intended way to deploy ProbeGlass unattended:
 ```yaml
 services:
   probeglass:
-    image: ghcr.io/j000k3r/probeglass:0.7.0
+    image: ghcr.io/j000k3r/probeglass:@TAG@
     restart: unless-stopped
     ports: ["8080:8080"]
     volumes: ["probeglass-data:/data"]
@@ -87,7 +87,7 @@ The container starts as root, takes its data directory over and then becomes `PU
 before it opens the database or binds a port. That is what makes a first install work
 without a `chown`: a bind mount keeps the ownership of the host folder, and the platforms
 this gets installed on create that appdata folder as root — a folder that only root may
-hand to somebody else. [Security](/concepts/security#privileges) explains the root moment
+hand to somebody else. [Security](/concepts/security.md#privileges) explains the root moment
 in full.
 
 The practical consequences:
@@ -113,7 +113,7 @@ The practical consequences:
 ```yaml
 services:
   probeglass:
-    image: ghcr.io/j000k3r/probeglass:0.7.0
+    image: ghcr.io/j000k3r/probeglass:@TAG@
     volumes: ["/srv/appdata/probeglass:/data"]
     cap_add: ["NET_RAW"]
     environment:
@@ -163,6 +163,6 @@ file beats defaults.
 
 ## Next steps
 
-- [Configuration file](/configuration/file)
-- [Dashboard settings](/configuration/dashboard) — the ones that live in the
+- [Configuration file](/configuration/file.md)
+- [Dashboard settings](/configuration/dashboard.md) — the ones that live in the
   database rather than the environment

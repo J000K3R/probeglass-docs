@@ -25,7 +25,7 @@ field is for and one example value — no paragraph of prose sitting under the
 form.*
 
 The type is not a dropdown: the button opens a grouped, searchable list of
-seventeen checks, and the options under the form are chips, so a boolean or a
+nineteen checks, and the options under the form are chips, so a boolean or a
 method is one click and visible rather than a folded list of words.
 
 <img
@@ -53,7 +53,7 @@ right now:
 | Field | What to put there |
 |---|---|
 | Name | Anything you will recognise at 3 a.m. — `Router`, `Nextcloud`, `DNS` |
-| Type | One of seventeen checks, grouped as **Web** (`http`, `redirect`), **Network** (`tcp`, `udp`, `ping`, `hop`, `dns`), **Services** (`ssh`, `tls`, `smtp`, `imap`) and **Infrastructure** (`docker`, `docker_updates`, `snmp`, `nut`, `duplicati`, `syslog`) |
+| Type | One of nineteen checks, grouped as **Web** (`http`, `redirect`), **Network** (`tcp`, `udp`, `ping`, `hop`, `dns`, `speedtest`), **Services** (`ssh`, `tls`, `smtp`, `imap`) and **Infrastructure** (`docker`, `docker_updates`, `snmp`, `nut`, `duplicati`, `syslog`, `mos`) |
 | Target | A URL for `http`/`redirect`, `host:port` for `tcp`/`udp`, a host or IP for `ping`/`hop`/`dns` |
 | Interval | Seconds between probes. 60 is a good default; 30 for things you care about |
 
@@ -68,7 +68,7 @@ rest is out of the way altogether. Two that are worth knowing about on day one:
   at a hoster. Optional, and worth setting for anything that is not on your own
   network, because it is what the tree folds by and what the map draws. The list
   is managed under **Settings → Monitoring → Sites** — see
-  [Dashboard settings](/configuration/dashboard#sites) — but you do not have to go
+  [Dashboard settings](/configuration/dashboard.md#sites) — but you do not have to go
   there to use it: the picker's last entry is **New site…**, and choosing it brings
   up a name and a kind so the place is made along with the sensor. Making a sensor
   is usually the moment you first know where it stands, and leaving a half-filled
@@ -106,7 +106,7 @@ Each sensor gets a card:
 - **The status pill** says Up, Down, Flaky, Pending, or Paused. Green means the last
   probe succeeded, red means the sensor has failed its retry threshold and an
   incident is open, and yellow means the last probe failed but the threshold is not
-  reached yet — see [About retries](/concepts/sensors#about-retries).
+  reached yet — see [About retries](/concepts/sensors.md#about-retries).
 - **The sparkline** is recent response time. It is drawn from raw samples, and a
   gap in it means ProbeGlass did not probe — not that the probe failed.
 - **The three percentages** are uptime over 24 hours, 7 days, and 30 days,
@@ -151,7 +151,7 @@ wall while your laptop stays on cards.
   and only the tiles are missing.
 
 The full description, including the map's tile source and what it sees, is in
-[Dashboard settings](/configuration/dashboard#views).
+[Dashboard settings](/configuration/dashboard.md#views).
 
 ## The other four tabs
 
@@ -159,9 +159,9 @@ The full description, including the map's tile source and what it sees, is in
   a filter for still-open ones. This is the tab you open the morning after
   something went bump in the night.
 - **Certificates** — every TLS certificate your sensors have seen, soonest to
-  expire first; see [Certificates](/operations/certificates).
+  expire first; see [Certificates](/operations/certificates.md).
 - **Alerts** — the notification channels. Nothing is sent until you add one and
-  attach it to a sensor; see [Alerts](/concepts/alerts).
+  attach it to a sensor; see [Alerts](/concepts/alerts.md).
 - **Settings** — your appearance and language, the user list, your password and
   second factor, the API key, the public status page and the backups.
 
@@ -193,6 +193,6 @@ from a surprise into a scheduled task.
 
 ## Next steps
 
-- [All sensor types and their options](/concepts/sensors)
-- [Set up an alert channel](/concepts/alerts)
-- [How history is stored](/concepts/history)
+- [All sensor types and their options](/concepts/sensors.md)
+- [Set up an alert channel](/concepts/alerts.md)
+- [How history is stored](/concepts/history.md)
