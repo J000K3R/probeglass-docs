@@ -157,8 +157,8 @@ what it is for.
 
 - **It is not inherited.** A sensor's symbol is its own; a group's heading is drawn from
   the group's settings. Decorating a group does not decorate the sensors in it.
-- **It does not change the map's pins.** A place on the map is drawn with the pin its
-  kind gives it — that is what tells a rack from a server at a hoster at a glance — and
-  a symbol is what a place shows beside its name in the tree and in the settings list.
+- **It does not change the shape of a map pin.** A site's symbol is drawn inside its pin,
+  but round for the homelab and a diamond for a server at a hoster stays, and so does the
+  ring in the status colour.
 - **It is not monitored.** Nothing about a sensor's checks, its incident, its alerts or
   its uptime depends on which picture is next to its name.

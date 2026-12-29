@@ -375,7 +375,7 @@ available before you start moving things about.
 | **Recent incidents** | the last few incidents with the sensor, how long ago and what was wrong; a click opens the sensor |
 | **Slowest sensors** | the five sensors with the highest average latency, worst first |
 | **Most outages** | the five sensors with the worst 30-day uptime — the same figure the cards show, so the list cannot disagree with them |
-| **Map** | a small map of your sites, coastlines, water and borders included; clicking a pin opens the sensor, and the layout switcher has the full map |
+| **Map** | a small map of your sites, coastlines, water and borders included; clicking a pin lists its sensors, and the layout switcher has the full map |
 | **Shortcuts** | buttons for the places you go often: incidents, alerts, Settings, live on and off — plus a new sensor, for an administrator |
 
 A fresh account starts with **Status**, the three figures and **All sensors at a
@@ -448,16 +448,27 @@ one-minute interval and about three and a half hours at five. The heading says
 ProbeGlass draws itself: the coastlines, the lakes and rivers, the country, district
 and
 province borders, and the names of the countries, the provinces, the districts, the
-cities and the towns. Homelab and external sites are told apart by
-**shape** as well as
-colour — a filled disc against a hollow diamond — because the colour of a marker is
-the worst status of the sensors on it, and two meanings on one channel would be one
-too many. Everything else is ordinary map behaviour: drag to pan, scroll to zoom on
-the point under the pointer, and buttons for the ones who prefer them.
+cities and the towns.
+
+A pin shows the site's symbol inside a ring, and the ring has the colour of the worst
+status on that site. Homelab and external sites are told apart by **shape**, a round pin
+against a diamond, because the colour is already taken. Under the name stands how many
+sensors there are or how many of them are down, and a number on the pin counts the ones
+that are down. A sensor in a maintenance window does not count.
+
+Press a pin for its list. What is wrong comes first, then the rest by name, each with its
+last reading; a click opens the sensor. **Sites that would lie on top of each other share
+one pin** with their number on it, and the list shows them one below the other. Where
+zooming in would tell them apart, the list ends with a button that does it.
+
+Drag to pan. Scroll, pinch or double-click to zoom on the point under the pointer, or use
+the buttons; the house button shows all sites again. Below the map stands what is not on
+it: sites without coordinates, and sensors without a drawn site, with the number of those
+that are down.
 
 <img
   src={require('@site/static/img/dashboard-map.png').default}
-  alt="The map view: the world's coastlines and borders drawn by ProbeGlass itself — Europe, Greenland and the coast of North America — with the countries named (Norway, the United Kingdom, Germany, Poland, Spain and others), three markers in the three pin colours, Homelab in the north-east, Frankfurt in the middle of Germany and Rented server in the south-west, and a legend in the bottom left corner."
+  alt="The map view: the world's coastlines and borders drawn by ProbeGlass itself — Europe, Greenland and the coast of North America — with the countries named (Norway, the United Kingdom, Germany, Poland, Spain and others), three pins with their symbols, names and sensor counts: Homelab in the north-east, Frankfurt in the middle of Germany and Rented server in the south-west, and a legend in the bottom left corner."
   width="1600"
 />
 
@@ -468,7 +479,7 @@ below is the same dashboard with the wheel turned on Berlin, where the homelab s
 
 <img
   src={require('@site/static/img/dashboard-map-provinces.png').default}
-  alt="The same map zoomed in on Germany: the borders of the Bundesländer as thin lines, the names Niedersachsen, Nordrhein-Westfalen, Sachsen, Sachsen-Anhalt, Thüringen, Hessen and Brandenburg, the city names Hamburg, Bremen, Hannover, Braunschweig, Leipzig, Erfurt, Magdeburg, Schwerin and Chemnitz, the neighbouring countries named Germany, Belgium, Luxembourg, the Netherlands and Czechia, and the Homelab marker standing on Berlin — Berlin's own name is the one the marker's label covers."
+  alt="The same map zoomed in on northern Germany and the Netherlands: the borders of the Bundesländer and provinces as thin lines with names such as Niedersachsen, Nordrhein-Westfalen and Sachsen-Anhalt, city names such as Bremen, Magdeburg and Leipzig, and the Homelab pin standing on Berlin with its 24 sensors written under it."
   width="1600"
 />
 
@@ -517,6 +528,23 @@ or a cloud — and optional coordinates. Three things are worth knowing:
   name you save is put straight into the sensor's place picker, so the sensor still
   saves onto the place you just made. A name that already exists is used rather than
   made a second time.
+
+### Placing a site on the map {#placing}
+
+The site editor has a map of its own. Type a town into **Find the place** and choose it,
+then press the map where the pin belongs. The two coordinate fields fill themselves in,
+and you can type into them as well. A pair copied from another map, such as
+`48.137, 11.575`, can be pasted into the search.
+
+<img
+  src={require('@site/static/img/site-editor.png').default}
+  alt="The window for a new site: the name, the kind, the symbol, the search for a town, and a map with the pin on the chosen place above the two coordinate fields."
+  width="1600"
+/>
+
+The search runs in your browser over the names the map already draws, so it asks no
+service and tells nobody where your homelab is. It knows the larger towns, not every
+village: take the nearest town and press the right spot.
 
 Coordinates are all-or-nothing: both or neither. A site with a latitude and no
 longitude has no position — `0, 0` is a real place in the Gulf of Guinea and is
