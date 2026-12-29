@@ -10,7 +10,7 @@ The fastest way to decide whether ProbeGlass is for you is to look at the
 dashboard with a week of data in it. One command produces that, in a volume you
 can delete afterwards.
 
-## 👀 Look at one right now {#look-at-one-right-now}
+## Look at one right now {#look-at-one-right-now}
 
 Before installing anything, this is the whole dashboard running in your browser
 on invented data — click a sensor, follow a chart across the week, acknowledge
@@ -30,7 +30,7 @@ cramped. If the frame above is too narrow, [open the demo in its own
 tab](https://demo.probeglass.dev) instead.
 :::
 
-## 🌱 Or grow a real one locally {#or-grow-a-real-one-locally}
+## Or grow a real one locally {#or-grow-a-real-one-locally}
 
 The demo above is a recording and not an installation: the interface, the map and
 the charts are the real ones, answering from a set of replies taken from a real

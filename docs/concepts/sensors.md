@@ -40,7 +40,7 @@ group, place and **Depends on** fields use the same kind of picker: the group
 search names a new group when the word is not there yet, sites are grouped by
 kind, and the other sensors are listed with the status each one has right now.
 
-## ⚙️ Common settings {#common-settings}
+## Common settings {#common-settings}
 
 These apply to every type.
 
@@ -59,7 +59,7 @@ Values outside those bounds are clamped on save rather than rejected, so a
 generated configuration file with `interval: 1` produces a sensor that runs every
 five seconds instead of a pile of overlapping probes.
 
-### 🔁 About retries {#about-retries}
+### About retries {#about-retries}
 
 `retries` is a debounce, not a retry. ProbeGlass does not re-run a failed probe
 immediately — it counts *consecutive scheduled failures* and opens an incident
@@ -79,7 +79,7 @@ flaps without ever reaching its threshold is visible rather than silent.
 sensor has never been probed, so there is nothing to report yet. That is what a
 freshly created sensor reads for the seconds before its first probe.
 
-## 🌐 `http` {#http}
+## `http` {#http}
 
 Target: a full URL, including the scheme.
 
@@ -156,7 +156,7 @@ which is what notices a domain move or a captive portal in front of a page.
     expected_final: https://example.org/
 ```
 
-## 🔌 `tcp` {#tcp}
+## `tcp` {#tcp}
 
 Target: `host:port`.
 
@@ -181,7 +181,7 @@ The response is read until `expect` is found or the timeout expires.
     expect: "220 "
 ```
 
-## 🔑 `ssh` {#ssh}
+## `ssh` {#ssh}
 
 Target: a hostname, or `host:port`. A bare hostname means port 22.
 
@@ -203,7 +203,7 @@ before the identification line are skipped, as RFC 4253 allows.
     expect: OpenSSH
 ```
 
-## ✉️ `smtp` {#smtp}
+## `smtp` {#smtp}
 
 Target: a hostname, or `host:port`. A bare hostname means port 25.
 
@@ -218,7 +218,7 @@ not perform STARTTLS.
 | `insecure_skip_verify` | bool | `false` | Accept self-signed certificates when `tls` is on |
 | `expect` | string | — | Fail unless the greeting contains this substring |
 
-## 📬 `imap` {#imap}
+## `imap` {#imap}
 
 Target: a hostname, or `host:port`. A bare hostname means port 143; use `tls`
 for port 993.
@@ -233,7 +233,7 @@ Reads the untagged greeting an IMAP server sends on connect. RFC 3501 allows
 | `insecure_skip_verify` | bool | `false` | Accept self-signed certificates when `tls` is on |
 | `expect` | string | — | Fail unless the greeting contains this substring |
 
-## 📤 `udp` {#udp}
+## `udp` {#udp}
 
 Target: `host:port`.
 
@@ -260,7 +260,7 @@ failure when a reply is awaited.
     expect: PONG
 ```
 
-## 🔒 `tls` {#tls}
+## `tls` {#tls}
 
 Target: a hostname, or `host:port`. A bare hostname means port 443.
 
@@ -291,7 +291,7 @@ what `insecure_skip_verify` is for.
     cert_warn_days: 21
 ```
 
-## 🐳 `docker` {#docker}
+## `docker` {#docker}
 
 Target: a container name or id on the host whose Docker socket is mounted into
 the ProbeGlass container.
@@ -382,7 +382,7 @@ program that asks as if they did.
     ignore: probeglass, watchtower
 ```
 
-## 📡 `snmp` {#snmp}
+## `snmp` {#snmp}
 
 Target: a hostname or IP, optionally with a port — a bare host means port 161.
 
@@ -562,7 +562,7 @@ check, leaving the rest to the controller.
     expect: RB5009
 ```
 
-## 📡 `ping` {#ping}
+## `ping` {#ping}
 
 Target: a hostname or IP address.
 
@@ -583,7 +583,7 @@ different places: a probe that **left this host** and got nothing back says
 socket **refused to send at all** says `could not send ICMP to …` and names the
 kernel's reason — with the `NET_RAW` hint appended when that is what it was.
 
-## 🛣️ `hop` {#hop}
+## `hop` {#hop}
 
 Target: a hostname or IP address.
 
@@ -614,7 +614,7 @@ says so and names it.
     ttl: 1
 ```
 
-## 🧭 `dns` {#dns}
+## `dns` {#dns}
 
 Target: a hostname to look up.
 
@@ -642,7 +642,7 @@ use":
     expected: 192.168.1.42
 ```
 
-## 📜 `syslog` {#syslog}
+## `syslog` {#syslog}
 
 Target: the sender — its IP address, or the host name its messages carry.
 
@@ -676,7 +676,7 @@ The receiver keeps messages in memory only: after a restart the sensor starts
 from nothing, and with `silence` set it waits a whole silence period before it
 calls a quiet device a problem.
 
-## 💾 `duplicati` {#duplicati}
+## `duplicati` {#duplicati}
 
 Target: the address of a Duplicati server, version 2.1 or later, such as
 `http://nas:8200`.
@@ -708,7 +708,7 @@ Pointing a Duplicati job at ProbeGlass's own [scheduled
 backups](/operations/backup.md#scheduled-backups) in `<data>/backups` takes them off
 the machine.
 
-## 🔋 `nut` {#nut}
+## `nut` {#nut}
 
 Target: a [Network UPS Tools](https://networkupstools.org/) server — `upsd`, port
 3493 — as `ups@host`, `host:port` or just the host, in which case the first UPS it
@@ -748,7 +748,7 @@ such as the UniFi UPS models, run a NUT server of their own.
     min_runtime: 10
 ```
 
-## 🗄️ `mos` {#mos}
+## `mos` {#mos}
 
 Target: the address of a NAS running [MOS](https://mos-official.net/) — a host,
 `host:port`, or either with `http://` or `https://` in front. The sensor reads the
@@ -835,7 +835,7 @@ They are what the charts are drawn from, and
 
 </details>
 
-## 🚀 `speedtest` {#speedtest}
+## `speedtest` {#speedtest}
 
 Target: `cloudflare` for Cloudflare's public speed test, or the address of a
 [LibreSpeed](https://github.com/librespeed/speedtest) server such as
@@ -897,7 +897,7 @@ has no such limit.
     max_ping: 50
 ```
 
-## ✅ Validation {#validation}
+## Validation {#validation}
 
 Every engine validates its own target and options, and the server runs the same
 validation when you save. The **Test** button in the sensor form additionally
@@ -916,7 +916,7 @@ at the point you can fix it.
 
 </details>
 
-## 📄 Sensors from the configuration file {#sensors-from-the-configuration-file}
+## Sensors from the configuration file {#sensors-from-the-configuration-file}
 
 A sensor declared in the YAML configuration is marked **managed** in the UI: its
 edit, pause, reorder, and delete buttons are disabled, because the file wins.

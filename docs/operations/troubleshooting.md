@@ -71,7 +71,7 @@ working tree. It is written into the image at build time, by whichever workflow 
 
 What each warning and error means is under [Log messages](/operations/log-messages.md).
 
-## 🛑 The container starts and stops again {#the-container-starts-and-stops-again}
+## The container starts and stops again {#the-container-starts-and-stops-again}
 
 `docker ps -a` shows it as `Exited (1)`, and with `--restart unless-stopped` it
 comes back every few seconds. First, because it is the natural next move and it
@@ -214,7 +214,7 @@ thing to know is that a bind mount is what you want if you already have a backup
 pointed at an appdata folder; in that case keep the bind mount, which needs no fixing at
 all.
 
-## 🚪 The dashboard will not load {#the-dashboard-will-not-load}
+## The dashboard will not load {#the-dashboard-will-not-load}
 
 Start here, because it splits the problem in half in one look. Run the daemon
 with its log visible and reload the page. If you see these three lines, the
@@ -297,7 +297,7 @@ Find it with `lsof -nP -iTCP:8080 -sTCP:LISTEN` (macOS, Linux) or
 one answering your browser, so the dashboard you are looking at is the old
 version's.
 
-## 🔑 The password is accepted, but nothing happens {#the-password-is-accepted-but-nothing-happens}
+## The password is accepted, but nothing happens {#the-password-is-accepted-but-nothing-happens}
 
 This is the symptom of a session cookie the browser did not keep. The dashboard
 now checks for it explicitly and says so, rather than leaving you on the login
@@ -345,7 +345,7 @@ directory is not writable. See
 [Backup](/operations/backup.md) for what the container expects to be able to write,
 and check the volume's permissions.
 
-## 🟡 A sensor never turns green {#a-sensor-never-turns-green}
+## A sensor never turns green {#a-sensor-never-turns-green}
 
 Look at the sensor's own message — the dashboard shows the probe's last words, and
 they are specific rather than generic.
@@ -370,7 +370,7 @@ sensor which does this every hour is visible instead of reading green forever.
 for the next tick, without opening an incident, and without sending an alert.
 It is the fastest way to tell "the sensor is broken" from "the service is broken".
 
-## 🔕 Alerts do not arrive {#alerts-do-not-arrive}
+## Alerts do not arrive {#alerts-do-not-arrive}
 
 Work through it in this order, because each step is cheap and eliminates half the
 possibilities:
@@ -396,7 +396,7 @@ parsed and re-serialised version of it; re-encoding changes the bytes and the HM
 will not match. The header is `X-ProbeGlass-Signature`, of the form
 `sha256=<hex>`.
 
-## 🔒 The database is locked, or a request hangs {#the-database-is-locked-or-a-request-hangs}
+## The database is locked, or a request hangs {#the-database-is-locked-or-a-request-hangs}
 
 ProbeGlass opens SQLite with a single connection on purpose: the writes are
 tiny, and correctness is worth more than concurrency on a homelab workload. The
@@ -424,7 +424,7 @@ The database itself uses WAL, a five-second busy timeout, and `synchronous=NORMA
 A crash cannot corrupt it, and a copy taken while it is running is fine as long as
 you take the `-wal` file too — see [Backup](/operations/backup.md).
 
-## 🚧 Port already in use {#port-already-in-use}
+## Port already in use {#port-already-in-use}
 
 ```
 probeglass: listen tcp :8080: bind: address already in use
@@ -439,7 +439,7 @@ lsof -iTCP:8080 -sTCP:LISTEN
 Or map a different port on the host — `-p 8081:8080` — and leave the container
 listening where it expects to.
 
-## 🟢 The sensors are all green but nothing is monitored {#the-sensors-are-all-green-but-nothing-is-monitored}
+## The sensors are all green but nothing is monitored {#the-sensors-are-all-green-but-nothing-is-monitored}
 
 Sensor that the sensors exist and are enabled. A sensor created in the UI and then
 disabled shows as **Paused**, which is grey rather than green, and is easy to
@@ -453,7 +453,7 @@ If a sensor is missing entirely, it may have been declared in a configuration fi
 that is no longer being loaded — **Settings → Help and maintenance → About** names the file actually in
 use, or says *None*.
 
-## 🐛 Reporting a problem {#reporting-a-problem}
+## Reporting a problem {#reporting-a-problem}
 
 Include the version and build from `probeglass version`, the deployment method,
 the last fifty log lines, and what you expected to happen. If it is a dashboard

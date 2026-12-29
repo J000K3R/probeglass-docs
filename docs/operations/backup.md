@@ -29,7 +29,7 @@ history behind on purpose.
 Whichever one you take, the file is the installation. Guard it as such — see
 [the backup file](/concepts/security.md#backup-secrets).
 
-## 💾 From the dashboard {#from-the-dashboard}
+## From the dashboard {#from-the-dashboard}
 
 **Settings → Backup** — the **Backup** tab of the settings page — has two
 menus and two buttons:
@@ -217,7 +217,7 @@ information:
 
 Take a new backup after upgrading to 0.8.0, and none of this applies to it.
 
-## ⌨️ From the command line {#from-the-command-line}
+## From the command line {#from-the-command-line}
 
 Both directions are ordinary JSON routes, so a cron job or an Ansible play can take
 the backup instead of you remembering to press a button.
@@ -259,7 +259,7 @@ The reply says what moved and where the safety copy went:
 Both routes are administrator-only, like every other route that can rewrite the
 installation. The full parameter list is in the [API reference](/reference/api.md).
 
-## 🗄️ The database file {#the-database-file}
+## The database file {#the-database-file}
 
 The JSON export is a description of your installation. The database file *is* your
 installation, and a copy of it is still the right backup when you want everything,
@@ -344,7 +344,7 @@ newer build. The in-app restore enforces the same rule, and refuses a file from 
 newer schema rather than trying.
 :::
 
-## 🚚 Migrating to another machine {#migrating}
+## Migrating to another machine {#migrating}
 
 Copy the database and, if you use one, the `probeglass.yaml`. That is the whole
 migration. Two things do not travel and are worth knowing about:
@@ -361,12 +361,12 @@ history** export from the dashboard and restore that instead. It carries the
 accounts and the API key with it, and leaves whatever history the new machine
 already has exactly where it is.
 
-## 📦 What is not backed up {#what-is-not-backed-up}
+## What is not backed up {#what-is-not-backed-up}
 
 The image itself — pull it again. The configuration file, if you keep it outside
 the data volume — copy it yourself, or better, keep it in version control.
 
-## 📏 Sizing {#sizing}
+## Sizing {#sizing}
 
 To estimate before you commit: one raw probe result row is roughly 60 bytes. A
 sensor every 60 seconds produces 1 440 rows a day, so about 86 KB a day, 600 KB a

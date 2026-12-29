@@ -34,7 +34,7 @@ docker logs probeglass 2>&1 | grep -A2 -E '🔴|🟡'
 
 Times are in the container's time zone, which is UTC unless `TZ` is set.
 
-## ⚙️ Changing the format {#format}
+## Changing the format {#format}
 
 | Variable | Values | |
 |---|---|---|
@@ -47,7 +47,7 @@ Times are in the container's time zone, which is UTC unless `TZ` is set.
 The last three only affect `text`. The same settings exist in the
 [configuration file](/configuration/file.md) as `log_format` and so on.
 
-## 🛑 ProbeGlass does not start
+## ProbeGlass does not start
 
 ### The start failed {#startup}
 
@@ -76,7 +76,7 @@ quotes in a compose file. If the log says that they are ignored, the container w
 started with `--user` or `user:`; remove that. See
 [Privileges](/concepts/security.md#privileges).
 
-## 🗄️ Database and disk
+## Database and disk
 
 ### The database cannot be opened or written {#database-access}
 
@@ -114,7 +114,7 @@ A single write or read failed, and the line says which. Once is usually harmless
 If it repeats, check the free space and the disk, and run
 [`doctor`](/reference/cli.md#doctor).
 
-## 🔔 Alerts and reports
+## Alerts and reports
 
 ### An alert was not delivered {#alert-delivery}
 
@@ -134,13 +134,13 @@ Everything else keeps running, but no syslog messages arrive. Check that
 `PROBEGLASS_SYSLOG_LISTEN` is an address such as `:5514` and that no other program
 uses the port. See [syslog sensors](/concepts/sensors.md#syslog).
 
-## 💾 Backups {#backup}
+## Backups {#backup}
 
 A backup was not written, an old one could not be deleted, or a download broke
 off. Check the free space and that `backups` in the data folder is writable, then
 make one by hand. See [Scheduled backups](/operations/backup.md#scheduled-backups).
 
-## 🔑 Accounts
+## Accounts
 
 ### Sign-in is locked for a while {#sign-in-locked}
 
@@ -153,7 +153,7 @@ ends by itself. If it was not, look at the address in the line. See
 This is normal on a new installation. Open the web interface and create the first
 account. See [First run](/getting-started/install.md#first-run).
 
-## 🐢 Requests
+## Requests
 
 ### A request was slow {#slow-request}
 
@@ -173,7 +173,7 @@ reachable from the container. A speed test started by hand takes this long by na
 The dashboard could not load or save something. The end of the first line has the
 cause, and `message=` is what the browser was shown.
 
-## ❓ Anything else {#internal}
+## Anything else {#internal}
 
 ProbeGlass keeps running, but this should not happen. If it repeats, please
 [open an issue](https://github.com/j000k3r/probeglass/issues) with the line and the

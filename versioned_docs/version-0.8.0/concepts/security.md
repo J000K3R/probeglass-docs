@@ -10,7 +10,7 @@ ProbeGlass is a homelab tool, and its security model is built for that: it
 assumes a trusted network and an untrusted browser, and it is explicit about what
 it does and does not protect.
 
-## 🔑 Accounts {#accounts}
+## Accounts {#accounts}
 
 ProbeGlass has accounts. A fresh install asks for a **username and a
 password**, and that first account is an administrator. Everything after that —
@@ -109,7 +109,7 @@ says how many are left. Losing them is not fatal; generating a new set under
 An administrator can also reset somebody's password from **Settings → Access → Users**,
 which signs that person out everywhere.
 
-## 🔑 Authentication {#authentication}
+## Authentication {#authentication}
 
 Two ways in:
 
@@ -191,7 +191,7 @@ Requests with no `Origin` header at all — curl, a script, a cron job — pass 
 sensor. They carry no ambient cookie, so there is no confused-deputy problem to
 solve, and they are already covered by the API key.
 
-## 🤫 Secrets {#secrets}
+## Secrets {#secrets}
 
 Credentials are the thing a monitoring tool is most likely to leak, because it
 holds a lot of them: chat bot tokens, webhook URLs with embedded secrets, HMAC
@@ -224,7 +224,7 @@ anyone would like.
 interpreter in the container to pivot to, and `docker exec ... sh` does not work because
 there is no shell.
 
-## 🔐 Privileges: root for a moment, then never again {#privileges}
+## Privileges: root for a moment, then never again {#privileges}
 
 The container starts as **root** and stops being root before it opens the database or
 binds a port. That is a decision with a real cost, so it is written out here rather than
@@ -273,7 +273,7 @@ instruction, and logs that `PUID`, `PGID` and `UMASK` cannot take effect — whi
 `no-new-privileges: true`, as in the example compose file, does not get in the way: it
 forbids *gaining* privileges, not giving them away.
 
-## 💾 The backup file carries secrets in the clear {#backup-secrets}
+## The backup file carries secrets in the clear {#backup-secrets}
 
 :::tip Encrypt it
 With a passphrase under **Settings → Backup → Encryption** every backup is
@@ -350,7 +350,7 @@ Two more things the file carries that are easy to overlook:
   happens to be called the same. Restore into a fresh data directory unless you
   mean to replace what is there.
 
-## 🐳 The Docker socket is root on the host {#docker-socket}
+## The Docker socket is root on the host {#docker-socket}
 
 Docker container sensors read the Docker Engine API over `/var/run/docker.sock`.
 That socket is the daemon's control channel, not a monitoring API with a
@@ -387,7 +387,7 @@ endpoints. The `docker-compose.yml` in the repository carries the plain mount
 commented out with the same warning, so switching it on is a deliberate edit
 rather than something you inherit by copying the file.
 
-## 📡 SNMP v2c sends the community in clear text {#snmp-v2c}
+## SNMP v2c sends the community in clear text {#snmp-v2c}
 
 SNMP sensors speak v1, v2c and v3. **v2c has no authentication at all**: the
 community string — `public` by default, and a shared secret wherever it is set to
@@ -420,7 +420,7 @@ Within that limit, ProbeGlass does the parts it can:
 - Only what the operator asked for is read: one OID, judged against a substring or
   a numeric range the operator wrote down.
 
-## 🗺️ The map draws itself, and fetches nothing by default {#map-tiles}
+## The map draws itself, and fetches nothing by default {#map-tiles}
 
 The map view draws the world out of the binary — coastlines, the water, the country,
 district and province
@@ -510,7 +510,7 @@ The URL is checked before it is stored: it must be `http` or `https`, and it mus
 contain `{z}`, `{x}` and `{y}`. A URL without them is refused rather than accepted
 and quietly broken.
 
-## 🔐 Transport security, honestly {#transport-security-honestly}
+## Transport security, honestly {#transport-security-honestly}
 
 Two settings exist because sometimes the certificate really is the problem:
 
@@ -525,7 +525,7 @@ Two settings exist because sometimes the certificate really is the problem:
 There is no global "ignore certificate errors" switch, because there should not
 be one.
 
-## ⚠️ What is not protected {#what-is-not-protected}
+## What is not protected {#what-is-not-protected}
 
 :::danger This is not ready for the internet
 Everything below is a boundary of a version @VERSION@ installation, and taken together
@@ -561,7 +561,7 @@ with TLS and an IP allowlist, which is two lines of nginx configuration — and 
 second step, before anything is reachable from outside, is waiting for a version
 that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
 
-## 🩺 The security check and the audit log {#security-check}
+## The security check and the audit log {#security-check}
 
 **Settings → Security** (administrators only) has two panels.
 
@@ -594,7 +594,7 @@ home network, it says so above the form: the password would travel in the
 clear. On the LAN (private addresses, `.lan`, `.local`, a name without dots)
 it stays quiet.
 
-## 🧪 How the code and the image are checked {#supply-chain}
+## How the code and the image are checked {#supply-chain}
 
 - **On every push and pull request:** CodeQL, golangci-lint with gosec, the
   race detector, govulncheck (Go vulnerabilities the code can actually reach,
@@ -629,7 +629,7 @@ The list of everything inside the image, without pulling it:
 docker buildx imagetools inspect ghcr.io/j000k3r/probeglass:@TAG@ --format '{{ json .SBOM }}'
 ```
 
-## 🐛 Reporting a vulnerability {#reporting-a-vulnerability}
+## Reporting a vulnerability {#reporting-a-vulnerability}
 
 Please do not open a public issue for a security problem. See
 [SECURITY.md](https://github.com/j000k3r/probeglass/blob/main/SECURITY.md)
