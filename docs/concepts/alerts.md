@@ -296,7 +296,26 @@ Emptying a text, or **Back to the built-in text**, brings the built-in one back.
 **Preview** shows the message without the blocks, **Apply** hands the texts to the
 channel, and **Save** there keeps them.
 
-The editor offers what the service can show:
+### Ready-made texts {#ready-made-texts}
+
+You do not have to start from nothing. **Templates** in the editor holds five wordings of
+every message, each shown with the message you are writing:
+
+| Template | |
+|---|---|
+| Short | Only what matters |
+| Detailed | With every detail |
+| Friendly | In whole sentences |
+| Loud | Cannot be missed |
+| Technical | Like a log |
+
+Choose one, then change it as you like. It replaces the text of the message chosen at the
+top. Tick **Use for every message of this channel** first to use it for the outage, the
+recovery, the weekly report and all the others at once. They come in the language of the
+channel's messages. **Undo** and **Cancel** work as always, and **Back to the built-in
+text** returns to what ProbeGlass says by itself.
+
+### What each service can show {#message-formatting}
 
 | Service | In the text |
 |---|---|
@@ -328,7 +347,8 @@ text, the button or the line at the bottom, and write.
   picture can also be pasted or dropped into the text. It is made smaller if needed and
   travels inside the mail, so the mail app does not have to load it. Click a picture to
   change its width.
-- **Template.** Signal, Paper, Poster, Compact, Night and Console, each with a small
+- **Text templates.** The five [ready-made texts](#ready-made-texts), also for mails.
+- **Design templates.** Signal, Paper, Poster, Compact, Night and Console, each with a small
   preview in the language of your dashboard.
 - **Look.** Your own logo or none, the font, always light or always dark, and the
   colours for an outage, a recovery and the button.
