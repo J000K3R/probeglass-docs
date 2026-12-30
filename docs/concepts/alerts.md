@@ -309,10 +309,10 @@ every message, each shown with the message you are writing:
 | Loud | Cannot be missed |
 | Technical | Like a log |
 
-Choose one, then change it as you like. It replaces the text of the message chosen at the
-top. Tick **Use for every message of this channel** first to use it for the outage, the
-recovery, the weekly report and all the others at once. They come in the language of the
-channel's messages. **Undo** and **Cancel** work as always, and **Back to the built-in
+Choose one, then change it as you like. It is used for the message chosen at the top and
+for no other: an outage can be loud, the recovery short and the weekly report friendly.
+The list of messages names the template each of them has. The texts come in the language
+of the channel's messages. **Undo** and **Cancel** work as always, and **Back to the built-in
 text** returns to what ProbeGlass says by itself.
 
 ### What each service can show {#message-formatting}
