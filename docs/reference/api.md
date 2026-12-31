@@ -167,7 +167,7 @@ route as `/status/…`, not the token.
 | `PUT` | `/api/sensors/{id}` | Update — **partial**, see below | admin |
 | `PATCH` | `/api/sensors/{id}` | `{"enabled":false}` and nothing else | operator |
 | `DELETE` | `/api/sensors/{id}` | Delete, cascading to results and incidents | admin |
-| `POST` | `/api/sensors/validate` | Validate a draft without saving; add `"probe": true` to run it once | operator |
+| `POST` | `/api/sensors/validate` | Validate a draft without saving; add `"probe": true` to run it once. With `?id=` the stored credentials of that sensor are used, which needs an administrator | operator |
 | `POST` | `/api/sensors/{id}/probe` | Run now: store a result, no incident, no alert | operator |
 | `POST` | `/api/sensors/{id}/ack` | Acknowledge, suppressing reminders until it recovers | operator |
 | `GET` | `/api/sensors/{id}/duplicati?runs=60` | A [Duplicati](/concepts/sensors.md#duplicati) sensor's jobs and their recent runs | viewer |
