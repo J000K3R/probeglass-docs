@@ -1,18 +1,19 @@
 ---
 title: Running behind a reverse proxy
 sidebar_label: Reverse proxy
-description: nginx, Caddy, and Traefik configurations, with the two settings that actually matter — and why this must not be exposed to the internet yet.
+description: nginx, Caddy, and Traefik configurations, with the two settings that actually matter — and why this does not belong on the open internet.
 ---
 
 # Running behind a reverse proxy
 
-:::danger Do not expose this to the internet yet
+:::danger Do not put this on the open internet
 
-ProbeGlass is at version @VERSION@ and is not ready to be reachable from outside
-your own network. A reverse proxy is for TLS, a hostname and an IP allowlist
-**inside a LAN**. It is not a way to make this safe to publish.
+Version 1.0 promises that [updates stay easy](/operations/upgrading.md#what-stays-the-same).
+It does not make ProbeGlass a public website. A reverse proxy is for TLS, a hostname
+and an IP allowlist **inside a LAN**. To reach the dashboard on the road, use a VPN
+such as WireGuard or Tailscale.
 
-What is missing, concretely:
+What speaks against publishing it, concretely:
 
 - **The login throttling is per process and in memory.** It locks out an
   address and an account after repeated failures, for longer each time, but it
@@ -30,8 +31,13 @@ What is missing, concretely:
   [encrypt it](/operations/backup.md#encryption).
 
 An IP allowlist narrows who can reach it. It does not fix any of the above, and
-it is one misconfigured rule away from being no protection at all. When the
-project leaves 0.x, this page will say what changed and what to review first.
+it is one misconfigured rule away from being no protection at all.
+
+What the versions up to 1.0 did change: sign-ins are throttled per address and per
+account, accounts have roles and a second factor, an audit log records who did what,
+and **Settings → Security** checks this very setup. Review these first: every
+administrator has a second factor, `trust_proxy` matches your proxy, and backups are
+encrypted.
 
 :::
 

@@ -536,12 +536,11 @@ be one.
 
 ## What is not protected {#what-is-not-protected}
 
-:::danger This is not ready for the internet
-Everything below is a boundary of a version @VERSION@ installation, and taken together
-they mean ProbeGlass must not be reachable from outside your own network yet. A
-reverse proxy with TLS and an allowlist is for a LAN; it is not a way to publish
-this. See [Running behind a reverse proxy](/operations/reverse-proxy.md) for the
-detail and for what has to change first.
+:::danger This does not belong on the open internet
+Taken together, the boundaries below mean that ProbeGlass must not be reachable from
+outside your own network. A reverse proxy with TLS and an allowlist is for a LAN; it is
+not a way to publish this. Use a VPN to reach it from elsewhere. See
+[Running behind a reverse proxy](/operations/reverse-proxy.md) for the detail.
 :::
 
 To be clear about the boundaries:
@@ -566,9 +565,8 @@ To be clear about the boundaries:
   [Authentication](#authentication).
 
 If any of those are wrong for your deployment, the first step is a reverse proxy
-with TLS and an IP allowlist, which is two lines of nginx configuration — and the
-second step, before anything is reachable from outside, is waiting for a version
-that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
+with TLS and an IP allowlist, which is two lines of nginx configuration, and a VPN for
+everything outside your network. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
 
 ## The security check and the audit log {#security-check}
 

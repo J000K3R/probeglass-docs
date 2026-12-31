@@ -60,9 +60,9 @@ fresh start, which is why the data file comes first.
    will show the issuer as `ProbeGlass` from the next enrolment onwards; an entry
    added earlier keeps showing the old name, and keeps working.
 
-Every release is published under three tags: `@VERSION@`, which is the exact version
-and never changes under you; `@MINOR@`, which follows the @MINOR@.x patch releases; and
-`latest`, which follows the newest release of all. Pin the one you mean and move
+Every release is published under four tags: `@VERSION@`, which is the exact version
+and never changes under you; `@MINOR@`, which follows the @MINOR@.x patch releases; `1`,
+which follows every 1.x release; and `latest`, which follows the newest release of all. Pin the one you mean and move
 it when you choose to:
 
 ```bash
@@ -77,6 +77,24 @@ docker run -d --name probeglass --restart unless-stopped \
 With Compose, change the tag in `docker-compose.yml` and `docker compose up -d`.
 The volume is untouched by both. `dev` is still published — it is a build of
 whatever is in the tree today, and the one tag that moves without you asking.
+
+## What stays the same within 1.x {#what-stays-the-same}
+
+From 1.0 on, an update from one 1.x version to a later one needs nothing but the new
+image:
+
+- **The database** is brought up to date at the first start. Nothing you recorded is
+  dropped by it.
+- **The configuration file and the environment variables** keep their names and their
+  meaning.
+- **The API** keeps its routes and fields. New ones can appear, so a script should
+  ignore fields it does not know.
+- **Backups** written by an older 1.x can be restored by a newer one.
+
+A change that breaks one of these waits for 2.0 and is described here first. The one
+exception is a security hole that cannot be closed any other way; the release notes
+then say so at the top. Not part of the promise: the wording of messages, the log, the
+look of the dashboard and going back to an older version.
 
 ## Before you upgrade
 
