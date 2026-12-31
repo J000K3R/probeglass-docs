@@ -40,14 +40,18 @@ signed in.
 
 ### Roles
 
-Three roles, and the difference between them is what they may *change*, never
-what they may *read*:
+Three roles, and the difference between them is what they may *change*. What they
+may *read* is the same, except for anything that can be a key:
 
 | Role | May |
 |---|---|
 | **Viewer** | read everything: the dashboard, history, incidents, channels, settings — and change its own appearance, language and password |
 | **Operator** | and acknowledge and un-acknowledge incidents, run a check on demand, pause and resume a sensor, run the doctor |
 | **Admin** | and create, edit and delete sensors and channels, rotate the API key, manage accounts, and remove the sample data |
+
+Stored credentials are masked for everybody. The values of a sensor's own request
+headers, a password inside an address (`http://user:password@host`) and the address
+of a webhook are shown to administrators only, because only they edit them.
 
 Every request re-reads the account row, so a role change, a disabled account or a
 deleted account takes effect on the **next request** — not on the next sign-in.
@@ -532,12 +536,11 @@ be one.
 
 ## What is not protected {#what-is-not-protected}
 
-:::danger This is not ready for the internet
-Everything below is a boundary of a version @VERSION@ installation, and taken together
-they mean ProbeGlass must not be reachable from outside your own network yet. A
-reverse proxy with TLS and an allowlist is for a LAN; it is not a way to publish
-this. See [Running behind a reverse proxy](/operations/reverse-proxy.md) for the
-detail and for what has to change first.
+:::danger This does not belong on the open internet
+Taken together, the boundaries below mean that ProbeGlass must not be reachable from
+outside your own network. A reverse proxy with TLS and an allowlist is for a LAN; it is
+not a way to publish this. Use a VPN to reach it from elsewhere. See
+[Running behind a reverse proxy](/operations/reverse-proxy.md) for the detail.
 :::
 
 To be clear about the boundaries:
@@ -562,9 +565,8 @@ To be clear about the boundaries:
   [Authentication](#authentication).
 
 If any of those are wrong for your deployment, the first step is a reverse proxy
-with TLS and an IP allowlist, which is two lines of nginx configuration — and the
-second step, before anything is reachable from outside, is waiting for a version
-that is meant for it. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
+with TLS and an IP allowlist, which is two lines of nginx configuration, and a VPN for
+everything outside your network. See [Running behind a reverse proxy](/operations/reverse-proxy.md).
 
 ## The security check and the audit log {#security-check}
 

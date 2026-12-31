@@ -34,9 +34,9 @@ The image lives on the GitHub Container Registry as
 `ghcr.io/j000k3r/probeglass`. It is public, so pulling it needs no account and
 no `docker login`.
 
-Every release carries three tags. **`@VERSION@`** is the exact version and never
-changes under you; `@MINOR@` follows the @MINOR@.x patch releases; `latest` follows the
-newest release of all. The commands on these pages pull `@TAG@`. With an exact
+Every release carries four tags. **`@VERSION@`** is the exact version and never
+changes under you; `@MINOR@` follows the @MINOR@.x patch releases; `1` follows every
+1.x release; `latest` follows the newest release of all. The commands on these pages pull `@TAG@`. With an exact
 version, what runs changes when you edit that line rather than when a container
 restarts. Each image also
 carries the commit it was built from (`sha-4a1c2e7`), which is the tag to pin if
